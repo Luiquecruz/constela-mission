@@ -1,0 +1,57 @@
+[
+  {
+    "question": "With 50,000 idle WebSocket connections and only 12 sockets actively receiving traffic, why does `epoll_wait()` use dramatically less CPU than `poll()`?",
+    "options": [
+      "`epoll_wait()` bypasses TCP/IP checksum validation.",
+      "Kernel wait-queue callbacks push only the 12 active sockets onto `rdllist`, so `epoll_wait()` scans 12 entries instead of copying and walking 50,000 descriptors.",
+      "`epoll_wait()` compiles user-space callbacks into eBPF automatically.",
+      "`epoll_wait()` automatically closes sockets that sit idle for 50 milliseconds."
+    ],
+    "answer": 1,
+    "explanation": "epoll stores monitored FDs persistently inside the kernel and pops only active items from rdllist during wait, keeping work proportional to ready count."
+  },
+  {
+    "question": "A socket registered with `EPOLLET` (edge-triggered) receives 8 KiB. User space wakes from `epoll_wait()`, reads only 4 KiB, and returns to `epoll_wait()`. What happens next?",
+    "options": [
+      "`epoll_wait()` wakes up immediately to deliver the remaining 4 KiB.",
+      "The kernel closes the socket with EPIPE.",
+      "`epoll_wait()` ignores that socket despite 4 KiB remaining buffered, until a new arrival triggers another edge.",
+      "The kernel automatically switches the FD to level-triggered."
+    ],
+    "answer": 2,
+    "explanation": "Edge-triggered delivery disarms upon wakeup. Failing to loop read() until EAGAIN leaves remaining unread bytes stalled until new traffic arrives."
+  },
+  {
+    "question": "What happens if an application registers a regular local filesystem file descriptor (`open(\"/var/data.bin\")`) with Linux `epoll_ctl(EPOLL_CTL_ADD)`?",
+    "options": [
+      "It fails with EPERM because regular disk files do not support readiness notification callbacks.",
+      "It enables async DMA zero-copy automatically.",
+      "It converts the file descriptor into a pipe.",
+      "It watches directory changes automatically."
+    ],
+    "answer": 0,
+    "explanation": "Regular disk files are unsupported by epoll readiness (returning EPERM); true async disk I/O on Linux requires io_uring or worker threads."
+  },
+  {
+    "question": "What advantage does capping `epoll_wait(events, maxevents)` smaller than the burst size of ready descriptors provide?",
+    "options": [
+      "It allows fair round-robin progress and predictable per-tick latency by leaving overflow ready events safely buffered for the next wait call.",
+      "It prevents user space from ever encountering EAGAIN.",
+      "It shrinks kernel red-black tree nodes to 16 bytes.",
+      "It eliminates the need to call close() on idle descriptors."
+    ],
+    "answer": 0,
+    "explanation": "Delivering bounded batches up to maxevents lets the server interleave timers, heartbeats, and other phases while leaving remaining ready FDs queued."
+  },
+  {
+    "question": "Under `EPOLLONESHOT`, why must an application explicitly call `epoll_ctl(EPOLL_CTL_MOD)` after finishing a socket read on a multi-threaded worker pool?",
+    "options": [
+      "Because `EPOLLONESHOT` permanently closes the TCP socket on delivery",
+      "Because `epoll_ctl` deletes the kernel inode from disk",
+      "Because `EPOLLONESHOT` switches the socket into blocking mode automatically",
+      "Because `EPOLLONESHOT` disables further notifications after delivering one event so concurrent threads do not handle the same socket simultaneously"
+    ],
+    "answer": 3,
+    "explanation": "EPOLLONESHOT masks the FD in the interest set after a single wakeup until one worker thread finishes processing and re-arms it safely."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "title": "Green Concurrency: Coroutines and Cooperative Scheduling",
+  "summary": "Implementing an M:N cooperative coroutine scheduler with voluntary yields, async I/O suspensions, non-preemptive compute slices, and CPU-hogging detection.",
+  "level": "advanced",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Python Documentation: asyncio Coroutines and Tasks",
+      "url": "https://docs.python.org/3/library/asyncio-task.html"
+    },
+    {
+      "label": "Microsoft Learn: Task Asynchronous Programming Model in C#",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+    }
+  ]
+}

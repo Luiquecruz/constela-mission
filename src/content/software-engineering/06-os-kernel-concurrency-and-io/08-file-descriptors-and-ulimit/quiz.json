@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A process calls `fd3 = open(\"data.log\")`, `fd4 = dup(fd3)`, and then `close(fd3)`. What happens to the underlying Open File Description?",
+    "options": [
+      "The kernel closes the file immediately because fd3 was the original descriptor returned by open().",
+      "The kernel clears slot fd3 and decrements the OFD reference count from 2 to 1, keeping the file open via fd4.",
+      "Both fd3 and fd4 become invalid together because dup creates an alias without reference counting.",
+      "Slot fd4 is renumbered down to fd3 automatically on close."
+    ],
+    "answer": 1,
+    "explanation": "Both fd3 and fd4 point to the same Open File Description with refCount equal to 2. Closing fd3 clears slot 3 and drops refCount to 1 until fd4 closes."
+  },
+  {
+    "question": "Suppose FDs 0, 1, 2 (stdio), 3, 4, and 5 are open. The process calls `close(3)` and immediately calls `socket()`. Which FD number does POSIX guarantee `socket()` returns?",
+    "options": [
+      "6",
+      "0",
+      "3",
+      "Any random unused integer below hardLimit"
+    ],
+    "answer": 2,
+    "explanation": "POSIX mandates returning the lowest-numbered unused file descriptor. Since fd 3 was just closed while 0, 1, and 2 remain busy, 3 is allocated immediately."
+  },
+  {
+    "question": "When `accept()` fails with `EMFILE` in an epoll server loop while other processes on the host open files normally, which limit was hit?",
+    "options": [
+      "The server process's per-process RLIMIT_NOFILE soft limit",
+      "System-wide kernel inode cache exhaustion (ENFILE)",
+      "CPU scheduler cgroup quota",
+      "TCP ephemeral port exhaustion in TIME_WAIT"
+    ],
+    "answer": 0,
+    "explanation": "EMFILE specifically indicates the calling process reached its own RLIMIT_NOFILE soft limit, whereas ENFILE indicates system-wide kernel table exhaustion."
+  },
+  {
+    "question": "If an unprivileged process starts with `softLimit = 1024` and `hardLimit = 4096`, which adjustment is permitted via `setrlimit(RLIMIT_NOFILE)`?",
+    "options": [
+      "Raising softLimit to 65536 and keeping hardLimit unchanged",
+      "Raising hardLimit to 8192 without CAP_SYS_RESOURCE",
+      "Raising both softLimit and hardLimit arbitrarily above kernel max",
+      "Raising softLimit up to 4096 while keeping softLimit <= hardLimit"
+    ],
+    "answer": 3,
+    "explanation": "Unprivileged processes can raise or lower their soft limit freely anywhere up to hardLimit, whereas raising hardLimit above 4096 requires elevated kernel privilege."
+  },
+  {
+    "question": "Why does calling `setrlimit(RLIMIT_NOFILE)` to shrink `softLimit` below an already-open descriptor `fd 10` not disconnect `fd 10`?",
+    "options": [
+      "Lowering softLimit forces the kernel to copy sockets into userspace buffers",
+      "Lowering softLimit only restricts future open or dup allocations from exceeding the new bound while letting existing FDs run until closed",
+      "Kernel limits only apply to regular files and never sockets",
+      "Standard descriptors 0, 1, and 2 absorb overflow file descriptors"
+    ],
+    "answer": 1,
+    "explanation": "POSIX setrlimit caps new descriptor allocations below softLimit while allowing previously opened descriptors to remain valid until explicitly closed."
+  }
+]
