@@ -1,0 +1,17 @@
+{
+  "title": "Red-Black Tree Invariants and Black Height",
+  "summary": "Maintaining O(log N) height across sorted insertions and deletes using five structural color invariants, recoloring, and at most two rebalancing rotations per insert.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: Red-Black Trees (rbtree)",
+      "url": "https://docs.kernel.org/core-api/rbtree.html"
+    },
+    {
+      "label": "Microsoft Learn: SortedDictionary<TKey, TValue> (Red-Black Tree)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sorteddictionary-2"
+    }
+  ]
+}
