@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A radix tree stores only `\"romane\"` on a single root edge. What happens when inserting `\"romanus\"`?",
+    "options": [
+      "The tree allocates 7 single-character nodes from root",
+      "It overwrites `\"romane\"` with `\"romanus\"` directly",
+      "It splits the edge at common prefix `\"roman\"` into an internal parent `\"roman\"` with children `\"e\"` and `\"us\"`",
+      "It stores both full strings in an unsorted list on root"
+    ],
+    "answer": 2,
+    "explanation": "Diverging at index 5 (`'e'` vs `'u'`) splits `\"romane\"` into shared prefix `\"roman\"` plus child suffixes `\"e\"` and `\"us\"`."
+  },
+  {
+    "question": "What must happen if a non-root, non-terminal radix node ends up with zero terminal markers and exactly one child `\"us\"` after its other sibling `\"e\"` is deleted?",
+    "options": [
+      "The remaining child is deleted as well",
+      "The internal node keeps `isTerminal = false` forever",
+      "The internal node swaps with root",
+      "The node's edge label (`\"roman\"`) and sole child (`\"us\"`) merge into one compressed edge `\"romanus\"`"
+    ],
+    "answer": 3,
+    "explanation": "Re-merging non-terminal single-child edges preserves the radix invariant that no internal non-terminal node has degree 1."
+  },
+  {
+    "question": "A radix router contains terminal routes `\"/api\"` and `\"/api/users\"`. What does `longestPrefixMatch(\"/api/users/42\")` return?",
+    "options": [
+      "`\"/api\"`",
+      "`\"/api/users\"`",
+      "`\"/api/users/42\"`",
+      "`null`"
+    ],
+    "answer": 1,
+    "explanation": "Traversal crosses terminal `\"/api\"`, then `\"/api/users\"`, and halts because no child handles `\"/42\"`, returning the deepest terminal match `\"/api/users\"`."
+  },
+  {
+    "question": "How does a radix tree index its outgoing multi-character child edges on a node for O(1) dispatch per branch?",
+    "options": [
+      "By scanning every child label linearly with regex",
+      "By hashing the full remaining path string",
+      "By keying the child map by `edge.label[0]` (guaranteed unique among siblings after splitting)",
+      "By sorting edges by string length"
+    ],
+    "answer": 2,
+    "explanation": "Because every common prefix between siblings is factored into a parent split, no two sibling edges ever start with the same first character."
+  },
+  {
+    "question": "Why do compressed radix trees beat standard character tries significantly on long sparse URLs or UUID prefixes?",
+    "options": [
+      "Compression collapses long unbranched character runs into one node, slashing heap allocations and pointer-chasing depth",
+      "Radix trees skip comparing suffix characters completely during exact lookup",
+      "Radix trees ignore character encoding differences",
+      "Every compressed edge fits in 1 byte regardless of string length"
+    ],
+    "answer": 0,
+    "explanation": "Long unshared segments require only 1 compressed edge node instead of L separate per-character nodes and hash/map lookups."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "title": "Bloom Filters and False Positive Mathematics",
+  "summary": "Building bit-packed probabilistic membership sets using double hashing, zero false-negative guarantees, and optimal bit-count and hash-count sizing formulas.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "RocksDB Wiki: Bloom Filter Tuning and Block Cache",
+      "url": "https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter"
+    },
+    {
+      "label": "ACM Digital Library: Space/Time Trade-offs in Hash Coding (Bloom Filter)",
+      "url": "https://dl.acm.org/doi/10.1145/362686.362692"
+    }
+  ]
+}

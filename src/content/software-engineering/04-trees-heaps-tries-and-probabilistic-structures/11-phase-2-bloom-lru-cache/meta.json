@@ -1,0 +1,10 @@
+{
+  "id": "11-phase-2-bloom-lru-cache",
+  "title": "Phase 2 Project: Bloom-Guarded LRU Cache",
+  "order": 11,
+  "kind": "lesson",
+  "level": "advanced",
+  "languages": ["node", "python", "csharp"],
+  "tags": ["practice", "core", "performance", "capstone"],
+  "estimatedMinutes": 45
+}
