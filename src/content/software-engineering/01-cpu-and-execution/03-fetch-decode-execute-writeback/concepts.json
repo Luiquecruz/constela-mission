@@ -1,0 +1,8 @@
+[
+  { "term": "Fetch-decode-execute-writeback", "description": "The four logical stages that read an instruction from memory, interpret its opcode and operands, compute a result, and commit it to a register." },
+  { "term": "Program counter (PC)", "description": "The control register holding the address of the next instruction to fetch, advancing sequentially or jumping on branches." },
+  { "term": "Instruction register (IR)", "description": "The internal register that holds the currently fetched instruction while the decoder extracts its opcode and operands." },
+  { "term": "Conditional branch", "description": "An instruction that updates the program counter to a target address only when a tested condition holds, enabling loops and conditionals." },
+  { "term": "Instruction Set Architecture (ISA)", "description": "The hardware contract defining valid opcodes, instruction encodings, registers, and fault behavior between software and CPU." },
+  { "term": "Watchdog cycle limit", "description": "An upper bound on executed cycles used in simulators and sandboxes to abort runaway or infinite loops deterministically." }
+]

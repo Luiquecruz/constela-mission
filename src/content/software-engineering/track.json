@@ -1,0 +1,13 @@
+{
+  "languages": [
+    "node",
+    "python",
+    "csharp"
+  ],
+  "order": 0,
+  "title": "Software Engineering",
+  "shortTitle": "Engineering",
+  "monogram": "SE",
+  "description": "Applied software engineering from silicon to hyperscale: CPU and memory physics, production data structures, runtimes, OS and networking, distributed systems, specification-driven rigor, security, FinOps, team topology, and L3–L5 engineering practices.",
+  "version": "Hardware · data structures · runtimes · distributed systems · SRE · FinOps"
+}

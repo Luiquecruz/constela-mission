@@ -209,4 +209,24 @@ export const TRACK_GLYPHS: Record<string, TrackGlyph> = {
     ],
     key: [24, 17],
   },
+  'software-engineering': {
+    concept: 'silicon die with radiating bus traces',
+    lines: [
+      'M16 16H32V32H16Z',
+      'M24 16V8',
+      'M32 24H40',
+      'M24 32V40',
+      'M16 24H8',
+      'M16 16L10 10M32 16L38 10M32 32L38 38M16 32L10 38',
+    ],
+    stars: [
+      [16, 16],
+      [32, 32],
+      [24, 8],
+      [40, 24],
+      [24, 40],
+      [8, 24],
+    ],
+    key: [24, 24],
+  },
 };
