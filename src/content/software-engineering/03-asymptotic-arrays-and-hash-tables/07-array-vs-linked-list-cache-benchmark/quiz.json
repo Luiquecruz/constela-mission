@@ -1,0 +1,57 @@
+[
+  {
+    "question": "In the AMAT traversal simulation, how is `totalLatencyNs` computed from `accesses`, `lineTransfers`, `l1HitNs`, and `ramLatencyNs`?",
+    "options": [
+      "`coalescedHits * l1HitNs + lineTransfers * ramLatencyNs`",
+      "`accesses * l1HitNs + lineTransfers * ramLatencyNs`",
+      "`lineTransfers * (l1HitNs + ramLatencyNs)`",
+      "`accesses * ramLatencyNs`"
+    ],
+    "answer": 1,
+    "explanation": "Every access checks L1 first (`accesses * l1HitNs`), while only accesses that switch cache lines add the lower-memory fetch penalty (`lineTransfers * ramLatencyNs`)."
+  },
+  {
+    "question": "A contiguous array stores 32 four-byte integers starting at byte 0 under 64-byte lines. How many `lineTransfers` and `coalescedHits` occur in one forward pass?",
+    "options": [
+      "32 transfers and 0 coalesced hits",
+      "4 transfers and 28 coalesced hits",
+      "2 transfers and 30 coalesced hits",
+      "1 transfer and 31 coalesced hits"
+    ],
+    "answer": 2,
+    "explanation": "Each 64-byte line holds 16 four-byte ints, so 32 sequential ints span exactly 2 cache lines (2 transfers, 30 coalesced hits)."
+  },
+  {
+    "question": "Why does a scattered linked list of 16 small payloads yield roughly 16 `lineTransfers` when adjacent nodes sit 128 bytes apart?",
+    "options": [
+      "Each 128-byte step lands on a different 64-byte cache line, giving zero spatial coalescing between consecutive nodes",
+      "CPU caches only cache arrays declared with integer subscripts",
+      "Pointers overwrite L1d tag arrays on every step",
+      "RAM refuses to store nodes on 64-byte boundaries"
+    ],
+    "answer": 0,
+    "explanation": "Stepping by 128 bytes moves by two full 64-byte cache lines per hop, forcing every node access to trigger a fresh transfer."
+  },
+  {
+    "question": "What happens to the contiguous array advantage if each array record grows to 128 bytes and only 4 bytes are read per element?",
+    "options": [
+      "Coalesced hits rise to 15 per cache line",
+      "Contiguous stride jumps past 64 bytes per record, losing multi-element coalescing inside each line",
+      "L1d automatically shrinks to 16-byte lines",
+      "The linked list gains prefetching parallelism automatically"
+    ],
+    "answer": 1,
+    "explanation": "Once `elementBytes >= lineSizeBytes`, every contiguous record lands on a new cache line just like a scattered node unless hot fields are split out."
+  },
+  {
+    "question": "Which metric summarizes average latency experienced per logical item accessed during a traversal?",
+    "options": [
+      "Load factor",
+      "Speedup ratio",
+      "Reserve capacity",
+      "`amatNs` (`totalLatencyNs / accesses`)"
+    ],
+    "answer": 3,
+    "explanation": "Average Memory Access Time divides total accumulated cache-lookup and RAM-penalty nanoseconds by total logical item accesses."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "How does hardware locate element `i` in a primitive contiguous array of `elementSize`-byte items?",
+    "options": [
+      "By scanning element headers from index 0 to index `i`",
+      "By computing `baseAddress + i * elementSize` directly in address-generation hardware",
+      "By probing a built-in hash table inside L1d",
+      "By consulting the OS page table for every array index"
+    ],
+    "answer": 1,
+    "explanation": "Uniform element width lets the CPU compute any element's exact byte address in one scaled arithmetic operation."
+  },
+  {
+    "question": "Why do boxed object-reference arrays run much slower than unboxed primitive arrays on numeric reductions?",
+    "options": [
+      "Array slots hold pointers to scattered heap objects, forcing extra pointer-chasing loads and preventing tight SIMD vectorization",
+      "Boxed arrays cannot reside in L2 cache",
+      "CPU clocks halve whenever pointers are dereferenced",
+      "Primitive arrays skip virtual-to-physical translation completely"
+    ],
+    "answer": 0,
+    "explanation": "Boxing scatters actual numbers across heap allocations, destroying contiguous packing per 64-byte line and blocking SIMD loads."
+  },
+  {
+    "question": "What happens in JIT-compiled runtimes when an array mixes integers with sparse holes or object values?",
+    "options": [
+      "The CPU compresses strings automatically into 32-bit ints",
+      "The array converts to a hardware ring buffer",
+      "L1i disables instruction caching for that module",
+      "The runtime transitions the backing store from packed unboxed storage to boxed or dictionary representation"
+    ],
+    "answer": 3,
+    "explanation": "Heterogeneous values or sparse holes break uniform primitive layout assumptions, forcing fallback representations with indirection."
+  },
+  {
+    "question": "Which optimization becomes easy for compilers when iterating densely from `0` to `array.length - 1`?",
+    "options": [
+      "Replacing DRAM cells with SRAM banks",
+      "Disabling hardware prefetchers",
+      "Hoisting or eliminating repeated bounds checks and auto-vectorizing loop iterations with SIMD instructions",
+      "Eliminating stack frames for every function in the binary"
+    ],
+    "answer": 2,
+    "explanation": "Proving `0 <= i < length` across contiguous primitive elements lets compilers drop per-step bounds checks and emit wide vector loads."
+  },
+  {
+    "question": "How many 4-byte contiguous integers fit inside one standard 64-byte x86-64 cache line?",
+    "options": [
+      "8 integers",
+      "16 integers",
+      "32 integers",
+      "64 integers"
+    ],
+    "answer": 1,
+    "explanation": "Dividing 64 bytes per cache line by 4 bytes per integer yields 16 adjacent elements fetched per line transfer."
+  }
+]

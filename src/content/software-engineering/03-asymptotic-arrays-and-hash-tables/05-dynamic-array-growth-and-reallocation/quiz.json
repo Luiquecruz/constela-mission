@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What happens if an implementation updates capacity using `floor(capacity * 1.5)` without clamping upward to at least `capacity + 1`?",
+    "options": [
+      "It wastes half of DRAM immediately",
+      "At `capacity = 1`, `floor(1.5)` stays `1`, so the capacity fails to grow",
+      "It turns the array into a doubly linked list",
+      "It doubles CPU clock cycles per write"
+    ],
+    "answer": 1,
+    "explanation": "Flooring `1 * 1.5` yields `1`, leaving zero room for incoming elements unless growth always advances capacity by at least one slot."
+  },
+  {
+    "question": "Why does a `1.5x` growth factor allow memory allocators to reuse freed earlier blocks more readily than `2x` growth?",
+    "options": [
+      "A 1.5x array uses stack memory instead of heap memory",
+      "Two's complement arithmetic requires 1.5x multipliers",
+      "Under 1.5x growth, the cumulative size of previously freed contiguous chunks eventually exceeds the newly requested block size",
+      "Allocators disable garbage collection for 2x growth"
+    ],
+    "answer": 2,
+    "explanation": "Under doubling, all prior sizes sum to `N - 1 < 2N`, whereas sub-doubling factors let older freed contiguous chunks coalesce past the next allocation size."
+  },
+  {
+    "question": "What happens right after an element pushes a doubling dynamic array just past `1,048,576` items?",
+    "options": [
+      "Wasted slack jumps up to nearly 50% of the new `2,097,152`-slot capacity",
+      "Every old element is compressed into 1 byte",
+      "The array shrinks automatically back to 1,048,576",
+      "No memory was allocated beyond 1,048,577 slots"
+    ],
+    "answer": 0,
+    "explanation": "Doubling allocates 2,097,152 slots when only 1,048,577 are populated, leaving nearly half the new backing array unused."
+  },
+  {
+    "question": "Why can growing a huge dynamic array cause an OOM kill even though the final array fits within container RAM?",
+    "options": [
+      "Arrays exceeding 1 MiB overflow virtual page tables",
+      "CPU caches reject non-aligned growth ratios",
+      "Reallocations convert primitives into strings",
+      "While copying elements, both the old array and the newly allocated larger array coexist in memory simultaneously"
+    ],
+    "answer": 3,
+    "explanation": "Transient memory usage during reallocation equals old capacity plus new capacity (for instance, 3x current size under doubling) before the old array frees."
+  },
+  {
+    "question": "What is the effect of calling upfront preallocation with `preallocatedCapacity = targetSize` before inserting `targetSize` items?",
+    "options": [
+      "Zero resizes, zero copied elements during growth, and zero trailing wasted slots",
+      "Twice as many resizes as 1.5x growth",
+      "It turns linear time insertion into quadratic time",
+      "It prevents bounds checking inside the runtime"
+    ],
+    "answer": 0,
+    "explanation": "Sizing the buffer upfront satisfies all appends in a single allocation without overflowing or leaving unused capacity."
+  }
+]

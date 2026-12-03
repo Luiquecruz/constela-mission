@@ -1,0 +1,17 @@
+{
+  "title": "Dynamic Array Growth Factors and Reallocation",
+  "summary": "Trading resize copy overhead against slack memory waste across 1.5x and 2x geometric growth factors, and eliminating reallocations with upfront capacity reservation.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Microsoft Learn: List<T>.EnsureCapacity Method",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.ensurecapacity"
+    },
+    {
+      "label": "CPython Design: List Over-Allocation Strategy",
+      "url": "https://docs.python.org/3/faq/design.html#how-are-lists-implemented-in-cpython"
+    }
+  ]
+}

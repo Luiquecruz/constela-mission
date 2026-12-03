@@ -1,0 +1,17 @@
+{
+  "title": "Contiguous Stacks for Parsers and Undo Logs",
+  "summary": "Using contiguous LIFO stacks for zero-allocation delimiter validation and bounded dual-stack undo/redo histories with strict redo-invalidation invariants.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Google V8 Blog: Fast Parsing and Stack Discipline",
+      "url": "https://v8.dev/blog"
+    },
+    {
+      "label": "Microsoft Learn: Stack<T> Collection Class",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.stack-1"
+    }
+  ]
+}

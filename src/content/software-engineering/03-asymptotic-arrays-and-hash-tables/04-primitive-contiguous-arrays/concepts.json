@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Address-Generation Unit",
+    "description": "Dedicated CPU pipeline hardware that computes base-plus-scaled-index memory addresses alongside load and store execution."
+  },
+  {
+    "term": "Unboxed Storage",
+    "description": "Contiguous representation holding raw primitive values directly in array slots without per-element heap wrappers or pointers."
+  },
+  {
+    "term": "SIMD Vectorization",
+    "description": "Executing one CPU instruction simultaneously across multiple adjacent primitive elements loaded from contiguous memory."
+  },
+  {
+    "term": "Bounds-Check Hoisting",
+    "description": "A compiler optimization that proves an index loop stays within array length once before the loop instead of checking every iteration."
+  }
+]

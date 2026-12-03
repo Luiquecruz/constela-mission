@@ -1,0 +1,17 @@
+{
+  "title": "Big O Complexity in Production Servers",
+  "summary": "How asymptotic upper bounds translate into real request-latency budgets, why hidden quadratic loops collapse services under tenant growth, and when hardware constants still decide winner vs. loser.",
+  "level": "foundational",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Google SRE Book: Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+    },
+    {
+      "label": "Agner Fog: Software Optimization Resources",
+      "url": "https://www.agner.org/optimize/"
+    }
+  ]
+}
