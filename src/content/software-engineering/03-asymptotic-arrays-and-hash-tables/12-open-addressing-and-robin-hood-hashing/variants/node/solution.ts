@@ -42,6 +42,7 @@ export class OpenAddressingTable {
   private readonly slots = new Map<number, Slot>();
   private size = 0;
   private tombstones = 0;
+  private hasReusedTombstone = false;
 
   constructor(
     capacity: number,
@@ -100,7 +101,7 @@ export class OpenAddressingTable {
       if (slot.key === key) {
         return { found: true, slotIndex: idx, probes, firstTombstone, stopIndex: idx };
       }
-      if (this.strategy === 'robin-hood' && slot.psl < dist) {
+      if (this.strategy === 'robin-hood' && !this.hasReusedTombstone && slot.psl < dist) {
         return { found: false, slotIndex: idx, probes, firstTombstone, stopIndex: idx };
       }
     }
@@ -158,6 +159,7 @@ export class OpenAddressingTable {
       if (!slot || slot.kind === 'tombstone') {
         if (slot && slot.kind === 'tombstone') {
           this.tombstones--;
+          this.hasReusedTombstone = true;
         }
         this.slots.set(curIdx, { kind: 'occupied', key: curKey, value: curValue, psl: curDist });
         this.size++;

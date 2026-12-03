@@ -58,4 +58,21 @@ public static class OpenAddressingTableTests
         Assert.Throws<ArgumentNullException>(() => table.Insert(null!, "v"));
         Assert.Throws<ArgumentNullException>(() => table.Insert("k", null!));
     }
+
+    [Test("keeps robin hood lookups accurate after reusing tombstone slots")]
+    public static void KeepsLookupsAccurateAfterTombstoneReuse()
+    {
+        var hashes = new Dictionary<string, uint> { ["a"] = 0u, ["b"] = 0u, ["c"] = 0u, ["d"] = 1u };
+        var table = new OpenAddressingTable(5, "robin-hood", k => hashes.GetValueOrDefault(k, 0u));
+        table.Insert("a", "1");
+        table.Insert("b", "2");
+        table.Insert("c", "3");
+        Assert.Equal(true, table.Delete("b"));
+        table.Insert("d", "4");
+
+        Assert.Equal(new LookupResult(true, "3", 3), table.Get("c"));
+        Assert.Equal(3, table.Insert("c", "30").Probes);
+        Assert.Equal(new LookupResult(true, "30", 3), table.Get("c"));
+        Assert.Equal(3, table.Stats().Size);
+    }
 }
