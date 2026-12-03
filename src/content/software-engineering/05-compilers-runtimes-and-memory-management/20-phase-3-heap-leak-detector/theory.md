@@ -33,9 +33,9 @@ Naive OOM alert scripts that page SRE teams based purely on raw heap utilization
 
 ## Common mistakes
 
-- Flagging large steady-state caches purely by high initial or final byte size instead of measuring sustained multi-snapshot `growthTicks` and `slopeBytesPerTick`.
-- Failing to trace `roots` before accumulating tag totals or heap growth, letting unreachable garbage bloat leak metrics.
-- Summing raw descendants instead of computing exact dominator `retainedBytes` when identifying `topRetainers`, distorting shared-graph attribution.
+- Flagging large steady-state caches purely by high initial or final absolute byte size instead of measuring sustained multi-snapshot `growthTicks` and positive `slopeBytesPerTick` across time.
+- Failing to trace reachability outward from `roots` before accumulating tag totals or heap growth, letting ephemeral unreachable garbage inflate leak metrics and trigger false alarms.
+- Summing raw descendants instead of computing exact dominator `retainedBytes` when ranking `topRetainers`, distorting shared-graph attribution across sibling branches.
 
 ## In practice
 

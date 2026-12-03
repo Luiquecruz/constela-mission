@@ -24,9 +24,9 @@ Misconfigured runtimes or disabled write-barrier card marking silently corrupt l
 
 ## Common mistakes
 
-- Omitting remembered-set old-to-young roots during minor collections, causing live young children held solely by Tenured parents to vanish prematurely.
-- Allowing `minorCollect()` to sweep Gen 2 objects instead of reserving Tenured reclamation strictly for `majorCollect()`.
-- Forgetting to update remembered-set entries when a young survivor holding younger children gets promoted into Gen 2.
+- Omitting remembered-set old-to-young roots during minor collections, causing live young children held solely by Tenured Gen 2 parents to vanish prematurely and corrupt live program state.
+- Allowing `minorCollect()` to scan or sweep unrooted Gen 2 objects instead of reserving expensive Tenured reclamation strictly for full `majorCollect()` runs.
+- Forgetting to refresh remembered-set entries whenever a surviving young object holding younger children gets promoted into Gen 2 after reaching `promotionAge`.
 
 ## In practice
 
