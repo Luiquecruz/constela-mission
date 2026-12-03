@@ -2,7 +2,7 @@
 
 Across this module and the preceding CPU execution module, you saw how clock cycles, contiguous memory, 64-byte cache lines, set-associative mapping, LRU eviction, and AMAT interact to determine real execution latency. Now you bring every piece together into a deterministic **matrix traversal memory profiler**.
 
-You need: Cache Replacement Policies: LRU and FIFO, Average Memory Access Time (AMAT) and Hardware and Software Prefetching.
+You need: Cache Replacement Policies: LRU and FIFO, Average Memory Access Time and Hardware and Software Prefetching.
 
 ## Row-Major Physical Addressing
 
@@ -28,7 +28,7 @@ Linear-algebra kernels, feature-scoring matrices, and columnar/row analytics que
 
 ## In practice
 
-Align hot inner loops with your runtime's native storage layout (row-major by default in most systems languages, or blocked/transposed tiles when algorithms must sweep both rows and columns), and validate cache miss rates alongside algorithmic complexity.
+Align hot inner loops with your runtime's native storage layout (row-major by default in most systems languages, or blocked/transposed tiles when algorithms must sweep both rows and columns), and validate cache miss rates alongside algorithmic complexity. Profiling simulated miss counts and AMAT alongside Big-O cost exposes hidden DRAM bottlenecks early before code hits production hardware.
 
 ## Check yourself
 

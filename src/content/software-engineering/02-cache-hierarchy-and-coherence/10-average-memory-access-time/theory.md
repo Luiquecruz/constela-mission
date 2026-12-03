@@ -32,7 +32,7 @@ When an application adds a subtle indirection or bloats an object layout so L1d 
 
 ## In practice
 
-Compute per-level latency contributions (`reachProbability * hitTimeNs` for each cache level plus `reachProbability_final * ramLatencyNs`) to see which tier actually dominates execution time before investing effort in tuning L1 versus L3.
+Compute per-level latency contributions (`reachProbability * hitTimeNs` for each cache level plus `reachProbability_final * ramLatencyNs`) to see which tier actually dominates execution time before investing effort in tuning L1 versus L3. When profiling memory-heavy loops, shrinking downstream miss penalties almost always pays back far more latency than shaving fractions of a nanosecond off L1 hit times.
 
 ## Check yourself
 

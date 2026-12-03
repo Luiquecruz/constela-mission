@@ -14,22 +14,22 @@
     "question": "Why does a full-sweep loop over an array slightly larger than L3 cause a sharp performance cliff under LRU?",
     "options": [
       "LRU disables hardware branch prediction when arrays grow",
-      "The end of each pass evicts the beginning of the array right before the next pass reads it again",
       "DRAM disables row buffers above 8 MiB",
+      "The end of each pass evicts the beginning of the array right before the next pass reads it again",
       "The CPU lowers clock frequency when L3 fills"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Under LRU, scanning N bytes through an M-byte cache (where N > M) pushes out the earliest lines before the loop wraps around, causing continuous misses."
   },
   {
     "question": "How does loop tiling (cache blocking) fix capacity misses in matrix or multi-pass algorithms?",
     "options": [
       "It shrinks data types from 64 bits to 8 bits automatically",
-      "It processes small sub-blocks whose working set fits inside L1 or L2 until all reuse on that block completes",
+      "It moves heap allocations onto the call stack",
       "It forces all threads onto a single CPU core",
-      "It moves heap allocations onto the call stack"
+      "It processes small sub-blocks whose working set fits inside L1 or L2 until all reuse on that block completes"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Loop tiling keeps each sub-block resident inside L1/L2 while all reads and writes on that tile finish, maximizing temporal reuse."
   },
   {

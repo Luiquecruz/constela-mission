@@ -14,22 +14,22 @@
     "question": "In address bit partitioning, why are the set-index bits taken from the middle of the address rather than the highest bits?",
     "options": [
       "Because highest bits belong to the block offset",
-      "So consecutive cache lines spread across neighboring sets instead of piling adjacent sequential reads into set 0",
       "Because DRAM ignores the highest address bits",
+      "So consecutive cache lines spread across neighboring sets instead of piling adjacent sequential reads into set 0",
       "So direct-mapped caches become fully associative"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Placing set-index bits just above the block offset ensures sequential cache lines step smoothly across sets 0, 1, 2, ..., preventing spatial aliasing."
   },
   {
     "question": "What happens to the set index in a fully associative cache (`cacheSizeBytes = lineSizeBytes * ways`)?",
     "options": [
       "The set index equals the block offset",
-      "There is only 1 set (`setCount = 1`), so `setIndex` is always 0",
+      "Each byte gets its own set",
       "The tag becomes zero for all addresses",
-      "Each byte gets its own set"
+      "There is only 1 set (`setCount = 1`), so `setIndex` is always 0"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "With a single set holding all ways, zero address bits are needed for set selection and every address maps to set 0."
   },
   {

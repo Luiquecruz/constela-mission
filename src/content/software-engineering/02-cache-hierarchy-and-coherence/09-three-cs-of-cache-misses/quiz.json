@@ -14,11 +14,11 @@
     "question": "A 64 KiB cache has plenty of unused ways in most sets, yet two hot arrays accessed with a 4,096-byte stride keep evicting each other. Which miss class is this?",
     "options": [
       "Compulsory miss",
-      "Conflict miss",
+      "L1i fetch miss",
       "Capacity miss",
-      "L1i fetch miss"
+      "Conflict miss"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Power-of-two strides map repeatedly to the exact same subset of cache sets, overflowing associativity in those sets while leaving others idle."
   },
   {

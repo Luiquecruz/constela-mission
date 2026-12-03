@@ -22,9 +22,9 @@ An in-memory search filter or telemetry aggregator storing arrays of references 
 
 ## Common mistakes
 
-- Judging memory efficiency solely by asymptotic Big-O operation counts while ignoring how pointer indirection destroys spatial locality.
-- Packing large cold strings or optional metadata inline inside structs scanned in tight hot loops.
-- Traversing 2D arrays column-by-column in row-major runtimes, jumping by entire row widths instead of stepping through adjacent addresses.
+- Judging memory efficiency solely by asymptotic Big-O operation counts while ignoring how scattered pointer indirection destroys spatial locality and multiplies DRAM line transfers.
+- Packing large cold strings or optional audit metadata inline inside hot structs scanned in tight loops, shrinking the number of active records per cache line.
+- Traversing 2D arrays column-by-column in row-major runtimes, jumping by entire row widths instead of stepping cleanly through adjacent memory addresses.
 
 ## In practice
 

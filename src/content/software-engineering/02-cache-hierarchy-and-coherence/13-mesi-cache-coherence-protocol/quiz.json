@@ -14,22 +14,22 @@
     "question": "Core 0 holds a line in `M` (Modified) and Core 1 issues a read miss (`I`) to that address. What happens?",
     "options": [
       "Core 1 gets `E` while Core 0 stays `M`",
-      "Core 0 flushes/writes back its dirty data, Core 0 downgrades `M -> S`, and Core 1 loads the line in `S`",
       "Core 0 invalidates its copy and Core 1 discards its read",
+      "Core 0 flushes/writes back its dirty data, Core 0 downgrades `M -> S`, and Core 1 loads the line in `S`",
       "Both cores enter `I` until the process restarts"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The single dirty owner must supply/flush the modified line so both cores end up sharing the up-to-date clean data in `S`."
   },
   {
     "question": "Why must a core holding a line in `S` (Shared) still emit a bus transaction on a write?",
     "options": [
       "Because `S` lines are stored in L1i",
-      "Because other cores may hold `S` copies that must all be invalidated (`S -> I`) before this core transitions to `M`",
+      "Because writes cannot modify clean lines in SRAM",
       "Because `S` lines have dirty bits set",
-      "Because writes cannot modify clean lines in SRAM"
+      "Because other cores may hold `S` copies that must all be invalidated (`S -> I`) before this core transitions to `M`"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "To preserve the single-writer invariant, a writer upgrading from `S` to `M` must broadcast an invalidation to clear all peer copies."
   },
   {

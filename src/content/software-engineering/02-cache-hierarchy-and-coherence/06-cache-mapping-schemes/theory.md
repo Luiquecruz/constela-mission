@@ -27,9 +27,9 @@ Image processors, column-oriented analytics engines, and matrix kernels often al
 
 ## Common mistakes
 
-- Assuming conflict misses cannot occur as long as total working bytes stay below total cache size.
+- Assuming conflict misses cannot occur as long as total working bytes stay comfortably below total cache capacity, ignoring set-index collisions across strided addresses.
 - Counting repeated accesses to the same `(setIndex, tag)` pair as multiple distinct occupants overflowing a set's `ways`.
-- Using 32-bit bitwise shifts on 64-bit addresses in high-level simulators instead of integer floor/modulo arithmetic that handles large addresses cleanly.
+- Using 32-bit bitwise shifts on 64-bit addresses in high-level simulators instead of integer floor and modulo arithmetic that handles large addresses safely.
 
 ## In practice
 

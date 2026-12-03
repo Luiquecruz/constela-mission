@@ -24,23 +24,23 @@
   {
     "question": "Why does a 16-byte struct at address 48 fit cleanly inside a single 64-byte cache line?",
     "options": [
-      "Its last byte is 63 (48 + 16 - 1), which has the same line index 0 as byte 48",
+      "Addresses divisible by 16 are stored in registers",
       "Structs smaller than 32 bytes bypass cache lines",
-      "Hardware always pads every struct to 64 bytes",
-      "Addresses divisible by 16 are stored in registers"
+      "Its last byte is 63 (48 + 16 - 1), which has the same line index 0 as byte 48",
+      "Hardware always pads every struct to 64 bytes"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Bytes 48 through 63 all lie inside cache line 0 (bytes 0..63), so one line fetch covers the entire struct."
   },
   {
     "question": "What triggers a coalesced hit in a single-line streaming transfer model?",
     "options": [
-      "An access whose line index equals the line index of the immediately preceding access",
+      "An access to DRAM row zero",
       "An access that jumps by exactly 64 bytes",
       "An access with negative offset",
-      "An access to DRAM row zero"
+      "An access whose line index equals the line index of the immediately preceding access"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "When consecutive accesses fall on the same aligned cache line, no new bus transfer is needed and the access coalesces as a hit."
   },
   {
