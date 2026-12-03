@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What triggers **unbounded priority inversion** across threads `High`, `Medium`, and `Low` sharing mutex `M`?",
+    "options": [
+      "`High` blocks waiting for `M` held by `Low`, while `Medium` continuously preempts `Low` off CPU before `Low` can unlock `M`",
+      "`High` releases `M` before acquiring it",
+      "`Low` acquires two mutexes simultaneously",
+      "`Medium` locks mutex `M` recursively"
+    ],
+    "answer": 0,
+    "explanation": "Even though `Medium` never touches mutex `M`, its higher priority than `Low` starves `Low` from running to `unlock(M)` and waking `High`."
+  },
+  {
+    "question": "How does **Priority Inheritance Protocol** prevent `Medium` from delaying `High` in that scenario?",
+    "options": [
+      "It lowers `High`'s priority down to match `Low`",
+      "It temporarily boosts `Low`'s effective priority to `High`'s level while holding `M` so `Low` cannot be preempted by `Medium` before releasing `M`",
+      "It breaks mutual exclusion so `High` enters without waiting",
+      "It kills `Medium` permanently on lock contention"
+    ],
+    "answer": 1,
+    "explanation": "Elevating the lock owner's priority lets it finish its short critical section uninterrupted by `Medium` and return `M` quickly to `High`."
+  },
+  {
+    "question": "Why does **writer starvation** happen in naive reader-preferring Read-Write locks (`RWLock`)?",
+    "options": [
+      "Writers refuse to run on odd-numbered CPU cores",
+      "Readers lock the entire heap permanently",
+      "If new readers arrive steadily while existing readers finish, the active reader count never hits zero, blocking queued writers indefinitely",
+      "Writers consume more `.bss` space than readers"
+    ],
+    "answer": 2,
+    "explanation": "Bypassing queued writers to admit overlapping incoming readers keeps the lock permanently read-held under continuous traffic."
+  },
+  {
+    "question": "How does **scheduler aging** (or CFS `vruntime`) eliminate CPU starvation without changing lock code?",
+    "options": [
+      "By turning off thread preemption permanently",
+      "By deleting older queued tasks after 1 second",
+      "By doubling mutex spin-poll intervals",
+      "By progressively elevating a runnable thread's scheduling urgency the longer it waits without CPU service"
+    ],
+    "answer": 3,
+    "explanation": "Because waiting threads fall behind in `vruntime` (or gain priority bonus over time), they inevitably outrank newly arriving bursts."
+  },
+  {
+    "question": "What architectural step completely eliminates priority inversion risk for an urgent telemetry control-plane loop?",
+    "options": [
+      "Never sharing blocking mutexes between critical real-time paths and low-priority background tasks, using lock-free queues or PI-mutexes where shared",
+      "Increasing background thread priority above real-time loops",
+      "Replacing mutexes with unbounded spinning loops on single-core VMs",
+      "Forking new child processes on every interrupt"
+    ],
+    "answer": 0,
+    "explanation": "Decoupling critical paths via lock-free SPSC rings or priority-inheriting locks ensures background threads cannot stall real-time handlers."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "title": "System Calls, Context Switching, and Batching Cost",
+  "summary": "Quantifying Ring 3 to Ring 0 syscall trap costs, kernel context switches with TLB/cache refills, and throughput speedups from user-space write batching.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Programmer's Manual: syscalls(2) and write(2)",
+      "url": "https://man7.org/linux/man-pages/man2/syscalls.2.html"
+    },
+    {
+      "label": "LWN: Kernel Page-Table Isolation (KPTI) and Syscall Overhead",
+      "url": "https://lwn.net/Articles/741878/"
+    }
+  ]
+}
