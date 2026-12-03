@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Which set accurately lists standard Garbage Collection Roots examined to find live heap objects?",
+    "options": [
+      "Local variables in active thread stack frames, CPU registers, global/static variables, and pinned native FFI handles",
+      "Only objects allocated within the last 10 milliseconds",
+      "Free-list blocks stored inside unallocated virtual pages",
+      "String literals inside `.rodata` with zero active callers"
+    ],
+    "answer": 0,
+    "explanation": "Tracing collectors begin reachability scans strictly from stack frames, registers, globals/statics, and runtime native pin tables."
+  },
+  {
+    "question": "An object `X` has zero useful work left in the business domain, yet still sits in a static global dictionary. What will a tracing GC do?",
+    "options": [
+      "Reclaim `X` automatically once its age exceeds 60 seconds",
+      "Keep `X` and everything `X` references permanently alive because the static dictionary keeps `X` reachable from a GC root",
+      "Move `X` downward into the thread call stack",
+      "Drop `X`'s fields to null while keeping the pointer"
+    ],
+    "answer": 1,
+    "explanation": "Collectors test syntactic reachability, not developer intent; any path from a global static map forces retention until that entry is removed or cleared."
+  },
+  {
+    "question": "Why must compilers emit **precise stack maps** at safepoints instead of scanning stack memory conservatively for numbers that resemble addresses?",
+    "options": [
+      "Stack maps remove the need for thread stacks completely",
+      "Stack maps compress `.text` machine instructions by 50%",
+      "Exact pointer identification prevents random 64-bit integer values from falsely pinning dead garbage and enables safe moving/compacting collection",
+      "Conservative scanning crashes if two threads share `.text` code"
+    ],
+    "answer": 2,
+    "explanation": "Precise stack maps distinguish real references from plain integers, eliminating false integer-induced retention and letting compactors rewrite pointers cleanly."
+  },
+  {
+    "question": "What happens to a mutually connected subgraph `Node1 -> Node2 -> Node1` once the only stack frame holding `Node1` returns?",
+    "options": [
+      "Stack frame pointers expand downward forever",
+      "A tracing GC locks both nodes into `.bss` permanently",
+      "The runtime promotes both nodes straight into static globals",
+      "No root can reach `Node1` or `Node2`, so reachability analysis classifies the entire island as collectable garbage"
+    ],
+    "answer": 3,
+    "explanation": "Reachability flows strictly outward from roots; internal cycles with zero incoming root paths become unreachable and safe to reclaim."
+  },
+  {
+    "question": "Why are long-lived event buses and unclosed callback registrations such a frequent source of production memory leaks in GC languages?",
+    "options": [
+      "The static/global emitter holds references to listener closures, keeping every captured variable and handler context reachable from roots",
+      "Event emitters disable generation 0 allocation completely",
+      "Callbacks convert primitive integers into `.text` pages",
+      "GC roots refuse to trace stack frames after an event fires"
+    ],
+    "answer": 0,
+    "explanation": "Because registered callbacks sit in long-lived emitter lists reachable from roots, failing to unsubscribe holds captured objects alive indefinitely."
+  }
+]

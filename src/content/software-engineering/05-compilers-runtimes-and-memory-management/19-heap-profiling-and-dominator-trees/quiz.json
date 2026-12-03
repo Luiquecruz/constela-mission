@@ -1,0 +1,57 @@
+[
+  {
+    "question": "In a heap snapshot with root `R` reaching `A` and `B`, and BOTH `A` and `B` referencing a shared `1,000`-byte `Cache`, what is the `immediateDominator` of `Cache`?",
+    "options": [
+      "`R`, because deleting `A` or `B` individually still leaves a live path to `Cache` via the other branch",
+      "`A`, because `A` appears earlier alphabetically",
+      "`B`, because `B` was traversed last",
+      "`null` (no immediate dominator)"
+    ],
+    "answer": 0,
+    "explanation": "Both `{SR, R, A}` and `{SR, R, B}` intersect to `{SR, R}`, making `R` the tightest node sitting on every path from roots to `Cache`."
+  },
+  {
+    "question": "Why does summing shallow bytes of all *reachable descendants* of node `u` overestimate true `retainedBytes`?",
+    "options": [
+      "Reachable descendants cannot hold pointers back to cycles",
+      "Any shared object reachable through a sibling branch stays alive even if `u` dies, so counting it in `u`'s retained size double-counts shared memory",
+      "Shallow bytes exclude object headers",
+      "Fixed-point iteration ignores root nodes"
+    ],
+    "answer": 1,
+    "explanation": "True retained size measures bytes freed strictly by freeing `u`; only nodes dominated by `u` become unreachable when `u` disappears."
+  },
+  {
+    "question": "Why must dominator analysis first compute the reachable subgraph from `roots` before running fixed-point set intersection?",
+    "options": [
+      "Unreachable nodes allocate negative shallow bytes",
+      "Sorting node IDs requires contiguous integers",
+      "Unreachable nodes have zero predecessors on any root path, so empty predecessor intersections break dominator equations and inflate total live bytes",
+      "Tracing collectors cannot emit JSON dumps"
+    ],
+    "answer": 2,
+    "explanation": "Unreachable islands have no valid root paths (`preds` may form unrooted cycles or empty entries) and represent collectable dead memory rather than live retained heap."
+  },
+  {
+    "question": "How can you find `idom(n)` directly once exact `dom(n)` sets converge for every reachable node?",
+    "options": [
+      "Pick any random predecessor of `n`",
+      "Sort predecessors by shallow size and take the largest",
+      "Pick `SUPER_ROOT` for every node regardless of depth",
+      "Pick the unique strict dominator `d` in `dom(n) \\ {n}` whose dominator set size equals `dom(n).size - 1`"
+    ],
+    "answer": 3,
+    "explanation": "Strict dominators of `n` form a total chain from `SUPER_ROOT` down to `n`, so each step adds exactly one node and `idom(n)` has `|dom(n)| - 1` dominators."
+  },
+  {
+    "question": "What does `immediateDominator === null` signify on a node returned by `analyzeHeapSnapshot`?",
+    "options": [
+      "The node is retained directly from the GC root set (or via multiple distinct root branches), dominated only by the virtual `SUPER_ROOT`",
+      "The node is unreachable dead garbage waiting to be swept",
+      "The node retains zero bytes including itself",
+      "The node holds circular self-references"
+    ],
+    "answer": 0,
+    "explanation": "When no real heap node dominates `n` (`dom(n) == {SUPER_ROOT, n}`), removing `n` from roots frees it directly without an intermediate heap dominator."
+  }
+]

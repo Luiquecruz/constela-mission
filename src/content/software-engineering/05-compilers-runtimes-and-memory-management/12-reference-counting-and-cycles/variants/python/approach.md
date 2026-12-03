@@ -1,0 +1,1 @@
+Store `dict[str, dict]` heap entries holding `size_bytes`, `root_refs`, `ref_count`, and `outgoing: set[str]`, cascading decrements through a `deque` worklist and finding unreachable cycles via root BFS.

@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Stop-the-World Pause",
+    "description": "A garbage collection interval during which all application threads halt at safepoints so the collector has an unchanging view of heap pointers."
+  },
+  {
+    "term": "Tail Latency Amplification",
+    "description": "The multiplicative increase in slow responses when a parent request waits on parallel downstream RPCs and any single shard hits a STW pause."
+  },
+  {
+    "term": "Safepoint",
+    "description": "A predictable instruction boundary injected by JIT/AOT compilers where thread registers and stack maps are consistent for GC root scanning."
+  },
+  {
+    "term": "Queuing Convoy Effect",
+    "description": "Post-pause backlog congestion where hundreds of requests buffered during a GC freeze compete simultaneously for CPU after threads unfreeze."
+  }
+]

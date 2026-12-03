@@ -1,0 +1,1 @@
+Extract the reachable subgraph via BFS from `roots`, solve exact dominator sets via fixed-point predecessor intersection anchored at virtual `SUPER_ROOT`, derive `immediateDominator` from dominator-set cardinalities, and sum each node's strictly dominated subgraph weights.

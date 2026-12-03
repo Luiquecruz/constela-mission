@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Suppose `A` starts rooted (`rootRefs=1`, `refCount=1`) and adds an edge `A -> B` (`B` starts rooted, `refCount=2`). After calling `releaseRoot('B')` then `releaseRoot('A')`, what happens to `B`?",
+    "options": [
+      "Both `A` and `B` reclaim: releasing `A` hits `refCount=0`, cascades decrement on `A -> B`, dropping `B` from `1` to `0`",
+      "Only `A` frees while `B` remains stuck forever at `refCount=1`",
+      "Both remain leaked until a cycle collector executes",
+      "`releaseRoot('B')` frees `B` immediately despite `A -> B` still pointing to `B`"
+    ],
+    "answer": 0,
+    "explanation": "Releasing `B`'s root lowers `B.refCount` from `2` to `1` (`A -> B` still holds it); then releasing `A` zeroes `A` and cascades `B.refCount` to `0`."
+  },
+  {
+    "question": "Why can pure reference counting never collect two objects connected via `X -> Y` and `Y -> X` after external roots are released?",
+    "options": [
+      "Cycle pointers live in read-only `.text` memory",
+      "Each object preserves `refCount >= 1` due to the other object's incoming edge, so neither hits zero locally",
+      "Reference counts overflow 64-bit registers",
+      "Self-referential structs cannot exist on heaps"
+    ],
+    "answer": 1,
+    "explanation": "Because reference counting only observes local edge counts rather than global root reachability, circular islands stay artificially alive at count `>= 1`."
+  },
+  {
+    "question": "What bug occurs if freeing a dead object forgets to decrement outgoing child counts before removing the object?",
+    "options": [
+      "Child objects jump straight back into stack frames",
+      "Circular references resolve automatically",
+      "Child objects retain stale phantom counts `>= 1` and leak permanently even when zero live parents remain",
+      "Parent object sizes double in `.bss`"
+    ],
+    "answer": 2,
+    "explanation": "Removing a dead node without releasing its outgoing edges leaves orphaned children waiting forever for decrements that will never arrive."
+  },
+  {
+    "question": "What key engineering trade-off makes reference counting attractive for latency-sensitive runtimes despite cycle handling costs?",
+    "options": [
+      "Reference counting uses zero extra memory bytes per object header",
+      "Reference counting prevents thread contention without atomics",
+      "Reference counting eliminates cache misses on pointer chasing",
+      "Objects reclaim incrementally the exact moment their final pointer drops, avoiding global tracing pauses for acyclic garbage"
+    ],
+    "answer": 3,
+    "explanation": "Reclamation work spreads evenly across normal pointer drops rather than accumulating massive uncollected garbage until a stop-the-world trace."
+  },
+  {
+    "question": "How do `detectLeakedCycles()` and CPython's `gc` identify which `refCount > 0` objects are actually leaked cycles?",
+    "options": [
+      "By tracing graph reachability from active root handles (`rootRefs > 0`) and flagging surviving live objects that are unreachable",
+      "By deleting every object older than 10 ticks unconditionally",
+      "By freeing objects with the largest `sizeBytes` first",
+      "By checking only objects with zero outgoing edges"
+    ],
+    "answer": 0,
+    "explanation": "Any live object unreachable via directed paths starting from live `rootRefs > 0` nodes belongs to an unrooted cyclic island."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What triggers a write barrier to insert an entry into a generational collector's remembered set?",
+    "options": [
+      "Writing a reference from a Tenured (Gen 2) parent object into a younger (Gen 0 or Gen 1) child object",
+      "Allocating a primitive integer variable on the call stack",
+      "Calling `majorCollect()` when Gen 0 is empty",
+      "Freeing an unrooted Gen 0 temporary object"
+    ],
+    "answer": 0,
+    "explanation": "Minor collections skip tracing Gen 2, so any old-to-young pointer must be recorded upfront in the remembered set as a pseudo-root for young GC."
+  },
+  {
+    "question": "If an unrooted Gen 2 object is left disconnected from all roots and you run `minorCollect()`, what happens to that object?",
+    "options": [
+      "It is reclaimed immediately in Gen 0",
+      "It remains untouched in Gen 2 until `majorCollect()` runs a full-heap mark-and-sweep",
+      "It drops back down to age 0 in Gen 1",
+      "It turns into a GC root automatically"
+    ],
+    "answer": 1,
+    "explanation": "Minor collections only traverse and sweep Gen 0/Gen 1 so pauses stay bounded; Tenured garbage waits for a full major collection."
+  },
+  {
+    "question": "Suppose `promotionAge = 2`. An object allocated in Gen 0 (`age = 0`) survives two minor collections while rooted. Which generation does it occupy afterward?",
+    "options": [
+      "Still Gen 0",
+      "Gen 1 permanently",
+      "Gen 2 (Tenured), after passing through Gen 1 after survival #1 (`age = 1`) and promoting on survival #2 (`age = 2`)",
+      "The native thread call stack"
+    ],
+    "answer": 2,
+    "explanation": "Survival #1 bumps `age` to `1` (< 2, moves to Gen 1); survival #2 bumps `age` to `2` (>= `promotionAge`), promoting the survivor to Gen 2."
+  },
+  {
+    "question": "What dangerous failure occurs if `minorCollect()` ignores the remembered set when tracing young objects?",
+    "options": [
+      "Major collections run on every single allocation",
+      "Gen 2 objects shrink to zero bytes",
+      "Promotion ages reset to negative numbers",
+      "A young object reachable solely through a live Gen 2 parent gets falsely reclaimed, causing dangling corruption"
+    ],
+    "answer": 3,
+    "explanation": "Without scanning old-to-young entries from the remembered set, minor GC cannot see pointers originating inside Gen 2 caches."
+  },
+  {
+    "question": "Why is **Gen 1** placed as an intermediate survivor tier between Gen 0 and Gen 2?",
+    "options": [
+      "To absorb multi-millisecond medium-lived request allocations so they can die cheaply in minor GC without bloating the Tenured Gen 2 heap",
+      "To disable remembered sets for Tenured objects",
+      "To store compiled `.text` machine code bytes",
+      "To convert circular references into reference-counted pointers"
+    ],
+    "answer": 0,
+    "explanation": "Gen 1 gives objects that survived one lucky collection edge a second chance to die cleanly before paying promotion cost into long-lived Gen 2."
+  }
+]

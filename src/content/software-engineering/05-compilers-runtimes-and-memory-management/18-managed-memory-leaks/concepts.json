@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Managed Memory Leak",
+    "description": "Unbounded heap growth in a garbage-collected runtime caused by unintentional reachability chains anchoring stale request objects to long-lived GC roots."
+  },
+  {
+    "term": "Post-GC Baseline Floor",
+    "description": "The minimum live retained memory measured immediately after full major GC sweeps, whose upward slope signals true memory retention leaks."
+  },
+  {
+    "term": "Closure Scope Retention",
+    "description": "Accidental memory pinning when a long-lived inner function shares a heap closure context object containing large variables captured alongside sibling closures."
+  },
+  {
+    "term": "Weak Reference Collection",
+    "description": "A dictionary or pointer table allowing GC to reclaim target keys and associated entries automatically once no strong roots reference those keys."
+  }
+]

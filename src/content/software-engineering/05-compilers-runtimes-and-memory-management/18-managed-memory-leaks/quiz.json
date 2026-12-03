@@ -1,0 +1,57 @@
+[
+  {
+    "question": "How can operations engineers distinguish normal temporary GC traffic from a true managed memory leak on heap dashboards?",
+    "options": [
+      "Measure whether the live heap baseline immediately *after* full major collections climbs steadily over time rather than returning to a steady floor",
+      "Check whether peak Gen 0 size hits non-zero values during requests",
+      "Verify whether `.bss` virtual memory equals executable binary size",
+      "Confirm every pointer aligns to 16 bytes"
+    ],
+    "answer": 0,
+    "explanation": "Normal allocation fluctuations drop cleanly back to a flat steady-state floor after each major GC; a rising post-GC baseline proves unreachable objects aren't forming—something is actively retaining them."
+  },
+  {
+    "question": "Why can registering an anonymous event listener per HTTP connection onto a global `EventBus` leak gigabytes even without storing explicit arrays?",
+    "options": [
+      "Event buses automatically promote `.text` segments into Gen 2",
+      "The global `EventBus` holds strong references to every unremoved listener closure, rooting the captured connection state indefinitely",
+      "Anonymous listeners bypass stack frame popping",
+      "Garbage collectors refuse to run when timers exist"
+    ],
+    "answer": 1,
+    "explanation": "Until `removeListener` / unsubscribe removes the callback from the global singleton, the callback and every variable in its closure stay reachable from roots."
+  },
+  {
+    "question": "Why does switching per-object metadata lookup from `Map` to `WeakMap` (or weak keys) eliminate leaks when caching attributes for short-lived connections?",
+    "options": [
+      "Weak collections store entries inside `.bss` zero pages",
+      "Weak collections skip hash collisions completely",
+      "Entries inside weak-keyed maps do not count as strong reachability edges, letting GC collect keys and entries automatically once connections drop",
+      "Weak collections run on stack pointers instead of heaps"
+    ],
+    "answer": 2,
+    "explanation": "Strong `Map` keys anchor expired connection objects as reachable forever; weak keys drop passively as soon as callers release strong references."
+  },
+  {
+    "question": "Why did a static metrics cache `memoCache[tenantKey]` cause `OOMKilled` crashes after 10 days even though every entry took only `500` bytes?",
+    "options": [
+      "500 bytes exceeds thread stack alignment",
+      "Collectors leak objects under 1 KiB deliberately",
+      "Static maps convert strings into `double` floats",
+      "Without capacity caps, TTL expiry, or LRU eviction, unique keys accumulate monotonically across days until RAM exhausts container cgroups"
+    ],
+    "answer": 3,
+    "explanation": "Even tiny objects retained unboundedly in a global dictionary grow monotonically with request cardinality until breaching physical container memory limits."
+  },
+  {
+    "question": "How can a shared closure context accidentally retain a large temporary buffer that a long-lived helper callback never even reads?",
+    "options": [
+      "When two nested functions inside one outer scope share a single heap context record containing variables captured by either sibling closure",
+      "When both functions allocate local integers on the CPU stack",
+      "When the JIT compiles expressions into register VMs",
+      "When ASLR randomizes virtual addresses at startup"
+    ],
+    "answer": 0,
+    "explanation": "In scopes sharing one heap context object across sibling closures, keeping one tiny closure alive pins all variables held in that shared context record."
+  }
+]

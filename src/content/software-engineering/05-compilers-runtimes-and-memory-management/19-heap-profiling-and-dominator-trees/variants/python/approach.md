@@ -1,0 +1,1 @@
+Compute reverse-post-order reachability via iterative DFS from `roots`, solve fixed-point dominator sets anchored at virtual index `0`, extract immediate dominators from dominator set sizes, and sum strictly dominated shallow bytes.

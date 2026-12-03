@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What triggers an infinite loop or exponential blowup when tracing cyclic graphs like `A -> B -> A`?",
+    "options": [
+      "Failing to check and record `marked = true` before pushing neighbor nodes onto the traversal worklist",
+      "Clearing mark bits at the end of the sweep phase",
+      "Tracking object byte sizes in an integer hash map",
+      "Sorting reclaimed object IDs lexicographically"
+    ],
+    "answer": 0,
+    "explanation": "If a collector traverses outgoing neighbors without filtering already-marked nodes upfront, `A` and `B` keep enqueueing each other endlessly."
+  },
+  {
+    "question": "An object `cache` survived GC cycle #1, then was detached from all roots before cycle #2. If cycle #1 forgot to clear `marked` flags on survivors, what happens during cycle #2?",
+    "options": [
+      "Cycle #2 marks `cache` twice and double-frees it",
+      "Cycle #2 observes `marked == true` leftover from cycle #1 and skips sweeping `cache`, leaking dead objects permanently",
+      "Cycle #2 throws a reference count underflow",
+      "`cache` promotes back into the call stack frame"
+    ],
+    "answer": 1,
+    "explanation": "Mark bits represent reachability for the *current* cycle only; stale `true` bits trick the sweep pass into preserving dead unrooted objects forever."
+  },
+  {
+    "question": "Why does mark-and-sweep handle unreachable circular islands effortlessly where pure reference counting leaks them?",
+    "options": [
+      "Mark-and-sweep deletes all objects containing outgoing edges unconditionally",
+      "Mark-and-sweep enforces compiler tail-call optimization",
+      "Tracing begins strictly from external roots, so disconnected internal cycles never get visited or marked regardless of internal edge counts",
+      "Mark-and-sweep stores every edge on disk"
+    ],
+    "answer": 2,
+    "explanation": "Because reachability flows strictly from the root set outward, internal cycles detached from roots stay White and sweep away cleanly."
+  },
+  {
+    "question": "Why should a production GC mark pass walk deep linked structures via an explicit worklist loop instead of naive call-stack recursion?",
+    "options": [
+      "Recursive functions cannot mark integer payloads",
+      "Explicit loops compress pointers from 64 bits to 32 bits",
+      "Worklists eliminate the sweep pass entirely",
+      "A 100,000-node linked list would crash recursive marking with a fatal native stack overflow during GC itself"
+    ],
+    "answer": 3,
+    "explanation": "Using an iterative queue/stack in heap or dedicated scratch memory bounds native stack consumption to O(1) regardless of heap graph depth."
+  },
+  {
+    "question": "In the tri-color marking abstraction, what distinguishes a **Grey** object from a **Black** object?",
+    "options": [
+      "A Grey object has been reached/marked but its outgoing edges are not yet scanned, whereas a Black object is marked and all its direct neighbors are already marked/queued",
+      "A Grey object is scheduled for sweeping while a Black object is dead",
+      "Grey objects sit on the stack while Black objects sit in `.bss`",
+      "Grey objects hold zero outgoing edges"
+    ],
+    "answer": 0,
+    "explanation": "Grey marks the frontier worklist waiting to scan outgoing children; once all children are marked/queued Grey, the parent turns Black."
+  }
+]

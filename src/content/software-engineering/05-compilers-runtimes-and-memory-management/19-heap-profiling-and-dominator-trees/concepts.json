@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Shallow Size",
+    "description": "Direct byte memory occupied by a single object's own header and fields excluding child objects it references."
+  },
+  {
+    "term": "Retained Size",
+    "description": "Total shallow bytes of an object plus every reachable descendant strictly dominated by it—exact memory freed if that object becomes unreachable."
+  },
+  {
+    "term": "Dominator",
+    "description": "A node d that appears on every directed path from the GC root set to node n, computed via fixed-point predecessor intersection."
+  },
+  {
+    "term": "Immediate Dominator",
+    "description": "The closest strict dominator parent above a reachable node in the dominator tree, or null when directly dominated only by virtual SUPER_ROOT."
+  }
+]

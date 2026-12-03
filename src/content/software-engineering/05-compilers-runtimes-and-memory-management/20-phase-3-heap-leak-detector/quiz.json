@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does flagging objects strictly by highest total byte size in a single heap snapshot generate frequent false positives in production?",
+    "options": [
+      "Healthy bounded LRU caches and lookup tables occupy massive static footprints without growing over time, whereas real leaks climb continuously across snapshots",
+      "Static caches always live inside `.text` pages with zero retained bytes",
+      "Small objects under 100 bytes never contribute to Out-of-Memory crashes",
+      "Single heap snapshots omit all GC root pointers"
+    ],
+    "answer": 0,
+    "explanation": "A leak is defined by positive retention *derivative* over time, not large steady-state magnitude; healthy bounded caches flatten quickly."
+  },
+  {
+    "question": "Suppose an unreachable circular subgraph doubles in size (`5 KB -> 10 KB -> 15 KB`) across three snapshots while `roots` stays unchanged. How should `analyzeMemoryTraffic` classify it?",
+    "options": [
+      "Flag it as the primary `topRetainers` entry",
+      "Filter all unreachable nodes out during root reachability tracing before computing tag totals, reporting `netHeapGrowthBytes = 0` and `leakDetected = false`",
+      "Double `minRetainedSlopeBytesPerTick` automatically",
+      "Convert all unreachable nodes into active GC roots"
+    ],
+    "answer": 1,
+    "explanation": "Unreachable nodes are dead pre-GC allocation noise that the next collection reclaims; counting them produces false leak alerts."
+  },
+  {
+    "question": "In `analyzeMemoryTraffic`, which three conditions must ALL hold for a reachable `tag` to appear in `suspectTags`?",
+    "options": [
+      "`initialBytes > 0`, `finalBytes > 1000`, and `growthTicks === 0`",
+      "`finalBytes === initialBytes` and `slopeBytesPerTick === 0`",
+      "`netGrowthBytes >= minNetGrowthBytes`, `growthTicks >= minGrowthTicks`, and `slopeBytesPerTick >= minRetainedSlopeBytesPerTick`",
+      "`tag === 'root'` and `consecutiveGrowthTicks === 0`"
+    ],
+    "answer": 2,
+    "explanation": "Requiring sustained step count, minimum absolute net growth, and minimum slope rate blocks noisy short blips and static buffers alike."
+  },
+  {
+    "question": "Why does `topRetainers` use dominator `retainedGrowthBytes` (`finalRetained - initialRetained`) instead of shallow byte growth alone?",
+    "options": [
+      "Retainer parent objects (like `EventBus` or `SessionMap`) rarely grow shallowly themselves; their dominator *retained* bytes capture the entire growing subtree they anchor",
+      "Shallow bytes are always negative for container roots",
+      "Dominator trees skip root pointers completely",
+      "Retained bytes ignore child nodes referenced by arrays"
+    ],
+    "answer": 0,
+    "explanation": "A global dictionary object has tiny shallow bytes (`64` bytes), yet its retained footprint balloons linearly as leaked keys accumulate beneath it."
+  },
+  {
+    "question": "If reachable heap byte totals across 4 sequential ticks are `[100, 200, 150, 300]`, what is `consecutiveGrowthTicks`?",
+    "options": [
+      "3",
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "Transitions are `+100` (streak `1`), `-50` (reset to `0`), `+150` (streak `1`); the longest contiguous run of strictly increasing snapshots is `1`."
+  }
+]
