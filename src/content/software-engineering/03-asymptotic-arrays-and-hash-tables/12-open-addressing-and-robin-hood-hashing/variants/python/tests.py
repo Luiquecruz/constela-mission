@@ -51,3 +51,19 @@ async def _():
     table.insert("y", "2")
     await capture_error(lambda: table.insert("z", "3"))
     await capture_error(lambda: table.insert(123, "v"))
+
+
+@test("keeps robin hood lookups accurate after reusing tombstone slots")
+def _():
+    hashes = {"a": 0, "b": 0, "c": 0, "d": 1}
+    table = mod.OpenAddressingTable(5, "robin-hood", lambda k: hashes.get(k, 0))
+    table.insert("a", "1")
+    table.insert("b", "2")
+    table.insert("c", "3")
+    assert table.delete("b") is True
+    table.insert("d", "4")
+
+    assert table.get("c") == {"found": True, "value": "3", "probes": 3}
+    assert table.insert("c", "30")["probes"] == 3
+    assert table.get("c") == {"found": True, "value": "30", "probes": 3}
+    assert table.stats()["size"] == 3

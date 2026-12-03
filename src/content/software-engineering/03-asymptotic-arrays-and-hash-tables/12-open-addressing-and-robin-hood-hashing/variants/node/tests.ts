@@ -46,3 +46,18 @@ test('rejects invalid capacities, strategies, and key types', () => {
   expect(() => table.insert(123 as unknown as string, 'v')).toThrow();
   expect(() => table.insert('k', null as unknown as string)).toThrow();
 });
+
+test('keeps robin hood lookups accurate after reusing tombstone slots', () => {
+  const hashes: Record<string, number> = { a: 0, b: 0, c: 0, d: 1 };
+  const table = new mod.OpenAddressingTable(5, 'robin-hood', (k) => hashes[k] ?? 0);
+  table.insert('a', '1');
+  table.insert('b', '2');
+  table.insert('c', '3');
+  expect(table.delete('b')).toBe(true);
+  table.insert('d', '4');
+
+  expect(table.get('c')).toEqual({ found: true, value: '3', probes: 3 });
+  expect(table.insert('c', '30').probes).toBe(3);
+  expect(table.get('c')).toEqual({ found: true, value: '30', probes: 3 });
+  expect(table.stats().size).toBe(3);
+});

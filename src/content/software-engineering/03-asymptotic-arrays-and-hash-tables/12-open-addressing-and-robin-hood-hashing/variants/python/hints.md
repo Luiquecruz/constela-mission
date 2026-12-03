@@ -6,4 +6,4 @@ Use a dictionary `dict[int, ...]` for sparse storage so initializing a 100,000-s
 
 ---
 
-In Robin Hood lookups, stop early whenever an occupied slot's `psl` is strictly smaller than the current probe distance `dist`.
+In Robin Hood lookups, stop early whenever an occupied slot's `psl` is strictly smaller than `dist` only as long as tombstone reuse has not invalidated that distance invariant; once a tombstone is reused in `"robin-hood"` mode, scan until `EMPTY` or `capacity` slots.
