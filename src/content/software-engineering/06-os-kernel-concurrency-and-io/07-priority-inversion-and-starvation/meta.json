@@ -1,0 +1,17 @@
+{
+  "title": "Priority Inversion, Priority Inheritance, and Starvation",
+  "summary": "Understanding priority inversion disasters where low-priority lock holders stall high-priority threads, Priority Inheritance Protocols, and aging against starvation.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "sre"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: PI-Futex (Priority Inheritance)",
+      "url": "https://docs.kernel.org/locking/pi-futex.html"
+    },
+    {
+      "label": "ACM Digital Library: Priority Inheritance Protocols for Real-Time Synchronization",
+      "url": "https://dl.acm.org/doi/10.1109/12.57058"
+    }
+  ]
+}

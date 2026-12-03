@@ -1,0 +1,1 @@
+Pass over `requests` twice (or compute both accumulators in one loop): unbuffered issues one trap per request, while batched coalesces adjacent non-blocking writes inside `batchBufferBytes`/`maxPendingOps` bounds and flushes cleanly before blocking ops and at stream end.

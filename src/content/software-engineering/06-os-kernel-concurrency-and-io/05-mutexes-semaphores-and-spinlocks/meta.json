@@ -1,0 +1,17 @@
+{
+  "title": "Mutexes, Counting Semaphores, and Spinlocks",
+  "summary": "Building ownership-checked Mutexes, bounded Counting Semaphores, and a spinlock vs. sleeping-mutex cost model balancing busy-wait CPU burn against context-switch latency.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: Futexes and Mutexes vs. Spinlocks",
+      "url": "https://docs.kernel.org/locking/locktypes.html"
+    },
+    {
+      "label": "Linux Programmer's Manual: sem_overview(7) Counting Semaphores",
+      "url": "https://man7.org/linux/man-pages/man7/sem_overview.7.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Priority Inversion",
+    "description": "A scheduling anomaly where a high-priority thread waiting on a mutex held by a low-priority thread gets preempted indirectly by unrelated medium-priority CPU work."
+  },
+  {
+    "term": "Priority Inheritance",
+    "description": "A kernel locking protocol that temporarily elevates a lock holder's priority to the highest priority of any thread blocked waiting on that lock."
+  },
+  {
+    "term": "Starvation",
+    "description": "Indefinite scheduling or resource deprivation experienced by ready threads repeatedly bypassed by higher-priority or continually arriving competitors."
+  },
+  {
+    "term": "Aging",
+    "description": "A scheduler fairness mechanism that gradually boosts the effective priority of queued threads over waiting duration so starved tasks run."
+  }
+]

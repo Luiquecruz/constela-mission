@@ -1,0 +1,1 @@
+Validate config and request dictionaries cleanly, accumulate unbuffered trap/copy/context-switch costs per item, and simulate Ring 3 batch buffering with explicit pre-overflow, pre-blocking, and trailing-EOF flushes.

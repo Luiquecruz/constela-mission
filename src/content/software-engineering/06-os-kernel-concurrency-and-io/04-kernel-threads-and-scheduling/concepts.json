@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Kernel Thread",
+    "description": "An OS-scheduled execution context sharing its parent process virtual address space and file descriptors while maintaining private registers and call stack."
+  },
+  {
+    "term": "Preemptive Scheduling",
+    "description": "Kernel timer-driven interruption suspending active threads after a time slice so competing runnable threads share CPU cores fairly."
+  },
+  {
+    "term": "Virtual Runtime (vruntime)",
+    "description": "A priority-weighted cumulative CPU time metric tracked in Linux CFS's Red-Black runqueue to dispatch the least-served runnable thread next."
+  },
+  {
+    "term": "Thread Oversubscription",
+    "description": "Running far more active CPU-bound threads than physical CPU cores, wasting throughput on constant context switching and cache thrashing."
+  }
+]

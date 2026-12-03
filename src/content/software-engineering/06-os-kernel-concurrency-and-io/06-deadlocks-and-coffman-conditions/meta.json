@@ -1,0 +1,17 @@
+{
+  "title": "Deadlocks, Wait-For Graphs, and Coffman Prevention",
+  "summary": "Detecting multi-hop wait-for deadlocks across competing lock holders and eliminating circular wait cycles by enforcing canonical ordinal lock ordering.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: Lockdep Runtime Locking Correctness Validator",
+      "url": "https://docs.kernel.org/locking/lockdep-design.html"
+    },
+    {
+      "label": "ACM Digital Library: System Deadlocks (Coffman Conditions)",
+      "url": "https://dl.acm.org/doi/10.1145/356586.356588"
+    }
+  ]
+}
