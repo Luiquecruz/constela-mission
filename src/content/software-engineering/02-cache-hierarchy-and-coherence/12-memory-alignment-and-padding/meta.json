@@ -1,0 +1,21 @@
+{
+  "title": "Memory Alignment and Padding Against False Sharing",
+  "summary": "How natural alignment generates internal and tail padding, how ordering fields largest-first shrinks struct strides, and how cache-line isolation separates concurrently written counters.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Microsoft Learn: Alignment in C++ and Struct Layout",
+      "url": "https://learn.microsoft.com/en-us/cpp/cpp/alignment-cpp-declarations"
+    },
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    }
+  ]
+}
