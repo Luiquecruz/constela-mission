@@ -1,0 +1,17 @@
+{
+  "title": "Load Factor Thresholds and Rehashing Cost",
+  "summary": "Why open-addressing probe lengths explode near full occupancy, how load-factor thresholds trigger geometric rehashing, and why duplicates must not trigger spurious resizes.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Google Abseil / SwissTable Max Load Factor (ACM)",
+      "url": "https://dl.acm.org/doi/10.1145/3129633"
+    },
+    {
+      "label": "CPython Dict Implementation and Compaction (PEP 468 / CPython Docs)",
+      "url": "https://docs.python.org/3/faq/design.html#how-are-dictionaries-implemented-in-cpython"
+    }
+  ]
+}

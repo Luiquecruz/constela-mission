@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Separate Chaining",
+    "description": "A collision resolution strategy storing all colliding entries sharing a bucket index inside a per-bucket chain."
+  },
+  {
+    "term": "Load Factor",
+    "description": "The ratio of stored unique keys to total hash buckets, determining expected chain length per lookup."
+  },
+  {
+    "term": "In-Place Upsert",
+    "description": "Updating an existing matching key's value inside its bucket rather than inserting duplicate records for the same key."
+  },
+  {
+    "term": "Max Chain Length",
+    "description": "The largest number of entries stored in any single bucket, bounding worst-case key lookup cost."
+  }
+]
