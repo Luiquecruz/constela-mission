@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What does an optimizing JIT compiler emit before executing unboxed native integer arithmetic on dynamic language values?",
+    "options": [
+      "A lightweight type guard verifying that operands carry expected runtime tags, branching to a deoptimization stub only on mismatch",
+      "A complete garbage collection pass on every arithmetic operation",
+      "A secondary AST lexer to re-parse the function body",
+      "A mutex lock around every CPU register"
+    ],
+    "answer": 0,
+    "explanation": "Fast-path JIT code emits a predictable one- or two-cycle tag/shape check guard and only falls back to expensive frame reconstruction if the guard actually fails."
+  },
+  {
+    "question": "Why does initializing an optional property only inside an `if` branch hurt hot callers that inspect arrays of those objects?",
+    "options": [
+      "Optional properties forbid numeric arithmetic completely",
+      "Different property subsets and creation orders split instances into multiple hidden shapes, eroding inline caches and triggering deopts",
+      "The operating system places optional fields into swap memory",
+      "Adding properties dynamically doubles the CPU clock period"
+    ],
+    "answer": 1,
+    "explanation": "Conditional property additions create distinct object maps across instances; initializing every field upfront (even with `null`) keeps every instance on one shared monomorphic shape."
+  },
+  {
+    "question": "What happens when a helper function gets compiled assuming integer inputs, receives `null` once, gets re-optimized, and repeatedly sees mixed types?",
+    "options": [
+      "The JIT turns off bounds checks across the entire OS kernel",
+      "Execution silently drops null results to avoid deoptimization",
+      "After hitting bailout caps, the runtime marks the function unoptimizable (`never optimize`), leaving it permanently slower",
+      "The runtime promotes all callers into ahead-of-time native binaries"
+    ],
+    "answer": 2,
+    "explanation": "To stop burning compile CPU in infinite compile-bailout cycles, JIT engines track deopt counts and stop optimizing functions that repeatedly fail guards."
+  },
+  {
+    "question": "Which operation converts a fast dense numeric array into a slower sparse or boxed element representation in many dynamic JIT runtimes?",
+    "options": [
+      "Iterating forward sequentially with a standard `for` loop",
+      "Storing small 32-bit integers sequentially using `.push()`",
+      "Pre-allocating a fixed `Float64Array`",
+      "Removing an interior item via `delete arr[index]` leaving an uninitialized hole or mixing strings into a number array"
+    ],
+    "answer": 3,
+    "explanation": "Creating holes (`delete arr[i]`) or mixing object/string values into an integer array forces the runtime out of dense unboxed backing elements into slower boxed or dictionary storage."
+  },
+  {
+    "question": "Where should untrusted external JSON inputs with unpredictable types be normalized to preserve JIT performance?",
+    "options": [
+      "Once at the API/parsing boundary into uniform monomorphic typed objects before hot domain loops execute",
+      "Inside the innermost loop body on every iteration",
+      "By turning off all JIT compilers globally across the server",
+      "Inside final serialization after all calculations finish"
+    ],
+    "answer": 0,
+    "explanation": "Sanitizing and normalizing mixed external payloads at system entry isolates variance from hot internal loops so inner paths remain monomorphic and unboxed."
+  }
+]

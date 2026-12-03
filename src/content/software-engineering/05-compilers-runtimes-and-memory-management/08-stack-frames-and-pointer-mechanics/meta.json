@@ -1,0 +1,17 @@
+{
+  "title": "Call Stack Frames, Frame Pointers, and Stack Pointers",
+  "summary": "Simulating downward-growing call stack frames, return-address and saved-FP linkage, alignment rounding, peak depth telemetry, and atomic stack-overflow protection.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "System V AMD64 ABI Specification (Stack Alignment and Frame Layout)",
+      "url": "https://github.com/hjl-tools/x86-psABI/wiki/x86-64-psABI-1.0.pdf"
+    },
+    {
+      "label": "ARM64 Procedure Call Standard: Frame Pointers and Stack Pointers",
+      "url": "https://developer.arm.com/documentation/den0024/a"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "title": "Compilers, Runtimes, Stack/Heap, and Garbage Collection",
+  "description": "How source code becomes IR and JIT/AOT machine code, how process address spaces, stack frames, and heap allocators work, and how tracing, generational, and concurrent garbage collectors and heap profilers prevent pauses and memory leaks."
+}

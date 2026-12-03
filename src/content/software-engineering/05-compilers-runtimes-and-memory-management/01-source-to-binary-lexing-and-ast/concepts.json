@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Lexical Analysis",
+    "description": "The front-end pass that scans raw character streams linearly into typed tokens annotated with line and column positions while stripping comments and whitespace."
+  },
+  {
+    "term": "Abstract Syntax Tree",
+    "description": "A tree representation of source grammar where nodes capture operators, declarations, and precedence hierarchy without keeping redundant punctuation tokens."
+  },
+  {
+    "term": "Semantic Analysis",
+    "description": "Compiler passes over the AST that resolve variable scopes via symbol tables, check type rules, and reject illegal control-flow constructs."
+  },
+  {
+    "term": "Symbol Table",
+    "description": "A scoped lookup structure mapping declared identifiers to their types, mutability, storage locations, and lexical visibility."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A heap with 16-byte alignment receives `malloc(19)`. How many aligned bytes are allocated and how many bytes count as internal fragmentation?",
+    "options": [
+      "32 allocated bytes and 13 bytes of internal fragmentation",
+      "19 allocated bytes and 0 bytes of internal fragmentation",
+      "24 allocated bytes and 5 bytes of internal fragmentation",
+      "32 allocated bytes and 19 bytes of internal fragmentation"
+    ],
+    "answer": 0,
+    "explanation": "Rounding `19` up to a multiple of `16` allocates `32` bytes, trapping `32 - 19 = 13` unused internal bytes inside that live chunk."
+  },
+  {
+    "question": "Suppose `freeBytes = 256` split evenly across two separated `128`-byte free blocks. What is `externalFragmentationRatio`?",
+    "options": [
+      "0.0",
+      "0.5",
+      "1.0",
+      "0.25"
+    ],
+    "answer": 1,
+    "explanation": "`largestFreeBlock = 128` out of `freeBytes = 256`, so `1 - 128 / 256 = 0.5`—meaning half of free capacity cannot form one contiguous block."
+  },
+  {
+    "question": "Three consecutive blocks exist in order: `[Free: 0..64]`, `[Live B: 64..128]`, `[Free: 128..192]`. When `free(B)` runs, how many free blocks should remain in that range?",
+    "options": [
+      "Three separate 64-byte free blocks",
+      "Two free blocks (`64` and `128` bytes)",
+      "One merged contiguous 192-byte free block (`0..192`)",
+      "Zero free blocks until GC triggers"
+    ],
+    "answer": 2,
+    "explanation": "Because `B` bridges both neighbors, bidirectional coalescing merges `0..64`, `64..128`, and `128..192` into a single contiguous `[0..192]` free interval."
+  },
+  {
+    "question": "Why does best-fit placement leave large free regions intact longer than first-fit placement in mixed-size workloads?",
+    "options": [
+      "Best-fit disables alignment rounding",
+      "Best-fit compacts live pointers automatically",
+      "Best-fit allocates downward from the stack limit",
+      "Best-fit selects the smallest gap large enough for small requests instead of carving slices out of an early large hole"
+    ],
+    "answer": 3,
+    "explanation": "Carving small chunks from the smallest fitting gap avoids breaking large contiguous intervals when small holes already match well."
+  },
+  {
+    "question": "What bug occurs if an allocator allows `free(blockId)` to succeed twice on the same `blockId`?",
+    "options": [
+      "Free-list accounting corrupts `freeBytes` past `totalBytes` or creates overlapping duplicate free entries that hand the same memory twice",
+      "Stack pointers flip direction upward",
+      "Internal fragmentation drops below zero cleanly",
+      "`.rodata` constants convert to mutable integers"
+    ],
+    "answer": 0,
+    "explanation": "Double freeing re-adds already-free memory to free-list intervals or coalesced totals, corrupting heap integrity and causing use-after-free bugs."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "When pushing a frame of aligned size `32` onto a downward-growing stack whose current `SP` is `4096`, what is the new `SP`?",
+    "options": [
+      "4064",
+      "4128",
+      "4080",
+      "4096"
+    ],
+    "answer": 0,
+    "explanation": "Downward stack allocation subtracts `frameSizeBytes` from `SP`, moving from `4096` down to `4096 - 32 = 4064`."
+  },
+  {
+    "question": "With `16`-byte frame alignment and `16`-byte header (`returnAddress` + `savedFp`), what `frameSizeBytes` must be allocated for a function needing `5` local bytes?",
+    "options": [
+      "21 bytes",
+      "32 bytes",
+      "16 bytes",
+      "24 bytes"
+    ],
+    "answer": 1,
+    "explanation": "Raw space is `16 + 5 = 21` bytes; rounding up to the nearest multiple of `16` yields `32` bytes (`ceil(21 / 16) * 16`)."
+  },
+  {
+    "question": "Why does each activation frame store `savedFp` alongside `returnAddress`?",
+    "options": [
+      "To increase stack depth limits dynamically",
+      "To let the heap allocator compact old frames",
+      "So popping restores the caller's exact Frame Pointer and profilers can walk the linked frame chain cleanly",
+      "To convert integer locals into floating-point registers"
+    ],
+    "answer": 2,
+    "explanation": "Saving the caller's `FP` links every active frame in a backward pointer chain, enabling instant O(1) pop restoration and fast stack unwinding."
+  },
+  {
+    "question": "If pushing a frame would cause `usedBytes + frameSizeBytes > maxBytes`, how should the stack machine respond?",
+    "options": [
+      "Push a truncated frame at half size",
+      "Reset `SP` back to `stackTopAddress` silently",
+      "Zero out the previous frame's locals",
+      "Reject the push with an overflow error while leaving `SP`, `FP`, and existing frames completely untouched"
+    ],
+    "answer": 3,
+    "explanation": "Failing atomically before mutating stack state preserves existing stack telemetry so diagnostic handlers or callers remain consistent."
+  },
+  {
+    "question": "Why do production Linux/macOS observability teams often compile binaries with frame pointers preserved (`-fno-omit-frame-pointer`)?",
+    "options": [
+      "Kernel eBPF and hardware profilers can walk the `savedFp` chain in nanoseconds with minimal CPU overhead",
+      "It turns off virtual memory page faults",
+      "It packs multiple stack frames onto the heap automatically",
+      "It eliminates return addresses completely"
+    ],
+    "answer": 0,
+    "explanation": "Frame-pointer unwinding reads only sequential pointers along the stack rather than parsing bulky DWARF tables on every profiler sample."
+  }
+]

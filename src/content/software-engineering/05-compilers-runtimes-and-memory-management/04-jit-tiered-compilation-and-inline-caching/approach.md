@@ -1,0 +1,1 @@
+Track a call-site state machine combining a set of cached hidden shapes for inline caching (`uninitialized -> monomorphic -> polymorphic -> megamorphic`) with a tier/hotness state machine (`interpreter -> baseline -> optimized`, plus bailout on speculative numeric type mismatch).

@@ -1,0 +1,17 @@
+{
+  "title": "Process Address Space: Text, Data, BSS, Heap, and Stack",
+  "summary": "Understanding how operating systems organize a process's virtual address space into read-only Text, initialized Data, zero-filled BSS, upward-growing Heap, and downward-growing Stack segments.",
+  "level": "beginner",
+  "tags": ["theory", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Memory Management Documentation",
+      "url": "https://docs.kernel.org/admin-guide/mm/index.html"
+    },
+    {
+      "label": "Linux Programmer's Manual: proc(5) Process Memory Maps",
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html"
+    }
+  ]
+}

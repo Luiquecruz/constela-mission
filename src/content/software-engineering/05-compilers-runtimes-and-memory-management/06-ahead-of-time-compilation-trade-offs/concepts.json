@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Ahead-of-Time Compilation",
+    "description": "Translating source code or IR completely into native CPU machine code during build time prior to deployment."
+  },
+  {
+    "term": "Cold-Start Latency",
+    "description": "Elapsed time between spawning a fresh process or container and serving its first request at normal speed, inflated by JIT warm-up and bytecode loading."
+  },
+  {
+    "term": "Tree Shaking (Binary Trimming)",
+    "description": "Static whole-program reachability analysis at link time that deletes unused classes, methods, and runtime subsystems to shrink AOT executable size."
+  },
+  {
+    "term": "Profile-Guided Optimization",
+    "description": "Feeding real execution branch and hot-path profiles collected during benchmark runs back into an AOT compiler to match live JIT layout decisions."
+  }
+]

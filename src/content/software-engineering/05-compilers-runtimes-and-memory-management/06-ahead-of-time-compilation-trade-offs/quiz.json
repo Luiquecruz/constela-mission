@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does Ahead-of-Time (AOT) compilation dramatically shrink runtime memory consumption compared to a tiered JIT runtime?",
+    "options": [
+      "AOT removes the need for a JIT compiler, bytecode caches, and profiling counters in production RAM while enabling static binary trimming",
+      "AOT disables virtual memory pages and writes objects straight to CPU L1 cache",
+      "AOT prohibits heap allocations entirely",
+      "AOT converts every pointer into a 16-bit integer"
+    ],
+    "answer": 0,
+    "explanation": "Shipping precompiled native machine code avoids loading bytecode engines, compiler threads, and profiling tables into every container's live memory."
+  },
+  {
+    "question": "Under which constraint is JIT compilation strictly disallowed on certain mobile or embedded platforms, making AOT mandatory?",
+    "options": [
+      "Hardware lacks L2 cache associativity",
+      "Security policies (`W^X`) forbid runtime processes from marking dynamically allocated memory pages both writable and executable",
+      "The operating system lacks TCP sockets",
+      "Stack pointers grow downward instead of upward"
+    ],
+    "answer": 1,
+    "explanation": "Enforcing strict Write-XOR-Execute (`W^X`) permissions prevents dynamic code generation buffers from becoming executable at runtime, requiring pre-signed AOT binaries."
+  },
+  {
+    "question": "Why can a long-running warmed-up JIT occasionally outperform a generic portable AOT binary on polymorphic interface calls?",
+    "options": [
+      "JIT skips reading RAM completely",
+      "AOT binaries cannot execute bitwise shifts",
+      "A JIT observes concrete runtime implementations and host CPU SIMD capabilities live, enabling speculative devirtualization and microarchitecture tuning",
+      "JIT deletes unused branches from OS kernel drivers"
+    ],
+    "answer": 2,
+    "explanation": "While generic AOT targets lowest-common-denominator instructions and static types, live JIT specializes code paths for actual dominant classes and host CPU features."
+  },
+  {
+    "question": "What fails at runtime if an AOT-trimmed microservice relies on unannotated dynamic reflection (`Assembly.Load` or string-named DTO lookup)?",
+    "options": [
+      "The CPU executes bytecode twice as fast",
+      "The JIT automatically spawns a fallback thread",
+      "Branch predictors flip from static to dynamic mode",
+      "Static tree shaking may strip types that appeared unreferenced statically, triggering missing-metadata crashes at runtime"
+    ],
+    "answer": 3,
+    "explanation": "Static trimmers trace explicit static references; dynamically named reflection targets risk deletion unless configured via source generators or explicit roots."
+  },
+  {
+    "question": "How does Profile-Guided Optimization (PGO) close most of the steady-state peak performance gap between AOT and JIT?",
+    "options": [
+      "By recording hot call graphs and branch probabilities during representative staging workloads and feeding them into build-time AOT layout and inlining",
+      "By embedding a full optimizing JIT compiler inside the AOT executable",
+      "By disabling compiler optimizations for cold loops",
+      "By doubling the process stack limit before compilation"
+    ],
+    "answer": 0,
+    "explanation": "PGO gives an AOT compiler accurate empirical branch weights, dominant target types, and hot/cold code separation without keeping a JIT compiler alive in production."
+  }
+]

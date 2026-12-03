@@ -1,0 +1,21 @@
+{
+  "title": "Execution Runtimes: V8, CPython, and the .NET CLR",
+  "summary": "Comparing how V8, CPython, and the .NET CLR manage object layouts, bytecode execution, JIT tiering, and garbage collection under real server workloads.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "V8 Design Elements: Ignition, Sparkplug, and TurboFan",
+      "url": "https://v8.dev/docs"
+    },
+    {
+      "label": "Python Internals and Adaptive Specialized Bytecode (PEP 659)",
+      "url": "https://peps.python.org/pep-0659/"
+    },
+    {
+      "label": ".NET Common Language Runtime (CLR) Execution Overview",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/clr"
+    }
+  ]
+}

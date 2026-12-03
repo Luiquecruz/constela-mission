@@ -1,0 +1,1 @@
+Maintain a `freeList` array sorted ascending by `offset` alongside a `Map` of active live allocations keyed by `blockId`. Select blocks via `first-fit` or `best-fit`, split leftover space cleanly, and perform bidirectional neighbor coalescing on every `free`.

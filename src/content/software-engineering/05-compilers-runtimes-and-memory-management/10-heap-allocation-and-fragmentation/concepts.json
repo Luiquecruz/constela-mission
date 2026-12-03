@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Internal Fragmentation",
+    "description": "Wasted bytes trapped inside an allocated block due to alignment rounding or minimum size classes exceeding requestedBytes."
+  },
+  {
+    "term": "External Fragmentation",
+    "description": "Unusable free memory split into disconnected small gaps between live allocations, quantified as 1 - largestFreeBlock / freeBytes."
+  },
+  {
+    "term": "Bidirectional Coalescing",
+    "description": "Merging a newly freed block immediately with both adjacent left and right free blocks whenever their offset boundaries meet seamlessly."
+  },
+  {
+    "term": "Best-Fit vs. First-Fit",
+    "description": "Heap placement policies choosing either the tightest gap exceeding allocatedSize (best-fit) or the lowest-offset adequate gap (first-fit)."
+  }
+]
