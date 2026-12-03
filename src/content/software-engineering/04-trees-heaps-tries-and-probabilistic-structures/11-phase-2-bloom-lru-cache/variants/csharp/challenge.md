@@ -1,5 +1,3 @@
-# Challenge: Bloom-Guarded LRU Cache
-
 Implement `BloomLruCache` in C# using a bounded **LRU cache** (`Dictionary<string, LinkedListNode<(string Key, string Value)>>` + `LinkedList`), a bit-packed **Bloom filter** (`byte[]`), and a cloned key-value **backing store**:
 
 1. **Records & Types**:

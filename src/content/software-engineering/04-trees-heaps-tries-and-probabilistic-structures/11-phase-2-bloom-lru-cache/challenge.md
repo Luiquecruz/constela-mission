@@ -1,5 +1,3 @@
-# Challenge: Bloom-Guarded LRU Cache
-
 Implement `BloomLruCache` combining a bounded **LRU cache**, a bit-packed **Bloom filter** using Kirsch-Mitzenmacher double hashing, and an authoritative key-value **backing store**:
 
 1. **Construction (`config`, `backingStore`)**:

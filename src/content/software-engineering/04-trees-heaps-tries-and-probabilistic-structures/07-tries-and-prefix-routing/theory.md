@@ -1,3 +1,5 @@
+# Tries and Prefix Routing Tables
+
 Hash tables match entire keys in $O(1)$ average time, yet cannot list every active endpoint starting with `/api/v1/users/` without scanning all keys in the map. A **trie** (or **prefix tree**) factors shared leading characters into a shared rooted tree whose lookup cost $O(L)$ depends solely on key length `L`—not on whether the table holds `100` or `10,000,000` routes.
 
 You need: Hash Collisions and Separate Chaining and Binary Search Trees and Linear Degradation.

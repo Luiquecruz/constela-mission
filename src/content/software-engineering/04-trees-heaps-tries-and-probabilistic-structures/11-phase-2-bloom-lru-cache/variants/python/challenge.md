@@ -1,5 +1,3 @@
-# Challenge: Bloom-Guarded LRU Cache
-
 Implement `BloomLruCache` in Python using a bounded **LRU cache** (`collections.OrderedDict`), a bit-packed **Bloom filter** (`bytearray(ceil(bit_count / 8))`), and a cloned key-value **backing store**:
 
 1. **Construction (`__init__(self, config: dict, backing_store: dict[str, str])`)**:
