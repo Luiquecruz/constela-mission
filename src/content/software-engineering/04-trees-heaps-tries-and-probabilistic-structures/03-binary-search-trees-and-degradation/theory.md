@@ -29,7 +29,7 @@ A custom in-memory order book or metric index using an unbalanced BST passes eve
 
 ## In practice
 
-Never deploy an unbalanced BST on untrusted or ordered production workloads. Always pair BST invariants with explicit height or black-height balancing rules (AVL trees, Red-Black trees, or cache-friendly B+ trees) that guarantee $\Theta(\log N)$ height even when keys arrive strictly sorted.
+Never deploy an unbalanced BST on untrusted or ordered production workloads. Always pair BST invariants with explicit height or black-height balancing rules—such as AVL trees for read-heavy indexes, Red-Black trees for write-heavy ordered maps, or cache-friendly B+ trees for large disk and in-memory ranges—that strictly guarantee $\Theta(\log N)$ height even when keys arrive completely sorted or monotonically skewed.
 
 ## Check yourself
 

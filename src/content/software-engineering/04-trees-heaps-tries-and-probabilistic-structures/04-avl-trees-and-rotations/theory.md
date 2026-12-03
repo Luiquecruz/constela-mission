@@ -1,3 +1,5 @@
+# AVL Trees and Height-Balanced Rotations
+
 An **AVL tree** repairs binary-search skew immediately as the stack unwinds after each insertion. Every node caches its subtree `height` and checks `balanceFactor = height(left) - height(right)`: whenever `|balanceFactor| > 1`, one or two constant-time pointer rotations restore invariant balance `<= 1` while keeping in-order sorted key sequence intact.
 
 You need: Binary Search Trees and Linear Degradation.
@@ -15,7 +17,9 @@ Because any imbalance after a single insertion is resolved at the lowest unbalan
 
 ## Recomputing Heights Bottom-Up Around Rotations
 
-During every left or right rotation between old root `y` and promoted child `x`, `y`'s height must update *first* before `x`'s height, because `y` drops below `x`! Recomputing `x` before `y` leaves stale heights cached on `x`, corrupting ancestor balance factors higher up the path.
+During every left or right rotation between old root `y` and promoted child `x`, `y`'s height must update *first* before `x`'s height, because `y` drops below `x`! Recomputing `x` before `y` leaves stale heights cached on `x`, corrupting ancestor balance factors higher up the path and misdiagnosing future insertions across neighboring subtrees.
+
+Duplicate keys present another subtle trap: if an inserted key already matches an existing node, the implementation must return cleanly without incrementing `size`, altering subtree pointers, or triggering unnecessary rotations along the recursion unwind.
 
 ## What breaks in production
 

@@ -27,7 +27,7 @@ An in-memory scheduler or virtual-memory region tracker mutated thousands of tim
 
 ## In practice
 
-Use Red-Black trees (`rbtree`, `std::map`, `SortedDictionary`) for balanced ordered maps experiencing heavy concurrent inserts and deletes, prefer AVL or static sorted arrays (`binarySearch`) for lookup-heavy indexes built infrequently, and evaluate B-trees whenever key sets exceed CPU last-level cache.
+Use Red-Black trees (`rbtree`, `std::map`, `SortedDictionary`) for general-purpose ordered maps experiencing heavy concurrent inserts and deletes, prefer AVL trees or static sorted arrays (`binarySearch`) for lookup-heavy indexes built once and queried millions of times, and benchmark B-trees whenever key sets exceed CPU last-level cache so multiple comparisons pack cleanly inside each 64-byte cache line.
 
 ## Check yourself
 

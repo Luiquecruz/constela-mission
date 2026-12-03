@@ -1,3 +1,5 @@
+# Radix Trees and Patricia Tries
+
 A character-by-character trie wastes memory whenever routes diverge slowly: storing `"/api/v2/telemetry/ingest"` allocates 24 separate node objects even when no sibling shares any mid-path branch. A **radix tree** (or compressed **Patricia trie**) collapses single-child chains into a single multi-character edge, slashing node allocations and pointer hops dramatically.
 
 You need: Tries and Prefix Routing Tables.
