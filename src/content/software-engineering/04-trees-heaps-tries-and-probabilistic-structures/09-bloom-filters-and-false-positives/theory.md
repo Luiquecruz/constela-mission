@@ -1,3 +1,5 @@
+# Bloom Filters and False Positive Mathematics
+
 Storage engines and CDNs frequently reject millions of lookups for keys that **do not exist** (one-hit URLs or absent database rows). Keeping every key in an exact hash set burns gigabytes of RAM, whereas a **Bloom filter** answers membership in a compact bit array using mere bits per key—guaranteeing **zero false negatives** at the cost of a tunable false-positive rate.
 
 You need: Non-Cryptographic Hash Functions and Dispersion and Hash DoS and Algorithmic Complexity Attacks.

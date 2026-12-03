@@ -1,3 +1,5 @@
+# Array of Structures vs. Structure of Arrays
+
 Every record layout carries a hidden tax when tight inner loops inspect only a subset of its fields. An **Array of Structures** (**AoS**) packs hot and cold fields together inside each object stride, whereas a **Structure of Arrays** (**SoA**) stores each field in its own contiguous column—turning wasted DRAM transfers into dense L1d cache utilization and effortless SIMD execution.
 
 You need: Contiguous Array vs. Linked List Cache Simulation and Primitive Contiguous Arrays in Hardware.

@@ -1,8 +1,22 @@
 [
-  "A Bloom-guarded LRU cache combines O(1) hot-key caching with a compact bitset pre-filter to block cache-penetration misses before they reach the backing store.",
-  "Reads check the LRU cache first for maximum speed, then probe the Bloom filter on an LRU miss, and only query the backing store when every Bloom probe bit is set.",
-  "A Bloom rejection proves the key does not exist anywhere in the backing store, guaranteeing zero store reads and zero false negatives when writes keep the filter synchronized.",
-  "When all Bloom bits collide to 1 for an absent key, the backing-store read returns empty and records a false-positive miss without polluting the bounded LRU cache.",
-  "Every put operation must update the backing store, set the key bits in the Bloom filter, and promote or admit the key as Most Recently Used in the LRU cache.",
-  "Tracking lruHits, bloomRejects, storeReads, falsePositives, and evictions exposes both hot-set efficiency and Bloom saturation in production."
+  {
+    "term": "Bloom-Guarded LRU Cache",
+    "description": "A multi-layer caching architecture combining an O(1) bounded LRU map for hot keys with a compact Bloom bitset to absorb missing-key traffic."
+  },
+  {
+    "term": "Cache Penetration",
+    "description": "A production overload condition where floods of requests for nonexistent keys miss the LRU cache and hammer the backing store directly."
+  },
+  {
+    "term": "Bloom Rejection",
+    "description": "An immediate negative response triggered when at least one double-hashed bit probe reads zero, proving the key does not exist in storage."
+  },
+  {
+    "term": "False-Positive Miss",
+    "description": "A wasted backing-store read triggered when hash collisions set every Bloom probe bit for an absent key, incrementing storeReads and falsePositives."
+  },
+  {
+    "term": "Write-Path Synchronization",
+    "description": "The requirement that every put updates the backing store, sets Bloom filter bits, and promotes the key in LRU to prevent post-eviction false negatives."
+  }
 ]

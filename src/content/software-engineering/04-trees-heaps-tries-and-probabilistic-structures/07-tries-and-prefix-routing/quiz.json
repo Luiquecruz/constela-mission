@@ -25,22 +25,22 @@
     "question": "Why does trie lookup complexity `O(L)` outperform binary-search trees `O(L log N)` on massive string routing tables?",
     "options": [
       "Hash collisions never occur inside tries",
-      "Each lookup inspects only one edge per character of the target key of length `L`, independent of total dictionary size `N`",
       "Tries store every word in a single 64-byte line",
+      "Each lookup inspects only one edge per character of the target key of length `L`, independent of total dictionary size `N`",
       "Binary search trees cannot index ASCII characters"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "BST string comparisons cost `O(L)` per node across `log N` tree levels (`O(L log N)`), whereas a trie checks each query character at most once."
   },
   {
     "question": "What happens in an empty trie (just initialized, zero inserted words) when checking `startsWith(\"\")`?",
     "options": [
       "Returns `true` because the root exists",
-      "Returns `false` because zero keys exist in the trie",
       "Throws an out-of-bounds error",
-      "Inserts the empty key automatically"
+      "Inserts the empty key automatically",
+      "Returns `false` because zero keys exist in the trie"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "An empty collection matches zero prefixes, so `startsWith` checks `size > 0` before treating the root as an active prefix."
   },
   {
