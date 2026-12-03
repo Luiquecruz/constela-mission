@@ -1,0 +1,11 @@
+{
+  "title": "The Memory Wall: Why CPUs Outpaced RAM",
+  "summary": "Understand why main-memory latency lags hundreds of clock cycles behind CPU execution, separate bandwidth from latency, and apply roofline intuition to data layout.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "resources": [
+    { "label": "LWN: What every programmer should know about memory", "url": "https://lwn.net/Articles/250967/" },
+    { "label": "ACM: Roofline — An Insightful Visual Performance Model", "url": "https://dl.acm.org/doi/10.1145/1498765.1498785" },
+    { "label": "Agner Fog: Software Optimization Resources & Microarchitecture Manuals", "url": "https://www.agner.org/optimize/" }
+  ]
+}

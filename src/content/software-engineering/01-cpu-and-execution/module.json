@@ -1,0 +1,4 @@
+{
+  "title": "CPU Architecture and Physical Execution",
+  "description": "How physical processors execute instructions: boot microcode, binary and floating-point representation, fetch-decode-execute cycles, instruction pipelining, branch misprediction, out-of-order execution, SRAM versus DRAM physics, the memory wall, and CPU registers."
+}

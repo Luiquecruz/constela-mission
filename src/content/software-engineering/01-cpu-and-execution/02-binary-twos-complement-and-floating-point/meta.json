@@ -1,0 +1,21 @@
+{
+  "title": "Binary, Two's Complement and Floating Point",
+  "summary": "How fixed-width two's complement represents signed integers with an asymmetric minimum and modular wraparound, why IEEE-754 binary64 floats drift on decimal fractions and lose precision past 2^53, and why financial ledgers use integer minor units.",
+  "level": "beginner",
+  "tags": ["practice", "core"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "MDN: Number.MAX_SAFE_INTEGER",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER"
+    },
+    {
+      "label": "Python Documentation: Floating-Point Arithmetic: Issues and Limitations",
+      "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+    },
+    {
+      "label": "Microsoft Learn: Floating-point numeric types (C# reference)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types"
+    }
+  ]
+}

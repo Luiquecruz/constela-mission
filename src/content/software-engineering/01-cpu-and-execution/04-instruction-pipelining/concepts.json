@@ -1,0 +1,8 @@
+[
+  { "term": "Instruction pipelining", "description": "Overlapping fetch, decode, execute, and writeback across consecutive instructions so multiple instructions are in flight at once." },
+  { "term": "Cycles Per Instruction (CPI)", "description": "The average number of clock cycles required per completed instruction, computed as total cycles divided by instruction count." },
+  { "term": "Read-after-write (RAW) hazard", "description": "A true data dependency where an instruction reads a register written by an earlier in-flight instruction before the value is ready." },
+  { "term": "Pipeline stall (bubble)", "description": "A delay cycle inserted when the next instruction cannot advance because a required operand or pipeline stage is not yet available." },
+  { "term": "Data forwarding (bypassing)", "description": "Hardware multiplexers that route an instruction's result directly from execution or writeback outputs to a younger instruction's ALU input." },
+  { "term": "Load-use hazard", "description": "A RAW dependency on a preceding LOAD instruction whose memory result arrives too late to feed the very next cycle without one stall." }
+]

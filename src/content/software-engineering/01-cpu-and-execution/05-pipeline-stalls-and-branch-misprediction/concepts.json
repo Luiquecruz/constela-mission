@@ -1,0 +1,26 @@
+[
+  {
+    "term": "Control hazard",
+    "description": "A pipeline stall or flush caused when the next instruction address depends on a branch whose direction or target is not yet known during fetch."
+  },
+  {
+    "term": "Pipeline bubble",
+    "description": "One or more idle clock cycles injected into an instruction pipeline when stages wait for a hazard to resolve or recover from a flush."
+  },
+  {
+    "term": "Static branch predictor",
+    "description": "A branch prediction strategy that always guesses the same direction, such as always-taken or always-not-taken, without tracking runtime history."
+  },
+  {
+    "term": "Two-bit saturating counter",
+    "description": "A four-state finite state machine (0 to 3) that saturates at its bounds and, once in a strongly biased state (0 or 3), requires two consecutive contrary outcomes to flip between taken and not-taken."
+  },
+  {
+    "term": "Branch misprediction penalty",
+    "description": "The number of clock cycles lost when speculatively fetched instructions along a wrong branch path must be squashed and refetched."
+  },
+  {
+    "term": "Branchless code",
+    "description": "Code structured with arithmetic, bitmasks, or conditional move instructions to compute results without conditional jump instructions."
+  }
+]
