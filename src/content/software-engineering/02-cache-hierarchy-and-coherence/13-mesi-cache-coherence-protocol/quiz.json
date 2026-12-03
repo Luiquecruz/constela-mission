@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What advantage does the Exclusive (`E`) state provide over having only Modified, Shared, and Invalid?",
+    "options": [
+      "It prevents DRAM refresh cycles",
+      "A core that reads unshared data into `E` can later write to it (`E -> M`) silently without issuing a bus invalidation",
+      "It allows two cores to hold dirty copies simultaneously",
+      "It doubles L1d line size to 128 bytes"
+    ],
+    "answer": 1,
+    "explanation": "Because `E` guarantees no other core caches the line, the owner core can promote `E -> M` locally on write with zero bus traffic."
+  },
+  {
+    "question": "Core 0 holds a line in `M` (Modified) and Core 1 issues a read miss (`I`) to that address. What happens?",
+    "options": [
+      "Core 1 gets `E` while Core 0 stays `M`",
+      "Core 0 flushes/writes back its dirty data, Core 0 downgrades `M -> S`, and Core 1 loads the line in `S`",
+      "Core 0 invalidates its copy and Core 1 discards its read",
+      "Both cores enter `I` until the process restarts"
+    ],
+    "answer": 1,
+    "explanation": "The single dirty owner must supply/flush the modified line so both cores end up sharing the up-to-date clean data in `S`."
+  },
+  {
+    "question": "Why must a core holding a line in `S` (Shared) still emit a bus transaction on a write?",
+    "options": [
+      "Because `S` lines are stored in L1i",
+      "Because other cores may hold `S` copies that must all be invalidated (`S -> I`) before this core transitions to `M`",
+      "Because `S` lines have dirty bits set",
+      "Because writes cannot modify clean lines in SRAM"
+    ],
+    "answer": 1,
+    "explanation": "To preserve the single-writer invariant, a writer upgrading from `S` to `M` must broadcast an invalidation to clear all peer copies."
+  },
+  {
+    "question": "Which MESI state pair can NEVER exist simultaneously across two cores for the same cache line?",
+    "options": [
+      "`S` on Core 0 and `S` on Core 1",
+      "`M` on Core 0 and `S` on Core 1",
+      "`I` on Core 0 and `E` on Core 1",
+      "`I` on Core 0 and `M` on Core 1"
+    ],
+    "answer": 1,
+    "explanation": "`M` and `E` require sole ownership across all cores, so no peer core can hold `S`, `E`, or `M` simultaneously."
+  },
+  {
+    "question": "What happens in MOESI or MESIF extensions compared to strict four-state MESI?",
+    "options": [
+      "They allow direct cache-to-cache sharing/ownership forwarding without always writing dirty lines back to DRAM immediately",
+      "They eliminate all cache invalidations on writes",
+      "They replace L1d with DRAM capacitors",
+      "They remove the Invalid state completely"
+    ],
+    "answer": 0,
+    "explanation": "Owned (`O` in MOESI) and Forward (`F` in MESIF) states extend MESI to forward lines directly between peer caches and defer DRAM writebacks."
+  }
+]

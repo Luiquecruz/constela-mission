@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Row-Major Order",
+    "description": "Contiguous matrix memory layout storing all columns of row zero sequentially before row one, placing element (r, c) at (r * cols + c) * elementBytes."
+  },
+  {
+    "term": "Column-Major Traversal",
+    "description": "Visiting a matrix column by column, stepping memory addresses by row stride on each inner iteration."
+  },
+  {
+    "term": "Hit Rate",
+    "description": "The fraction of memory accesses satisfied by the cache (`hits / accesses`) without paying downstream miss penalties."
+  },
+  {
+    "term": "Memory Speedup Ratio",
+    "description": "The ratio of baseline strided traversal latency to cache-friendly sequential traversal latency under the same cache geometry."
+  },
+  {
+    "term": "Row Stride",
+    "description": "The byte distance between vertically adjacent elements `(r, c)` and `(r + 1, c)` in a row-major matrix, equal to `cols * elementBytes`."
+  }
+]

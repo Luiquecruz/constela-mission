@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does MESI cache coherence alone not prevent `ready = 1` from becoming visible before `data = 42` across two cores?",
+    "options": [
+      "MESI only operates on L3 slices",
+      "Per-core store buffers and invalidation queues allow writes and reads to different addresses to commit out of program order",
+      "MESI disables write-back on integers",
+      "Core 1 cannot read variables written by Core 0 without a syscall"
+    ],
+    "answer": 1,
+    "explanation": "Coherence orders accesses to a single cache line, while store buffers and invalidation queues let writes and reads to separate lines reorder across cores."
+  },
+  {
+    "question": "Which single reordering pair is permitted by x86-64 Total Store Order (TSO)?",
+    "options": [
+      "Load-Load reordering",
+      "Store-Store reordering",
+      "Store-Load reordering (a newer load reading before an older buffered store drains)",
+      "Load-Store reordering"
+    ],
+    "answer": 2,
+    "explanation": "x86-64 TSO preserves Load-Load, Load-Store, and Store-Store order; only an older store sitting in the store buffer may become visible after a newer load."
+  },
+  {
+    "question": "Why do bugs in custom lock-free code often surface only after migrating from x86-64 servers to Arm64 instances?",
+    "options": [
+      "Arm64 lacks L1d caches",
+      "Arm64 uses weak memory ordering that allows Store-Store and Load-Load reordering masked by x86-64 TSO",
+      "Arm64 disables atomic instructions on multithreaded processes",
+      "Arm64 swaps byte endianness on cache misses"
+    ],
+    "answer": 1,
+    "explanation": "Unfenced Store-Store or Load-Load pairs happen to stay ordered under x86-64 TSO, whereas Arm64's weak ordering exposes missing barriers."
+  },
+  {
+    "question": "What guarantee does pairing an atomic `release` store with a matching atomic `acquire` load provide?",
+    "options": [
+      "It locks the entire L3 cache for 100 cycles",
+      "All memory writes performed before the `release` store are guaranteed visible after the `acquire` load observes the stored value",
+      "It disables compiler optimizations across the entire binary",
+      "It forces non-temporal writes to disk"
+    ],
+    "answer": 1,
+    "explanation": "Acquire-release establishes a happens-before edge so published payload writes cannot be observed out of order after the flag update."
+  },
+  {
+    "question": "Why is a plain compiler barrier insufficient by itself for cross-core synchronization on Arm64?",
+    "options": [
+      "Compiler barriers only stop compile-time reordering; the CPU's store buffers and out-of-order pipelines can still reorder memory ops at runtime",
+      "Compiler barriers double cache line width",
+      "Arm64 compilers ignore barriers completely",
+      "Compiler barriers only affect floating-point operations"
+    ],
+    "answer": 0,
+    "explanation": "A compiler barrier prevents instruction reordering in the emitted binary, but hardware barriers are still needed to constrain runtime core reordering."
+  }
+]

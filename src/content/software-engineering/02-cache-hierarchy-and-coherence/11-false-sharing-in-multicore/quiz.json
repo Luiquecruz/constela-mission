@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does false sharing occur even when two threads write completely disjoint variables with zero locks?",
+    "options": [
+      "CPU registers are shared across all physical cores",
+      "Coherence protocols grant exclusive ownership per cache line, so writing any byte invalidates the entire 64-byte line on other cores",
+      "OS kernels serialize atomic operations globally",
+      "L3 caches disable write-back whenever two threads run"
+    ],
+    "answer": 1,
+    "explanation": "Because coherence operates at cache-line granularity, a write to offset 0 invalidates another core's copy of offset 8 if both sit in the same line."
+  },
+  {
+    "question": "What happens to total throughput under severe false sharing as you scale from 2 cores to 32 cores?",
+    "options": [
+      "Throughput scales linearly by 16x",
+      "Throughput stagnates or drops because cores stall waiting for cross-core cache line transfers and invalidations",
+      "False sharing disappears once L3 saturates",
+      "The CPU disables L1d and reads directly from SSD"
+    ],
+    "answer": 1,
+    "explanation": "More concurrent writers increase coherence invalidation frequency and interconnect hops, causing negative scaling."
+  },
+  {
+    "question": "Which shared structure is especially vulnerable to false sharing without explicit padding?",
+    "options": [
+      "A read-only static lookup table shared by 16 threads",
+      "A contiguous array of per-worker 8-byte counters updated on every incoming request",
+      "Private stack variables inside each thread's call frame",
+      "An immutable configuration string loaded at startup"
+    ],
+    "answer": 1,
+    "explanation": "Eight contiguous 8-byte counters fit inside one 64-byte cache line, so concurrent worker updates constantly invalidate neighboring workers' lines."
+  },
+  {
+    "question": "Why do pure read-only shared variables never suffer from false sharing?",
+    "options": [
+      "Reads do not require exclusive ownership and can remain Shared across all cores simultaneously",
+      "Read-only lines are stored in L1i",
+      "Hardware prefetchers disable coherence on reads",
+      "Reads bypass L1d completely"
+    ],
+    "answer": 0,
+    "explanation": "Multiple cores can hold a cache line in the Shared state concurrently without invalidations as long as no core writes to that line."
+  },
+  {
+    "question": "What is the cleanest fix for a high-frequency per-worker telemetry counter array suffering from false sharing?",
+    "options": [
+      "Protect the array with a single global mutex",
+      "Accumulate counts in thread-local storage or pad each worker's slot to full cache-line alignment",
+      "Move the array into unaligned packed structs",
+      "Switch from 64-bit to 16-bit integers so more counters fit in one line"
+    ],
+    "answer": 1,
+    "explanation": "Thread-local accumulation avoids cross-core writes on hot paths, and cache-line padding isolates each worker slot into its own coherence unit."
+  }
+]

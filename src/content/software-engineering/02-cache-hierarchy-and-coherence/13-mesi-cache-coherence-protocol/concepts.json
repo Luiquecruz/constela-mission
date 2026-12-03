@@ -1,0 +1,22 @@
+[
+  {
+    "term": "MESI Protocol",
+    "description": "A foundational write-invalidate cache coherence protocol tracking each cached line in Modified, Exclusive, Shared, or Invalid state."
+  },
+  {
+    "term": "Modified (M) State",
+    "description": "A coherence state indicating the local core holds the sole dirty copy of the cache line and must write it back before another core reads or takes ownership."
+  },
+  {
+    "term": "Exclusive (E) State",
+    "description": "A coherence state indicating the local core holds the sole clean copy, allowing a subsequent write to upgrade silently to Modified without bus traffic."
+  },
+  {
+    "term": "Shared (S) State",
+    "description": "A coherence state indicating one or more cores may hold clean read-only copies simultaneously and any writer must invalidate peers first."
+  },
+  {
+    "term": "Write Invalidation",
+    "description": "A coherence bus message forcing all peer caches holding copies of a line to transition to Invalid before the writing core modifies it."
+  }
+]

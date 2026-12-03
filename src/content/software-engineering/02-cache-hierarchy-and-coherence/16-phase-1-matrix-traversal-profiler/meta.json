@@ -1,0 +1,21 @@
+{
+  "title": "Phase 1 Project: Matrix Access Memory Profiler",
+  "summary": "How row-major memory layouts, N-way set-associative LRU eviction, and AMAT latency combine to explain order-of-magnitude speedups between sequential and strided matrix traversals.",
+  "level": "advanced",
+  "tags": ["practice", "core", "performance", "capstone"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "Agner Fog: Software Optimization Resources",
+      "url": "https://www.agner.org/optimize/"
+    }
+  ]
+}
