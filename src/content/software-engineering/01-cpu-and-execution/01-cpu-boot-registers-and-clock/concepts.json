@@ -1,0 +1,26 @@
+[
+  {
+    "term": "Reset vector",
+    "description": "The architecture-defined initial fetch location where a CPU begins executing firmware after power-on or hardware reset, such as physical 0xFFFFFFF0 from CS.BASE + EIP on x86 or the RVBARADDR address on AArch64."
+  },
+  {
+    "term": "Program counter (PC)",
+    "description": "A dedicated control register that stores the memory address of the current or next instruction to be fetched."
+  },
+  {
+    "term": "Instruction register (IR)",
+    "description": "An internal register that holds the binary machine instruction currently being decoded by the control unit."
+  },
+  {
+    "term": "Arithmetic logic unit (ALU)",
+    "description": "The digital circuit inside a CPU core that executes integer arithmetic, comparisons, and bitwise logic operations on register values."
+  },
+  {
+    "term": "Microcode",
+    "description": "Low-level internal instruction sequences stored on the processor that break complex machine instructions into simpler hardware micro-operations."
+  },
+  {
+    "term": "Instructions per cycle (IPC)",
+    "description": "The average number of machine instructions a CPU core completes during a single clock cycle, measuring execution efficiency independent of frequency."
+  }
+]

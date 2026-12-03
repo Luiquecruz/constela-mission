@@ -1,0 +1,68 @@
+[
+  {
+    "question": "In a 4-stage pipeline (`IF, ID, EX, WB`) with no hazards, how many cycles does it take to complete 10 independent instructions?",
+    "options": [
+      "40 cycles",
+      "10 cycles",
+      "13 cycles",
+      "14 cycles"
+    ],
+    "answer": 2,
+    "explanation": "The first instruction issues at cycle 1 and the 10th issues at cycle 10, then needs 3 more cycles (ID, EX, WB) to drain, totaling 10 + 3 = 13 cycles."
+  },
+  {
+    "question": "With forwarding disabled in the 4-stage model, an `ALU` instruction issues at cycle `s = 1` and will write `R1`, and the very next instruction reads `R1`. What is the earliest cycle the consumer can issue?",
+    "options": [
+      "Cycle 2 (0 stalls)",
+      "Cycle 3 (1 stall)",
+      "Cycle 5 (3 stalls)",
+      "Cycle 4 (2 stalls)"
+    ],
+    "answer": 3,
+    "explanation": "Without forwarding, the consumer must satisfy c >= s + 3 = 4 so its ID stage runs after the producer completes WB, adding 2 stall cycles."
+  },
+  {
+    "question": "Why does a `LOAD` followed immediately by a dependent `ALU` instruction still incur 1 stall cycle even when forwarding is enabled?",
+    "options": [
+      "Memory data from LOAD is not available early enough for the very next instruction's EX stage",
+      "LOAD instructions bypass the pipeline and execute unpipelined",
+      "Forwarding only works for R0 and R1",
+      "The ALU must wait for the entire program to finish writeback"
+    ],
+    "answer": 0,
+    "explanation": "Unlike an ALU instruction whose result is ready at the end of EX, a LOAD delivers its data later, forcing a 1-cycle load-use stall (c >= s + 2)."
+  },
+  {
+    "question": "How can a compiler reduce stalls caused by a load-use hazard without modifying the CPU hardware?",
+    "options": [
+      "Replace every LOAD with two HALT instructions",
+      "Schedule an independent instruction between the LOAD and the instruction that reads the loaded register",
+      "Disable forwarding in the control unit",
+      "Move the dependent instruction before the LOAD"
+    ],
+    "answer": 1,
+    "explanation": "Placing an independent instruction in the slot after a LOAD lets the LOAD finish delivering its data while useful work runs instead of a stall bubble."
+  },
+  {
+    "question": "Instruction `i` is `ADD R1, R1, R2` (`dst = 'R1'`, `sources = ['R1', 'R2']`). Which dependencies govern when instruction `i` can issue?",
+    "options": [
+      "Only instructions that come after instruction i",
+      "Its own `dst` register forces a 2-cycle self-stall",
+      "Only earlier producers (indices < i) whose `dst` matches `'R1'` or `'R2'`",
+      "Every instruction in the program regardless of register names"
+    ],
+    "answer": 2,
+    "explanation": "An instruction reads its sources from prior producers before writing its own destination, so it only checks RAW hazards against earlier instructions."
+  },
+  {
+    "question": "A profiler shows `1,000,000` retired instructions taking `2,500,000` cycles on a hot loop with almost zero cache misses. What is the CPI and what likely causes it?",
+    "options": [
+      "CPI is 0.4, caused by excessive forwarding",
+      "CPI is 2.5, caused by serial data-dependency chains stalling the pipeline",
+      "CPI is 2.5, caused by having too many independent instructions",
+      "CPI is 1.0, meaning the loop is running at ideal throughput"
+    ],
+    "answer": 1,
+    "explanation": "CPI = 2,500,000 / 1,000,000 = 2.5 cycles per instruction. With low cache misses, elevated CPI indicates frequent pipeline stalls from data hazards or mispredicted branches."
+  }
+]

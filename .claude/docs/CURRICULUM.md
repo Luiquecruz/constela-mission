@@ -524,3 +524,49 @@ Multi-language track (`"languages": ["node", "python", "csharp"]`): every lesson
 
 ### 09-infrastructure-as-code-and-yaml — Infrastructure as Code and YAML
 01-yaml-without-surprises **(challenge)** ✓ · 02-planning-infrastructure-changes **(challenge)** ✓ · 03-reviewing-an-infrastructure-plan **(challenge)** ✓
+
+## Software Engineering (`src/content/software-engineering`, languages `node`, `python` and `csharp`)
+
+Spec and standards: [software-engineering-track.md](software-engineering-track.md). Multi-language track (`"languages": ["node", "python", "csharp"]`): 14 modules, 160 sequential lessons from silicon and cache physics to hyperscale SRE, FinOps, security, team topology, and L3–L5 calibrated engineering challenges. Every lesson has theory (closing with `## What breaks in production`, `## Common mistakes`, `## In practice`, and `## Check yourself`), concepts, and a quiz; lessons marked **(challenge)** model the mechanism deterministically in Node.js, Python, and C# (`src/verify/software-engineering.test.ts`). Hidden (`TRACK_FLAGS['software-engineering'] = false`) until all 14 modules are complete.
+
+### 01-cpu-and-execution — CPU Architecture and Physical Execution
+01-cpu-boot-registers-and-clock ✓ · 02-binary-twos-complement-and-floating-point **(challenge)** ✓ · 03-fetch-decode-execute-writeback **(challenge)** ✓ · 04-instruction-pipelining **(challenge)** ✓ · 05-pipeline-stalls-and-branch-misprediction **(challenge)** · 06-out-of-order-and-speculative-execution · 07-sram-vs-dram-physics · 08-the-memory-wall · 09-general-purpose-and-status-registers **(challenge)**
+
+### 02-cache-hierarchy-and-coherence — Cache Hierarchy, Locality, and Multicore Coherence
+01-l1-instruction-and-data-caches · 02-l2-private-and-l3-shared-caches · 03-temporal-locality · 04-spatial-locality · 05-cache-line-anatomy-64-bytes **(challenge)** · 06-cache-mapping-schemes **(challenge)** · 07-cache-replacement-policies **(challenge)** · 08-cache-write-policies · 09-three-cs-of-cache-misses · 10-average-memory-access-time **(challenge)** · 11-false-sharing-in-multicore · 12-memory-alignment-and-padding **(challenge)** · 13-mesi-cache-coherence-protocol **(challenge)** · 14-memory-barriers-and-weak-consistency · 15-hardware-and-software-prefetching · 16-phase-1-matrix-traversal-profiler **(challenge)**
+
+### 03-asymptotic-arrays-and-hash-tables — Asymptotic Complexity, Contiguous Arrays, and Hash Tables
+01-big-o-in-production-servers · 02-omega-and-theta-bounds · 03-amortized-analysis-of-dynamic-arrays **(challenge)** · 04-primitive-contiguous-arrays · 05-dynamic-array-growth-and-reallocation **(challenge)** · 06-linked-lists-and-pointer-chasing · 07-array-vs-linked-list-cache-benchmark **(challenge)** · 08-circular-queues-and-ring-buffers **(challenge)** · 09-contiguous-stacks-and-call-undo **(challenge)** · 10-non-cryptographic-hash-functions **(challenge)** · 11-hash-collisions-chaining-buckets **(challenge)** · 12-open-addressing-and-robin-hood-hashing **(challenge)** · 13-load-factor-and-rehashing-cost **(challenge)** · 14-hash-dos-and-collision-flooding **(challenge)**
+
+### 04-trees-heaps-tries-and-probabilistic-structures — Heaps, Balanced Trees, Tries, and Probabilistic Structures
+01-binary-heaps-in-flat-arrays · 02-priority-queues-sift-up-and-down **(challenge)** · 03-binary-search-trees-and-degradation · 04-avl-trees-and-rotations **(challenge)** · 05-red-black-tree-invariants · 06-avl-vs-red-black-in-runtimes · 07-tries-and-prefix-routing **(challenge)** · 08-radix-and-patricia-tries **(challenge)** · 09-bloom-filters-and-false-positives **(challenge)** · 10-aos-vs-soa-memory-layouts **(challenge)** · 11-phase-2-bloom-lru-cache **(challenge)**
+
+### 05-compilers-runtimes-and-memory-management — Compilers, Runtimes, Stack/Heap, and Garbage Collection
+01-source-to-binary-lexing-and-ast · 02-intermediate-representations-and-vms **(challenge)** · 03-v8-cpython-and-clr-runtimes · 04-jit-tiered-compilation-and-inline-caching **(challenge)** · 05-jit-deoptimization-and-type-stability · 06-ahead-of-time-compilation-trade-offs · 07-process-address-space-layout · 08-stack-frames-and-pointer-mechanics **(challenge)** · 09-stack-overflow-and-recursion-limits · 10-heap-allocation-and-fragmentation **(challenge)** · 11-garbage-collection-roots · 12-reference-counting-and-cycles **(challenge)** · 13-tracing-mark-and-sweep-gc **(challenge)** · 14-the-generational-hypothesis · 15-generational-gc-collectors **(challenge)** · 16-stop-the-world-pauses-and-p99 · 17-concurrent-and-incremental-gc · 18-managed-memory-leaks · 19-heap-profiling-and-dominator-trees **(challenge)** · 20-phase-3-heap-leak-detector **(challenge)**
+
+### 06-os-kernel-concurrency-and-io — OS Kernel, Threads, Synchronization, and Multiplexed I/O
+01-user-mode-vs-kernel-mode · 02-syscalls-and-context-switching **(challenge)** · 03-os-processes-and-fork-semantics · 04-kernel-threads-and-scheduling · 05-mutexes-semaphores-and-spinlocks **(challenge)** · 06-deadlocks-and-coffman-conditions **(challenge)** · 07-priority-inversion-and-starvation · 08-file-descriptors-and-ulimit **(challenge)** · 09-blocking-io-and-c10k-limits · 10-non-blocking-io-select-and-poll · 11-epoll-and-kqueue-multiplexing **(challenge)** · 12-reactor-and-proactor-patterns · 13-event-loop-phases-and-backpressure **(challenge)** · 14-coroutines-and-cooperative-scheduling **(challenge)**
+
+### 07-networking-tcp-dns-and-http — Networking Stack, TCP/UDP, DNS, and HTTP Evolution
+01-osi-layers-vs-tcp-ip-stack · 02-ip-routing-fragmentation-and-mtu **(challenge)** · 03-udp-unreliable-datagrams · 04-tcp-three-way-handshake **(challenge)** · 05-tcp-sliding-window-flow-control **(challenge)** · 06-tcp-congestion-control **(challenge)** · 07-tcp-fin-teardown-and-time-wait · 08-dns-zones-recursion-and-ttl-caching **(challenge)** · 09-http11-keep-alive-and-hol-blocking · 10-http2-binary-stream-multiplexing **(challenge)** · 11-http3-and-quic-over-udp
+
+### 08-distributed-systems-and-consensus — Distributed Systems, Consistency, and Consensus
+01-eight-fallacies-of-distributed-computing · 02-clock-drift-and-ntp-limits · 03-lamport-logical-clocks **(challenge)** · 04-version-vectors-and-conflict-detection **(challenge)** · 05-cap-theorem-under-partitions · 06-pacelc-latency-vs-consistency · 07-weak-and-session-consistency-models · 08-linearizability-and-strict-consistency **(challenge)** · 09-crash-fault-vs-byzantine-tolerance · 10-quorum-reads-and-writes **(challenge)** · 11-raft-leader-election-and-log **(challenge)** · 12-paxos-prepare-and-accept-phases · 13-split-brain-and-fencing-tokens **(challenge)**
+
+### 09-transactions-and-storage-engines — Transactions, Concurrency Control, and Storage Engines
+01-acid-transactions-under-the-hood · 02-sql-isolation-levels · 03-concurrency-anomalies-and-write-skew **(challenge)** · 04-two-phase-locking-pessimistic-cc **(challenge)** · 05-optimistic-concurrency-control **(challenge)** · 06-mvcc-snapshot-isolation **(challenge)** · 07-disk-nvme-and-fsync-durability · 08-btree-and-bplus-tree-page-indexes **(challenge)** · 09-lsm-tree-write-amplification · 10-write-ahead-logging-durability **(challenge)** · 11-memtables-sstables-and-compaction **(challenge)** · 12-phase-5-quorum-replicated-log **(challenge)**
+
+### 10-spec-driven-engineering-and-requirements — Spec-Driven Development, Property Testing, and Requirements
+01-ai-code-generation-paradox · 02-spec-driven-development-contracts **(challenge)** · 03-invariants-preconditions-and-postconditions **(challenge)** · 04-property-based-testing-foundations **(challenge)** · 05-counterexample-shrinking **(challenge)** · 06-requirements-elicitation-and-quality-attributes · 07-bidirectional-requirements-traceability **(challenge)**
+
+### 11-finops-slos-and-legacy-evolution — FinOps, SLOs, Error Budgets, and Legacy Modernization
+01-finops-and-cloud-cost-anatomy **(challenge)** · 02-sla-slo-and-sli-mathematics **(challenge)** · 03-error-budgets-and-deploy-freezes **(challenge)** · 04-strangler-fig-migration-pattern **(challenge)** · 05-branch-by-abstraction · 06-dark-launching-and-shadow-traffic **(challenge)**
+
+### 12-security-devsecops-and-team-topologies — Defensive Security, DevSecOps, DORA, and Team Topologies
+01-defensive-security-mindset · 02-stride-threat-modeling **(challenge)** · 03-saltzer-schroeder-design-principles · 04-bola-idor-object-authorization **(challenge)** · 05-devsecops-sast-dast-sca-and-sbom · 06-dora-delivery-metrics-in-practice **(challenge)** · 07-team-topologies-and-conways-law **(challenge)**
+
+### 13-hyperscale-architecture-and-sre — Hyperscale Architecture, SRE, and Capacity Estimation
+01-big-tech-engineering-ownership · 02-back-of-the-envelope-calculations **(challenge)** · 03-latency-numbers-every-engineer-knows · 04-capacity-sizing-qps-and-storage **(challenge)** · 05-consistent-hashing-virtual-nodes **(challenge)** · 06-hyperscale-caching-strategies **(challenge)** · 07-cache-stampede-penetration-avalanche **(challenge)** · 08-rate-limiting-token-and-sliding-window **(challenge)** · 09-graceful-degradation-and-load-shedding **(challenge)** · 10-exponential-backoff-and-jitter **(challenge)** · 11-bulkhead-and-circuit-breaker **(challenge)** · 12-observability-and-opentelemetry-pillars **(challenge)** · 13-four-golden-signals-of-sre
+
+### 14-staff-execution-and-calibrated-challenges — Design Interviews, Post-Mortems, and L3–L5 Challenges
+01-system-design-forty-five-minute-framework · 02-coding-interviews-invariants-and-edges · 03-technical-leadership-and-ambiguity · 04-blameless-post-mortem-process · 05-l3-sliding-window-and-soa-challenge **(challenge)** · 06-l4-partition-tolerant-quorum-challenge **(challenge)** · 07-l5-sev1-failover-and-finops-capstone **(challenge)**

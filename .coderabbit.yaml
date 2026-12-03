@@ -42,6 +42,11 @@ reviews:
       instructions: |
         Follow .claude/docs/system-design-track.md. Lessons carry no dates or changelog wording (no "Status as of", years, release notes, prices or plan limits of hosted products); case studies state only facts found on the first-party source they link.
         A lesson never relies on a concept introduced by a later lesson; the "You need:" line names the earlier lessons it builds on.
+    - path: "src/content/software-engineering/**"
+      instructions: |
+        Follow .claude/docs/software-engineering-track.md. Lessons carry no dates or changelog wording, no language bridges, and close theory.md with ## What breaks in production (>= 40 words), ## Common mistakes, ## In practice, and ## Check yourself.
+        Challenges must be deterministic browser simulations in node, python, and csharp with identical neutral test names in the same order and one beginner-mistake marker per variant.
+        A lesson never relies on a concept introduced by a later lesson; the "You need:" line names the earlier lessons it builds on.
     - path: "src/{engines,sandbox}/**"
       instructions: |
         Grading engines and the sandbox run untrusted learner code. Treat isolation as security-critical:
@@ -82,7 +87,7 @@ reviews:
       requirements: |
         Conventional commit format: `type(scope): subject` or `type: subject` (the scope is optional).
         Types: feat, fix, docs, perf, refactor, test, chore, ci.
-        Scope, when present, is one of: typescript, react, react-state, architecture, nextjs, ai-engineering, node, python, csharp, system-design, vue, angular, java-spring, engines, sandbox, verify, content, curriculum, lesson, routing, scene, motion, ui, deps, ci, review, docs, harness.
+        Scope, when present, is one of: typescript, react, react-state, architecture, nextjs, ai-engineering, node, python, csharp, system-design, cicd, software-engineering, vue, angular, java-spring, engines, sandbox, verify, content, curriculum, lesson, routing, scene, motion, ui, deps, ci, review, docs, harness.
         The subject starts with a lowercase imperative verb (add, fix, remove, update, move, mark...); product and language names keep their casing after it (add CodeRabbit configuration). No trailing period.
     description:
       mode: "warning"

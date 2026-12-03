@@ -1,0 +1,13 @@
+{
+  "title": "The Fetch-Decode-Execute-Writeback Cycle",
+  "summary": "Trace how a CPU fetches instructions from the program counter, decodes opcodes and operands, computes results in the ALU, writes back to registers, and handles conditional jumps.",
+  "level": "beginner",
+  "tags": ["practice", "core"],
+  "preview": false,
+  "resources": [
+    { "label": "Arm: A64 Instruction Set Architecture", "url": "https://developer.arm.com/Architectures/A64" },
+    { "label": "Python Docs: dis — Disassembler for Python bytecode", "url": "https://docs.python.org/3/library/dis.html" },
+    { "label": "V8: Firing up the Ignition interpreter", "url": "https://v8.dev/blog/ignition-interpreter" },
+    { "label": "Microsoft Learn: IL OpCodes Reference", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.reflection.emit.opcodes" }
+  ]
+}

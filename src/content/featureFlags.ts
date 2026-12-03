@@ -11,6 +11,7 @@ export const TRACK_FLAGS: Readonly<Record<string, boolean>> = {
   'java-spring': true,
   nextjs: true,
   cicd: true,
+  'software-engineering': false,
 };
 
 /**

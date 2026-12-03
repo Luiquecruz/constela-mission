@@ -1,0 +1,26 @@
+[
+  {
+    "term": "Two's complement",
+    "description": "The standard signed integer encoding in which the most significant bit carries weight -2^(N-1) and negating a value equals inverting all bits and adding one."
+  },
+  {
+    "term": "Signed overflow",
+    "description": "A condition in fixed-width arithmetic where adding two numbers of the same sign produces a wrapped result with the opposite sign."
+  },
+  {
+    "term": "IEEE-754 binary64",
+    "description": "The 64-bit double-precision floating-point format consisting of 1 sign bit, an 11-bit biased exponent, and a 52-bit explicit mantissa."
+  },
+  {
+    "term": "Mantissa (significand)",
+    "description": "The fractional precision field of a floating-point number that, combined with an implicit leading one bit in normalized values, yields 53 bits of precision in binary64."
+  },
+  {
+    "term": "Safe integer limit",
+    "description": "The threshold 2^53 - 1 (9,007,199,254,740,991) above which IEEE-754 binary64 floats can no longer represent every consecutive integer uniquely."
+  },
+  {
+    "term": "Minor-unit representation",
+    "description": "Storing monetary or telemetry quantities as exact integer counts of their smallest unit, such as cents or nanoseconds, to avoid binary floating-point drift."
+  }
+]

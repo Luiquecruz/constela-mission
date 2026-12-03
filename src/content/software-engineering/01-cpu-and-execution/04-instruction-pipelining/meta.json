@@ -1,0 +1,12 @@
+{
+  "title": "Instruction Pipelining and Data Hazards",
+  "summary": "Model a four-stage instruction pipeline, quantify throughput and CPI, and calculate read-after-write hazard stalls with and without forwarding.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    { "label": "Intel: 64 and IA-32 Architectures Software Developer Manuals", "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html" },
+    { "label": "Agner Fog: Software Optimization Resources & Microarchitecture Manuals", "url": "https://www.agner.org/optimize/" },
+    { "label": "Arm: A64 Instruction Set Architecture", "url": "https://developer.arm.com/Architectures/A64" }
+  ]
+}
