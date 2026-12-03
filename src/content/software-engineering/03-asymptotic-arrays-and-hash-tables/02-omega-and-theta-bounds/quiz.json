@@ -1,0 +1,57 @@
+[
+  {
+    "question": "When can an algorithm's runtime be accurately summarized with a tight Big Theta bound across all inputs?",
+    "options": [
+      "Whenever it uses recursion instead of loops",
+      "When both its asymptotic upper bound and lower bound share the same growth function up to constants",
+      "Only when its best case is constant time",
+      "Only on arrays smaller than L1d capacity"
+    ],
+    "answer": 1,
+    "explanation": "A function belongs to Theta(g(N)) precisely when it is bounded both above by O(g(N)) and below by Omega(g(N))."
+  },
+  {
+    "question": "Why does quoting a best-case Theta(1) bound fail to protect a service's P99 latency SLO?",
+    "options": [
+      "CPUs execute best-case branches slower than worst-case loops",
+      "Best-case inputs cannot pass compilation",
+      "Compilers unroll Theta(1) lookups into linear scans",
+      "Tail latency is driven by slow requests hitting missing keys or degenerate inputs at the worst-case bound"
+    ],
+    "answer": 3,
+    "explanation": "P99 reflects the slowest 1% of requests, which regularly hit absent keys, collisions, or skewed payloads matching worst-case complexity."
+  },
+  {
+    "question": "What does the statement 'comparison sorting is Omega(N log N) in the worst case' guarantee?",
+    "options": [
+      "Every comparison sort must perform at least proportional to N log N comparisons on worst-case permutations",
+      "All comparison sorts run in N steps on sorted arrays",
+      "Insertion sort finishes in N log N steps on reversed arrays",
+      "Quicksort uses no extra stack memory"
+    ],
+    "answer": 0,
+    "explanation": "Because N! possible input orders form a binary decision tree of height log2(N!), no comparison sort avoids Omega(N log N) worst-case comparisons."
+  },
+  {
+    "question": "Which statement correctly distinguishes notation from input cases for linear search with early exit?",
+    "options": [
+      "Big O always equals best case while Omega always equals worst case",
+      "Every search algorithm has Theta(1) worst-case runtime",
+      "Best case (target at index 0) is Theta(1), while worst case (target absent) is Theta(N)",
+      "Early exit forces all misses to execute in O(log N)"
+    ],
+    "answer": 2,
+    "explanation": "Asymptotic bounds describe how cost grows for a chosen scenario: finding index 0 stays constant, while scanning a full missing array scales linearly."
+  },
+  {
+    "question": "Why is an algorithm's worst-case behavior particularly dangerous in multi-tenant APIs?",
+    "options": [
+      "Tenants cannot send arrays over JSON",
+      "A single tenant with skewed or adversarial data can trigger the worst-case cliff while healthy tenants keep average metrics green",
+      "Worst-case loops bypass operating system scheduling",
+      "Memory bandwidth doubles during collisions"
+    ],
+    "answer": 1,
+    "explanation": "Skewed payloads hit worst-case runtime paths for specific callers, saturating shared CPU cores and elevating tail latency despite low global averages."
+  }
+]

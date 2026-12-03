@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Big Omega Notation",
+    "description": "An asymptotic lower bound expressing the minimum growth rate an algorithm or problem class must exceed for large inputs."
+  },
+  {
+    "term": "Big Theta Notation",
+    "description": "A tight asymptotic bound meaning runtime grows proportionally within constant factors of a function both above and below."
+  },
+  {
+    "term": "Worst-Case Complexity",
+    "description": "The maximum cost required across all valid inputs of size N, governing latency predictability under pathological load."
+  },
+  {
+    "term": "Tight Bound",
+    "description": "An asymptotic characterization where upper and lower bounds match up to constant multipliers."
+  }
+]

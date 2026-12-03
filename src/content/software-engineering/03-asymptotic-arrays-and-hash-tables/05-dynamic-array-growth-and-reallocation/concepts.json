@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Growth Factor",
+    "description": "The multiplicative ratio applied to a dynamic array's current capacity whenever appending exceeds allocated slots."
+  },
+  {
+    "term": "Slack Waste Ratio",
+    "description": "The fraction of final allocated buffer capacity remaining unused after filling the target number of elements."
+  },
+  {
+    "term": "Preallocation",
+    "description": "Reserving a collection's expected capacity before pushing elements to eliminate resize copies and intermediate allocations."
+  },
+  {
+    "term": "Transient Allocation Peak",
+    "description": "The temporary memory spike during reallocation when both the source buffer and destination buffer remain live while copying."
+  }
+]

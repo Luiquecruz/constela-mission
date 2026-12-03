@@ -1,0 +1,4 @@
+{
+  "title": "Asymptotic Complexity, Contiguous Arrays, and Hash Tables",
+  "description": "How Big O, amortized dynamic arrays, contiguous memory vs. pointer chasing, ring buffers, stacks, hash functions, collision resolution, load factors, and Hash DoS govern server latency and memory."
+}

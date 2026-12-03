@@ -1,0 +1,17 @@
+{
+  "title": "Omega and Theta Asymptotic Bounds",
+  "summary": "Why Big O upper bounds alone cannot tell worst-case cliffs apart from typical runtime behavior, and how Omega and Theta describe best, average, and tight execution envelopes.",
+  "level": "foundational",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Google SRE Book: Tail Latency and Overload",
+      "url": "https://sre.google/sre-book/handling-overload/"
+    },
+    {
+      "label": "ACM Queue: Everything You Always Wanted to Know About Synchronization",
+      "url": "https://dl.acm.org/doi/10.1145/2490873"
+    }
+  ]
+}

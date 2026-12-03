@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does pointer chasing prevent out-of-order CPUs from hiding DRAM latency through memory-level parallelism?",
+    "options": [
+      "Linked nodes cannot enter L3 caches",
+      "The address of node `i + 1` is unknown until the `next` pointer stored inside node `i` returns from memory",
+      "Hardware prefetchers accelerate only odd-numbered pointers",
+      "CPU registers cannot hold 64-bit heap addresses"
+    ],
+    "answer": 1,
+    "explanation": "Each dereference forms a serial data dependency, preventing the CPU from computing or issuing multiple future node fetches in parallel."
+  },
+  {
+    "question": "Why is inserting into the middle of a linked list at position `k` rarely O(1) in practice?",
+    "options": [
+      "Allocators require full garbage collection on every node",
+      "Splicing two pointers is O(1), but reaching position `k` first requires an O(N) walk unless you already hold a direct node handle",
+      "Doubly linked lists require sorting after every insert",
+      "Hardware requires copying the entire list on every update"
+    ],
+    "answer": 1,
+    "explanation": "While updating neighbor links at a known node pointer takes O(1) operations, finding an arbitrary position `k` first requires walking `k` pointers across scattered memory."
+  },
+  {
+    "question": "Why does a doubly linked list inflate memory footprint for small payloads such as 8-byte IDs?",
+    "options": [
+      "Every 8-byte payload carries two 8-byte link pointers plus dynamic allocator metadata and alignment padding",
+      "Links are stored as 64-byte UTF-8 strings",
+      "CPUs forbid sharing cache lines across heap objects",
+      "Pointers reserve an extra 4 KiB page per element"
+    ],
+    "answer": 0,
+    "explanation": "Pointer fields (16 bytes on 64-bit) plus malloc/runtime object headers typically dwarf small scalar payloads."
+  },
+  {
+    "question": "Where does a doubly linked list remain the canonical high-performance design in production?",
+    "options": [
+      "Scanning sorted financial time-series data linearly",
+      "Replacing contiguous stack frames during recursion",
+      "Paired with an O(1) hash map to build an LRU cache where keys jump straight to nodes for constant-time splicing",
+      "Broadcasting UDP datagrams over raw sockets"
+    ],
+    "answer": 2,
+    "explanation": "An external hash map gives O(1) direct node handles, letting LRU move-to-front and tail eviction execute in true constant time."
+  },
+  {
+    "question": "Why do OS kernels often use intrusive linked lists inside task structures?",
+    "options": [
+      "Intrusive links eliminate hardware interrupts",
+      "Intrusive nodes automatically convert pointers to indices",
+      "Intrusive lists disable virtual memory protection",
+      "Embedding `prev`/`next` pointers inside existing objects avoids separate wrapper allocations and lets one struct join queues deterministically"
+    ],
+    "answer": 3,
+    "explanation": "Kernels embed list headers directly inside task or buffer descriptors so queue membership adds zero extra dynamic allocations."
+  }
+]

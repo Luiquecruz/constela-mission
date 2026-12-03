@@ -1,0 +1,57 @@
+[
+  {
+    "question": "In a dual-stack undo/redo engine, what must happen when a user invokes `undo` twice and then executes a new `apply` command?",
+    "options": [
+      "The two undone entries stay in `redoStack` in case the user clicks redo later",
+      "The new `apply` clears `redoStack` completely before pushing onto `undoStack`",
+      "The new `apply` swaps `undoStack` and `redoStack` pointers",
+      "`redoStack` appends a duplicate copy of the new command"
+    ],
+    "answer": 1,
+    "explanation": "Applying a new operation diverges history onto a new branch, invalidating previously undone future states."
+  },
+  {
+    "question": "During delimiter validation on `\"({\"`, the loop finishes with two characters still open. What should the validator report?",
+    "options": [
+      "`valid: false` with `errorIndex = source.length` (index 2)",
+      "`valid: true` because no closing delimiter clashed",
+      "`valid: false` with `errorIndex = 0`",
+      "`valid: false` with `errorIndex = null`"
+    ],
+    "answer": 0,
+    "explanation": "Unclosed delimiters mean the parser reached end-of-input expecting matching closers at `source.length`."
+  },
+  {
+    "question": "Why does bounded undo history track an `evictedCount` when `undoStack` exceeds `maxDepth`?",
+    "options": [
+      "Because newest commands are rejected when the stack is full",
+      "To count redo operations skipped on empty stacks",
+      "Because new mutations drop the oldest bottom frame to cap memory while preserving recent undo steps",
+      "To convert the stack into a hash map automatically"
+    ],
+    "answer": 2,
+    "explanation": "Bounded undo logs retain the `maxDepth` most recent commands, evicting the oldest bottom history entry as new commits push."
+  },
+  {
+    "question": "What happens in `validateDelimiters` when encountering `\"a + )b\"` at index 4?",
+    "options": [
+      "It ignores `')'` because the stack is empty",
+      "It continues until end-of-input and returns `maxDepth: 1`",
+      "It pushes `')'` onto the stack",
+      "It stops immediately and returns `valid: false` with `errorIndex: 4`"
+    ],
+    "answer": 3,
+    "explanation": "Encountering a closing delimiter with an empty stack is an immediate syntax error at index 4."
+  },
+  {
+    "question": "Why does implementing a stack at the tail end of a contiguous array achieve strong L1d cache locality?",
+    "options": [
+      "Top-of-stack pushes and pops repeatedly touch the same recently accessed cache line without pointer indirection",
+      "Arrays disable cache invalidations across cores",
+      "Stack tops always sit inside L1i instruction cache",
+      "Contiguous arrays automatically allocate in DRAM row zero"
+    ],
+    "answer": 0,
+    "explanation": "Adjacent pushes and pops access consecutive bytes at the active tail, exploiting both spatial and temporal locality in L1d."
+  }
+]

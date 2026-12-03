@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Pointer Chasing",
+    "description": "Traversing linked data structures where each load depends on the pointer value returned by the preceding load."
+  },
+  {
+    "term": "Memory-Level Parallelism",
+    "description": "A CPU's ability to keep multiple independent cache misses or DRAM fetches in flight simultaneously."
+  },
+  {
+    "term": "Intrusive Linked List",
+    "description": "A list design where link pointers are embedded directly inside domain structs rather than allocated inside separate wrapper nodes."
+  },
+  {
+    "term": "Data Dependency Chain",
+    "description": "A sequence of operations in which hardware must wait for one result before issuing the next memory address calculation."
+  }
+]
