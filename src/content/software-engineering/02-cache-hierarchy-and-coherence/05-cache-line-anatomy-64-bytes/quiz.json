@@ -1,0 +1,57 @@
+[
+  {
+    "question": "With 64-byte cache lines, which cache line index contains byte address 130?",
+    "options": [
+      "Line 1",
+      "Line 2",
+      "Line 3",
+      "Line 64"
+    ],
+    "answer": 1,
+    "explanation": "Cache line 0 covers bytes 0..63, line 1 covers 64..127, and line 2 covers 128..191, so address 130 sits at offset 2 in line 2."
+  },
+  {
+    "question": "How many 64-byte cache lines does an 8-byte field starting at byte address 60 span?",
+    "options": [
+      "1 line",
+      "2 lines",
+      "4 lines",
+      "8 lines"
+    ],
+    "answer": 1,
+    "explanation": "Bytes 60..63 lie in line 0 and bytes 64..67 lie in line 1, so the 8-byte access straddles 2 cache lines."
+  },
+  {
+    "question": "Why does a 16-byte struct at address 48 fit cleanly inside a single 64-byte cache line?",
+    "options": [
+      "Its last byte is 63 (48 + 16 - 1), which has the same line index 0 as byte 48",
+      "Structs smaller than 32 bytes bypass cache lines",
+      "Hardware always pads every struct to 64 bytes",
+      "Addresses divisible by 16 are stored in registers"
+    ],
+    "answer": 0,
+    "explanation": "Bytes 48 through 63 all lie inside cache line 0 (bytes 0..63), so one line fetch covers the entire struct."
+  },
+  {
+    "question": "What triggers a coalesced hit in a single-line streaming transfer model?",
+    "options": [
+      "An access whose line index equals the line index of the immediately preceding access",
+      "An access that jumps by exactly 64 bytes",
+      "An access with negative offset",
+      "An access to DRAM row zero"
+    ],
+    "answer": 0,
+    "explanation": "When consecutive accesses fall on the same aligned cache line, no new bus transfer is needed and the access coalesces as a hit."
+  },
+  {
+    "question": "Why must cache line sizes always be a power of two in hardware?",
+    "options": [
+      "Because powers of two allow instant bit-shift / bit-mask splitting between line index and byte offset without division hardware",
+      "Because DRAM capacitors come only in pairs",
+      "Because operating systems forbid odd byte counts",
+      "Because two's complement fails on 60-byte blocks"
+    ],
+    "answer": 0,
+    "explanation": "A power-of-two line size `2^k` makes the low `k` address bits the byte offset and the upper bits the line index in combinational logic."
+  }
+]

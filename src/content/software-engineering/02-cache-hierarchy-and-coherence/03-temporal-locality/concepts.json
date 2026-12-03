@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Temporal Locality",
+    "description": "The memory access principle that a location referenced once is likely to be referenced again soon, justifying caching it near the CPU."
+  },
+  {
+    "term": "Working Set",
+    "description": "The total volume of distinct memory lines a program actively touches within a given execution window."
+  },
+  {
+    "term": "Capacity Cliff",
+    "description": "A sharp drop in cache hit rate when a workload's active working set grows slightly larger than a cache level's capacity."
+  },
+  {
+    "term": "Loop Tiling (Cache Blocking)",
+    "description": "An optimization that partitions loop iterations into small blocks whose working set fits inside L1 or L2 for full reuse before advancing."
+  },
+  {
+    "term": "Cache Thrashing",
+    "description": "A failure state where lines are repeatedly loaded and evicted before they can be reused, collapsing effective cache hit rates."
+  }
+]

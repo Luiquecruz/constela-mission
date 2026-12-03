@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Direct-Mapped Cache",
+    "description": "A cache topology with one way per set so each memory line maps to exactly one fixed slot."
+  },
+  {
+    "term": "Set-Associative Cache",
+    "description": "A cache topology grouping slots into sets of N ways so a memory line can reside in any of N slots within its mapped set."
+  },
+  {
+    "term": "Fully Associative Cache",
+    "description": "A cache topology with a single set containing all lines, allowing any block to live in any slot without set-index collisions."
+  },
+  {
+    "term": "Cache Tag",
+    "description": "The upper address bits stored with each cached line to verify whether a candidate slot in the set matches the requested address."
+  },
+  {
+    "term": "Set Index",
+    "description": "The middle address bits selecting which cache set a given memory block maps into."
+  }
+]

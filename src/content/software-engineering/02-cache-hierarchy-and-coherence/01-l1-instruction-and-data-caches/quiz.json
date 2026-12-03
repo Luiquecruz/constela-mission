@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does a CPU core separate L1 into L1i and L1d caches?",
+    "options": [
+      "Because DRAM stores instructions and data on different physical DIMMs",
+      "To eliminate structural port contention when fetching instructions and executing loads or stores in the same cycle",
+      "Because instructions are encrypted before entering L1d",
+      "To allow L1i to bypass physical address tagging completely"
+    ],
+    "answer": 1,
+    "explanation": "Splitting L1 into instruction and data arrays gives the fetch front end and load/store pipelines independent ports so they do not stall each other every cycle."
+  },
+  {
+    "question": "What is the primary latency advantage of a Virtually Indexed, Physically Tagged (VIPT) L1 cache?",
+    "options": [
+      "It eliminates the need for a TLB anywhere in the processor",
+      "It allows set indexing to run in parallel with TLB address translation before the tag check",
+      "It doubles the physical capacity of L1d without adding SRAM transistors",
+      "It prevents two threads from ever sharing a cache line"
+    ],
+    "answer": 1,
+    "explanation": "Using untranslated page-offset bits to index the cache while the TLB translates the virtual page frame overlaps both operations and saves cycles."
+  },
+  {
+    "question": "Which coding pattern most directly increases L1i miss rates on a hot request path?",
+    "options": [
+      "Allocating a large contiguous byte array for request payloads",
+      "Aggressive inlining of large, cold error-handling branches into every call site",
+      "Aligning struct fields on 8-byte boundaries",
+      "Using integer minor units instead of floating-point numbers"
+    ],
+    "answer": 1,
+    "explanation": "Inlining cold branches bloats the machine code footprint along the hot path, spilling active instructions out of the small L1i capacity."
+  },
+  {
+    "question": "Approximately how fast is a typical L1d hit compared to main DRAM access?",
+    "options": [
+      "Around 1 ns (a few cycles) versus roughly 100 ns for DRAM",
+      "Around 100 ns versus 1 ms for DRAM",
+      "Both take the same latency once the row buffer is open",
+      "L1d is slower than L2 because of VIPT tag checks"
+    ],
+    "answer": 0,
+    "explanation": "On-die L1 SRAM sits right beside the execution units at roughly 1 ns (4 to 5 cycles), whereas off-chip DRAM fetches incur tens to ~100 ns of latency."
+  },
+  {
+    "question": "What happens when two sibling hardware threads share one physical core via SMT?",
+    "options": [
+      "Each thread gets a completely isolated 64 KiB L1i and L1d",
+      "Both threads contend for the same L1i and L1d capacity, risking mutual evictions",
+      "L1i switches to DRAM refresh mode",
+      "Physical tags are disabled while SMT is active"
+    ],
+    "answer": 1,
+    "explanation": "Sibling SMT threads execute on the same core and share its L1i/L1d arrays, so a code- or data-heavy sibling can evict the other thread's hot lines."
+  }
+]

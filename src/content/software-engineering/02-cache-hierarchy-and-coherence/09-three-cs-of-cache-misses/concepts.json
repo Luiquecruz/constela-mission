@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Compulsory (Cold) Miss",
+    "description": "A cache miss caused by the first reference to a block that has never been brought into the cache before."
+  },
+  {
+    "term": "Capacity Miss",
+    "description": "A cache miss occurring because the active working set exceeds the total byte capacity of the cache level."
+  },
+  {
+    "term": "Conflict Miss",
+    "description": "A cache miss caused when more active blocks map to the same cache set than its associativity ways can hold, despite free space in other sets."
+  },
+  {
+    "term": "Coherence Miss",
+    "description": "A multicore cache miss triggered when another core invalidates a cached line via a write before the local core reads it again."
+  },
+  {
+    "term": "Stride Skewing",
+    "description": "Adding small padding offsets to power-of-two row strides so adjacent rows map to different cache sets instead of colliding."
+  }
+]

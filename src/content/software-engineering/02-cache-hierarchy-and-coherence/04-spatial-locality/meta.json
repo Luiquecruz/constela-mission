@@ -1,0 +1,20 @@
+{
+  "title": "Spatial Locality and Contiguous Memory",
+  "summary": "How fixed-width cache-line transfers amortize contiguous array scans, why pointer chasing breaks cache density, and how hot/cold field splitting maximizes useful bytes per cache line.",
+  "level": "beginner",
+  "tags": ["theory", "core", "performance"],
+  "resources": [
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "Agner Fog: Software Optimization Resources",
+      "url": "https://www.agner.org/optimize/"
+    },
+    {
+      "label": "Data-Oriented Design and C++ Performance Guidance",
+      "url": "https://learn.microsoft.com/en-us/cpp/cpp/alignment-cpp-declarations"
+    }
+  ]
+}
