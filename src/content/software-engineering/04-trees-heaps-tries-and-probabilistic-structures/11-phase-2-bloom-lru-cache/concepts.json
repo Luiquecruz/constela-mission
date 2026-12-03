@@ -1,0 +1,8 @@
+[
+  "A Bloom-guarded LRU cache combines O(1) hot-key caching with a compact bitset pre-filter to block cache-penetration misses before they reach the backing store.",
+  "Reads check the LRU cache first for maximum speed, then probe the Bloom filter on an LRU miss, and only query the backing store when every Bloom probe bit is set.",
+  "A Bloom rejection proves the key does not exist anywhere in the backing store, guaranteeing zero store reads and zero false negatives when writes keep the filter synchronized.",
+  "When all Bloom bits collide to 1 for an absent key, the backing-store read returns empty and records a false-positive miss without polluting the bounded LRU cache.",
+  "Every put operation must update the backing store, set the key bits in the Bloom filter, and promote or admit the key as Most Recently Used in the LRU cache.",
+  "Tracking lruHits, bloomRejects, storeReads, falsePositives, and evictions exposes both hot-set efficiency and Bloom saturation in production."
+]

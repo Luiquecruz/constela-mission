@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Bloom Filter",
+    "description": "A compact bitset probabilistic structure supporting membership queries with zero false negatives and bounded false positives."
+  },
+  {
+    "term": "False Positive",
+    "description": "A membership query returning true for an absent key because prior keys collectively set all of its K probed bits."
+  },
+  {
+    "term": "Double Hashing",
+    "description": "Generating K independent hash bit indices from two base hash outputs using linear stride combinations."
+  },
+  {
+    "term": "Fill Ratio",
+    "description": "The fraction of total filter bits currently set to 1, governing saturation and empirical false-positive probability."
+  }
+]

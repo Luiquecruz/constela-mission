@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Radix Tree",
+    "description": "A space-optimized prefix tree where every single-child node chain is merged into one multi-character edge label."
+  },
+  {
+    "term": "Edge Splitting",
+    "description": "Partitioning an existing compressed radix edge at the longest common prefix when inserting a diverging or shorter key."
+  },
+  {
+    "term": "Longest-Prefix Match",
+    "description": "Walking compressed edges along an input string to return the deepest terminal route key that is a complete prefix of the input."
+  },
+  {
+    "term": "Branch Merging",
+    "description": "Concatenating a non-terminal node's edge label with its sole remaining child after a sibling deletion restores single-child compression."
+  }
+]
