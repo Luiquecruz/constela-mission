@@ -1,0 +1,20 @@
+{
+  "title": "Memory Physics: SRAM vs. DRAM",
+  "summary": "How 6T SRAM latches and 1T1C DRAM capacitors trade latency, density, and power, why DRAM requires destructive-read restores and refresh cycles, and how row-buffer conflicts govern memory latency in production.",
+  "level": "beginner",
+  "tags": ["theory", "core"],
+  "resources": [
+    {
+      "label": "Ulrich Drepper: What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "LWN: What every programmer should know about memory",
+      "url": "https://lwn.net/Articles/250967/"
+    },
+    {
+      "label": "Arm Developer Documentation",
+      "url": "https://developer.arm.com/documentation/"
+    }
+  ]
+}

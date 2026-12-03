@@ -1,0 +1,21 @@
+{
+  "title": "Pipeline Bubbles and Branch Misprediction",
+  "summary": "How control hazards create pipeline bubbles, why two-bit saturating counters absorb single loop exits without flipping predictions, and how misprediction flushes multiply tail latency in production.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "Arm Developer Documentation",
+      "url": "https://developer.arm.com/documentation/"
+    },
+    {
+      "label": "Agner Fog: Software Optimization Resources",
+      "url": "https://www.agner.org/optimize/"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Approximately how many clock cycles does a `4` GHz CPU core lose while waiting for a single ~`100` ns DRAM read that stalls execution?",
+    "options": [
+      "About 4 cycles",
+      "About 40 cycles",
+      "About 400 cycles",
+      "About 4,000 cycles"
+    ],
+    "answer": 2,
+    "explanation": "At 4 GHz (0.25 ns per cycle), a 100 ns DRAM access spans roughly 400 clock cycles—two orders of magnitude slower than an L1 hit."
+  },
+  {
+    "question": "Why does upgrading to higher-bandwidth DDR memory barely speed up a single-threaded linked-list search?",
+    "options": [
+      "Each node read depends on the pointer stored in the previous node, keeping only one DRAM request in flight at a time",
+      "Linked lists bypass the L1 and L2 caches automatically",
+      "Higher memory bandwidth increases L1 cache hit latency",
+      "Linked lists are always compute-bound rather than memory-bound"
+    ],
+    "answer": 0,
+    "explanation": "Pointer chasing serializes memory reads: the next address is unknown until the current 100 ns fetch completes, leaving extra bandwidth idle."
+  },
+  {
+    "question": "In the roofline model, a CPU with `100` GFLOP/s peak compute and `40` GB/s memory bandwidth runs a kernel at `0.125` FLOP/byte (memory-bound ceiling `5` GFLOP/s). Which change raises its attainable throughput?",
+    "options": [
+      "Adding more ALU execution ports without changing memory traffic",
+      "Increasing arithmetic intensity by reusing cached data or shrinking bytes transferred per item",
+      "Disabling hardware prefetchers",
+      "Replacing a contiguous array with heap-allocated linked nodes"
+    ],
+    "answer": 1,
+    "explanation": "At 0.125 FLOP/byte, 40 GB/s × 0.125 = 5 GFLOP/s sits well below the 100 GFLOP/s compute peak, so reducing DRAM bytes transferred or improving cache reuse raises performance."
+  },
+  {
+    "question": "Why can CPU utilization read near `100%` on a server whose cores are mostly stalled waiting on DRAM?",
+    "options": [
+      "The operating system measures utilization by time spent outside idle, including cycles stalled on memory loads",
+      "DRAM refreshes run on the CPU's ALU ports",
+      "Out-of-order cores execute infinite NOP loops during cache misses",
+      "Cache misses convert memory-bound code into compute-bound code"
+    ],
+    "answer": 0,
+    "explanation": "To the OS scheduler, a core stalled on an in-flight memory load is still running a runnable thread, so it counts as busy rather than idle."
+  },
+  {
+    "question": "Which change is most likely to speed up a memory-bound loop that aggregates one integer field across `1,000,000` records?",
+    "options": [
+      "Rewriting `sum += x` using bitwise addition",
+      "Removing struct padding or moving hot fields into a contiguous array so fewer cache lines are fetched from DRAM",
+      "Testing the loop on `100` records instead of `1,000,000`",
+      "Increasing the number of pointer indirections per record"
+    ],
+    "answer": 1,
+    "explanation": "Packing hot fields contiguously reduces total cache lines fetched from DRAM, directly relieving the memory-bandwidth and latency bottleneck."
+  },
+  {
+    "question": "When is a workload classified as compute-bound rather than memory-bound?",
+    "options": [
+      "When every iteration misses the L3 cache and reads from DRAM",
+      "When its arithmetic intensity is high enough that data stays in registers or L1/L2 caches and peak ALU throughput limits speed",
+      "When it runs on a single thread with no SIMD instructions",
+      "When DRAM bandwidth drops below L1 cache latency"
+    ],
+    "answer": 1,
+    "explanation": "Compute-bound code reuses cached data heavily (high arithmetic intensity), hitting the horizontal compute peak of the roofline rather than the memory ceiling."
+  }
+]

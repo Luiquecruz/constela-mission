@@ -1,0 +1,68 @@
+[
+  {
+    "question": "In an 8-bit signed register machine (`-128..127`), what happens when `ADD` computes `-1 + 2`?",
+    "options": [
+      "Result is `1`, `carry` is `false`, and `overflow` is `true`",
+      "Result is `1`, `carry` is `true`, and `overflow` is `false`",
+      "Result is `-127`, `carry` is `true`, and `overflow` is `true`",
+      "Result is `1`, `carry` is `false`, and `overflow` is `false`"
+    ],
+    "answer": 1,
+    "explanation": "As unsigned bytes, 255 + 2 = 257 > 255, setting carry = true. As signed integers, -1 + 2 = 1 fits in -128..127, so overflow = false."
+  },
+  {
+    "question": "What does `ADD` of two positive 8-bit signed numbers `100 + 50` produce for `res`, `carry`, and `overflow`?",
+    "options": [
+      "`res = -106`, `carry = false`, `overflow = true`",
+      "`res = 150`, `carry = false`, `overflow = false`",
+      "`res = -106`, `carry = true`, `overflow = true`",
+      "`res = 106`, `carry = true`, `overflow = false`"
+    ],
+    "answer": 0,
+    "explanation": "100 + 50 = 150 fits within unsigned 0..255 (carry = false), but wraps in signed 8-bit two's complement to -106, setting overflow = true."
+  },
+  {
+    "question": "Why does `JLT` test `negative !== overflow` instead of checking `negative` alone?",
+    "options": [
+      "Because `negative` is only updated by `ADD`, not `CMP`",
+      "Because `CMP` sets `negative` to `true` when operands are equal",
+      "Because when `srcA - srcB` overflows signed bounds, the wrapped result's sign bit flips, so XORing with `overflow` recovers the true sign",
+      "Because `overflow` represents unsigned borrow"
+    ],
+    "answer": 2,
+    "explanation": "For example, -100 - 50 wraps to +106 (negative = false, overflow = true), so negative != overflow is true and JLT correctly branches."
+  },
+  {
+    "question": "Under the x86 unsigned-borrow convention, when does `SUB` or `CMP` (`srcA - srcB`) set `carry = true`?",
+    "options": [
+      "Whenever `srcA` as a signed integer is negative",
+      "Whenever the unsigned 8-bit value of `srcA` is strictly less than the unsigned 8-bit value of `srcB`",
+      "Whenever `srcA` and `srcB` have the same value",
+      "Whenever `overflow` is `true`"
+    ],
+    "answer": 1,
+    "explanation": "With uA = a & 0xff and uB = b & 0xff, subtracting a larger unsigned byte from a smaller one requires an unsigned borrow (uA < uB), setting carry = true."
+  },
+  {
+    "question": "How does `MOV R0, 0` affect the ALU status flags (`zero`, `negative`, `carry`, `overflow`) in this register machine?",
+    "options": [
+      "It sets `zero` to `true` and clears the other flags",
+      "It resets all four flags to `false`",
+      "It copies `zero` into `carry`",
+      "It leaves all four status flags unchanged"
+    ],
+    "answer": 3,
+    "explanation": "Data-movement instructions such as MOV write to the destination register without modifying ALU condition flags, preserving prior comparison results."
+  },
+  {
+    "question": "Why do compilers emit `CMP R0, R1` instead of `SUB R0, R0, R1` before a conditional branch when both `R0` and `R1` are needed afterward?",
+    "options": [
+      "`CMP` updates all four status flags from `R0 - R1` without overwriting `R0` or any other register",
+      "`CMP` avoids updating the `overflow` flag",
+      "`SUB` cannot set the `zero` flag",
+      "`CMP` performs unsigned addition instead of subtraction"
+    ],
+    "answer": 0,
+    "explanation": "CMP executes the same subtraction inside the ALU solely to update status flags while keeping both operand registers intact."
+  }
+]
