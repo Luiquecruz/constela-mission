@@ -1,5 +1,5 @@
 {
-  "title": "User Mode (Ring 3) vs. Kernel Mode (Ring 0)",
+  "title": "User Mode vs. Kernel Mode Privilege Rings",
   "summary": "Understanding hardware CPU privilege rings, protected page tables and I/O instructions, and why the boundary between user space and kernel space protects system stability.",
   "level": "beginner",
   "tags": ["theory", "core", "security"],
