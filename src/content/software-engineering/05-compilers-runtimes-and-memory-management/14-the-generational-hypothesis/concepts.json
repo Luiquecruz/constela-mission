@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Weak Generational Hypothesis",
+    "description": "The empirical observation across server workloads that the vast majority of newly allocated heap objects become unreachable shortly after creation."
+  },
+  {
+    "term": "Bump-Pointer Allocation",
+    "description": "O(1) allocation in a contiguous empty nursery buffer performed simply by advancing an allocation cursor upward by the object's size."
+  },
+  {
+    "term": "Copying Nursery Scavenger",
+    "description": "A minor collector that traces and copies only surviving young objects out of the nursery, reclaiming all dead space at once by resetting the buffer pointer."
+  },
+  {
+    "term": "Premature Promotion",
+    "description": "An efficiency failure where temporary objects outlive an undersized young generation and spill into the Tenured heap, inflating full GC frequency."
+  }
+]

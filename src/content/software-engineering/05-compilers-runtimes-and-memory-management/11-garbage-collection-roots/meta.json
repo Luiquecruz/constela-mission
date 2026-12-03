@@ -1,0 +1,17 @@
+{
+  "title": "Garbage Collection Roots and Reachability",
+  "summary": "Defining live object graphs through GC roots, reachability versus manual lifetimes, write-barrier card marking, and why unreachable cyclic islands become reclaimable garbage.",
+  "level": "beginner",
+  "tags": ["theory", "core"],
+  "preview": false,
+  "resources": [
+    {
+      "label": ".NET Fundamentals: Fundamentals of Garbage Collection and Roots",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals"
+    },
+    {
+      "label": "V8 Blog: Trash Talk — Orinoco Garbage Collector",
+      "url": "https://v8.dev/blog/trash-talk"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Store generation nodes in `Dictionary<string, GenNode>` (`StringComparer.Ordinal`) alongside `HashSet<string>` roots and `Dictionary<string, HashSet<string>>` remembered sets rebuilt cleanly on promotion and sweeps.

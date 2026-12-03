@@ -1,0 +1,1 @@
+Maintain a `Map<string, HeapObject>` plus a `roots: Set<string>`. Run an iterative BFS/DFS mark pass seeded from `roots` using a per-cycle `marked` set checked before enqueueing, then delete unmarked entries and return sorted reclaimed diagnostics.

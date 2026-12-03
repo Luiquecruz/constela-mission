@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Mark-and-Sweep GC",
+    "description": "A two-phase tracing garbage collection algorithm that marks all objects reachable from GC roots and then frees every unmarked heap object."
+  },
+  {
+    "term": "Tri-Color Marking",
+    "description": "An invariant dividing objects during tracing into unvisited White, queued-for-scan Grey, and scanned Black states to guarantee cycle-safe termination."
+  },
+  {
+    "term": "Mark Bit Reset",
+    "description": "Clearing mark flags on all surviving objects at the end of a sweep so objects unrooted later become collectable on subsequent cycles."
+  },
+  {
+    "term": "Iterative Mark Stack",
+    "description": "An explicit heap-allocated traversal queue or stack replacing call-stack recursion during mark passes to avoid stack overflow on deep object chains."
+  }
+]

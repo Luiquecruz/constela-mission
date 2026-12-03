@@ -1,0 +1,17 @@
+{
+  "title": "Heap Allocators, Free Lists, and Fragmentation",
+  "summary": "Implementing aligned first-fit and best-fit dynamic heap allocators with bidirectional free-block coalescing, internal waste tracking, and external fragmentation metrics.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "jemalloc Scalable Concurrent Allocator Design",
+      "url": "https://github.com/jemalloc/jemalloc"
+    },
+    {
+      "label": "GNU glibc malloc Internals Overview",
+      "url": "https://lwn.net/Articles/639738/"
+    }
+  ]
+}

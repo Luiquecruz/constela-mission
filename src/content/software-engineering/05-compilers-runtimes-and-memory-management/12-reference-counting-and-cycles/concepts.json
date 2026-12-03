@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Reference Count",
+    "description": "A per-object integer counting active incoming root handles and object-to-object edges keeping that object alive."
+  },
+  {
+    "term": "Cascading Reclamation",
+    "description": "The recursive or worklist decrement of outgoing target reference counts whenever a dying object's count drops to zero and it frees."
+  },
+  {
+    "term": "Circular Reference Leak",
+    "description": "An unreachable cycle of objects whose mutual incoming edges keep every member's reference count above zero despite zero paths from active roots."
+  },
+  {
+    "term": "Root Handle Count",
+    "description": "The count of direct external stack/global root pins attached to an object separately from heap-to-heap edges."
+  }
+]

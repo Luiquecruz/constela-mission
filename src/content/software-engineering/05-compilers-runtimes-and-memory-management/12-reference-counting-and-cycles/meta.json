@@ -1,0 +1,17 @@
+{
+  "title": "Reference Counting and Circular Reference Leaks",
+  "summary": "Implementing deterministic reference-counting reclamation, recursive cascade freeing on zero counts, and cycle-reachability leak detection on circular object graphs.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Python gc Module and Reference Cycle Collector Design",
+      "url": "https://docs.python.org/3/library/gc.html"
+    },
+    {
+      "label": "ACM Digital Library: Unified Theory of Garbage Collection (Tracing vs. RefCounting)",
+      "url": "https://dl.acm.org/doi/10.1145/1028976.1028982"
+    }
+  ]
+}

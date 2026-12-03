@@ -1,0 +1,1 @@
+Simulate inline caching with a `HashSet<string>` (`StringComparer.Ordinal`) and tiered compilation counters inside a single linear pass over `events`, resetting hotness cleanly upon speculative type mismatches.

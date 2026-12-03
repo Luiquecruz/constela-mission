@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Text Segment",
+    "description": "The read-only, executable virtual memory region containing compiled CPU instructions that multiple processes can share safely in physical RAM."
+  },
+  {
+    "term": "BSS Segment",
+    "description": "The virtual memory section reserving zero-initialized global and static variables whose storage size is recorded in the binary header rather than written out on disk."
+  },
+  {
+    "term": "Guard Page",
+    "description": "An unmapped memory page placed just past a thread stack boundary so overflowing recursion triggers an immediate hardware page fault instead of corrupting adjacent memory."
+  },
+  {
+    "term": "Address Space Layout Randomization",
+    "description": "An OS security mitigation that randomizes virtual base addresses of stack, heap, and shared library segments across process launches."
+  }
+]

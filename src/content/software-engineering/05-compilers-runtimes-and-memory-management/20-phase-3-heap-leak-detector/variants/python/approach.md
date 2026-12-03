@@ -1,0 +1,1 @@
+Run iterative root reachability and fixed-point dominator intersection on each snapshot, accumulate consecutive reachable growth runs, filter per-tag slopes across all thresholds, and rank final dominator nodes by retained growth delta.

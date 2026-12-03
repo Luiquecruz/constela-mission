@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does scanning a `32 MiB` nursery full of dead request DTOs cost only a fraction of a millisecond in a copying minor collector?",
+    "options": [
+      "Copying collectors trace only live reachable survivors from roots, copying them away and abandoning dead objects untouched in O(live) time",
+      "Dead request DTOs free themselves via reference counts at scope end",
+      "The operating system clears `.bss` pages automatically every millisecond",
+      "Young generations forbid any outgoing object references"
+    ],
+    "answer": 0,
+    "explanation": "Unlike free-list sweeping that visits dead slots, a copying scavenger's work is proportional solely to live survivors (~5%), making high dead ratios nearly free."
+  },
+  {
+    "question": "What triggers **premature promotion** in a backend service handling `150 ms` database RPCs?",
+    "options": [
+      "Allocating zero bytes per request",
+      "An undersized young generation rotates multiple times before the `150 ms` RPC finishes, pushing temporary request buffers into Tenured memory",
+      "Tenured objects automatically shrink into thread stack frames",
+      "The JIT turns off bounds checking inside loops"
+    ],
+    "answer": 1,
+    "explanation": "If request allocations stay alive across multiple minor collections triggered by peer traffic, they cross promotion age and become expensive Tenured garbage."
+  },
+  {
+    "question": "Why must a minor collector know about pointers stored inside old Tenured objects that target Young objects?",
+    "options": [
+      "To convert Tenured references into integer registers",
+      "To force a full major sweep on every allocation",
+      "Without tracking old-to-young edges, a minor GC scanning only stack roots and young space would falsely discard live young children held by old objects",
+      "To increase internal alignment padding cleanly"
+    ],
+    "answer": 2,
+    "explanation": "Since minor GC skips scanning the huge Tenured heap, remembered-set entries written by write barriers serve as pseudo-roots into young objects."
+  },
+  {
+    "question": "What allows young nursery allocation in generational runtimes to rival stack speed without searching a heap free list?",
+    "options": [
+      "Caching every object inside CPU L1 instruction cache",
+      "Running Mark-and-Sweep before every single `new` operator",
+      "Eliminating object headers dynamically at link time",
+      "Contiguous empty space cleared by copying allows simple linear bump-pointer allocation"
+    ],
+    "answer": 3,
+    "explanation": "Evacuating survivors leaves a clean contiguous region where allocating an object needs only one pointer addition and overflow bounds check."
+  },
+  {
+    "question": "According to the weak generational hypothesis, keeping long-lived caches separated from transient allocations achieves what key system benefit?",
+    "options": [
+      "Avoids wasting CPU repeatedly re-marking multi-gigabyte stable caches during frequent per-second collections of short-lived garbage",
+      "Eliminates reference cycles completely without tracing",
+      "Replaces heap memory with read-only `.rodata` memory",
+      "Doubles per-thread call stack limits automatically"
+    ],
+    "answer": 0,
+    "explanation": "Segregating objects by age restricts frequent GC scans to the tiny volatile nursery while leaving stable multi-gigabyte Tenured caches untouched most of the time."
+  }
+]
