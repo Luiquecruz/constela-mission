@@ -1,0 +1,17 @@
+{
+  "title": "Heap Profiling, Snapshots, and Dominator Trees",
+  "summary": "Computing shallow size, exact graph dominators, immediate dominators, and true retained sizes across cyclic and diamond heap snapshots.",
+  "level": "advanced",
+  "tags": ["practice", "core", "sre"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Node.js Diagnostics: Using Heap Snapshots and Retainers",
+      "url": "https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot"
+    },
+    {
+      "label": "ACM Digital Library: A Fast Algorithm for Finding Dominators in a Flowgraph",
+      "url": "https://dl.acm.org/doi/10.1145/357062.357071"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Phase 3 Project: Automated Heap Leak Detector",
+  "summary": "Building a multi-snapshot heap leak detector combining reachability filtering, dominator retained-size diffs, tag growth slopes, and steady-state cache suppression.",
+  "level": "advanced",
+  "tags": ["practice", "core", "sre", "capstone"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Node.js Diagnostics: Three-Snapshot Heap Profiling Method",
+      "url": "https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot"
+    },
+    {
+      "label": ".NET Diagnostics: Automated Counters & Memory Dump Analysis",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-memory-leak"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Stop-the-World Pauses and P99 Tail Latency",
+  "summary": "Why Stop-the-World GC freezes skew tail latency percentiles (P99/P99.9) across synchronous microservices and cause timeout cascades under high allocation rates.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "sre"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Google SRE Book: Addressing Cascading Failures and Tail Latency",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/"
+    },
+    {
+      "label": "Research at Google: The Tail at Scale (P99 Latency Amplification)",
+      "url": "https://research.google/pubs/the-tail-at-scale/"
+    }
+  ]
+}

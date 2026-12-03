@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Multi-Snapshot Diff",
+    "description": "Comparing sequential live reachable heap dumps across strictly increasing ticks to distinguish sustained retained memory growth from transient allocation spikes."
+  },
+  {
+    "term": "Growth Slope",
+    "description": "The net change in live bytes divided by elapsed snapshot ticks, separating genuine accumulation leaks from flat steady-state caches."
+  },
+  {
+    "term": "Retainer Growth Ranking",
+    "description": "Ordering dominator tree nodes by positive increase in retainedBytes between initial and final snapshots to pinpoint which root structure anchors leaked objects."
+  },
+  {
+    "term": "Reachability Noise Filtering",
+    "description": "Pruning disconnected unrooted garbage from each heap snapshot before computing growth slopes so pre-GC nursery churn never triggers false leak alerts."
+  }
+]

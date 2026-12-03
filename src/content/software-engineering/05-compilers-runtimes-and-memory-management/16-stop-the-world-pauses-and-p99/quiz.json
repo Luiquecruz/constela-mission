@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does a blocking Stop-the-World (STW) pause skew P99 and P99.9 latency far more severely than P50 median latency?",
+    "options": [
+      "99% of requests run fast between pauses so median P50 remains untouched, while every request queued during an infrequent full pause pays the entire freeze time",
+      "STW pauses only delay requests hitting HTTP 404 responses",
+      "P50 metrics exclude stack frame allocations",
+      "The operating system skips socket interrupts at P50"
+    ],
+    "answer": 0,
+    "explanation": "A rare 400 ms freeze affects ~1% of traffic directly while leaving the remaining 99% untouched—hiding completely inside averages and P50 while ruining P99."
+  },
+  {
+    "question": "When a gateway requests data in parallel from 20 independent backend services (`1%` chance per shard of a GC stall), what happens at the gateway?",
+    "options": [
+      "Only 1% of gateway responses slow down",
+      "Roughly 18% of gateway requests wait on at least one stalling shard (`1 - 0.99^20`), amplifying P99 pauses system-wide",
+      "Parallel calls run 20x faster than single calls",
+      "All 20 shards synchronize GC pauses automatically"
+    ],
+    "answer": 1,
+    "explanation": "Because parallel fan-out waits for the slowest dependency (`max`), individual 1% tail stalls compound into frequent user-visible delays."
+  },
+  {
+    "question": "How can simply quadrupling heap RAM limit (`2 GiB -> 8 GiB`) hurt tail latency on a non-concurrent STW mark-compact collector?",
+    "options": [
+      "Heap RAM cannot store integer arrays past 2 GiB",
+      "Larger heaps double allocation rates automatically",
+      "More live cached data accumulates between infrequent full scans, multiplying single worst-case STW trace/compaction pause duration proportionally",
+      "Liveness probes always fail above 4 GiB"
+    ],
+    "answer": 2,
+    "explanation": "While full STW collections run less frequently in a huge heap, each pause scans and compacts far more live objects—producing massive worst-case tail spikes."
+  },
+  {
+    "question": "Why can aggressive upstream HTTP retries make a downstream service's GC pause problem cascade into a cluster outage?",
+    "options": [
+      "Retries bypass `.text` executable page permissions",
+      "Retries clear the JVM/CLR remembered set",
+      "Retries force CPU cores into single-threaded execution",
+      "Timed-out retries double incoming request concurrency and temporary allocations on resuming workers, triggering back-to-back GC cycles"
+    ],
+    "answer": 3,
+    "explanation": "Each duplicate retry arrives as fresh allocation load right as the frozen worker tries to drain its stalled backlog, locking the node into continuous GC thrashing."
+  },
+  {
+    "question": "What happens during the **queuing convoy effect** even after a `250 ms` GC pause ends?",
+    "options": [
+      "Requests that accumulated in kernel/app queues during the freeze still experience elevated latency waiting to drain sequentially once threads resume",
+      "Network sockets automatically reset to 0 ms latency",
+      "The runtime drops Gen 2 objects back into Gen 0",
+      "Stack pointers invert to upward growth"
+    ],
+    "answer": 0,
+    "explanation": "A freeze doesn't just delay calls active at T=0; buffered queue backlog delays follow-up calls well beyond the raw GC pause window."
+  }
+]

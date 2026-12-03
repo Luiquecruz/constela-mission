@@ -1,0 +1,18 @@
+[
+  {
+    "term": "GC Root",
+    "description": "An intrinsically live pointer entry—such as a thread stack variable, CPU register, global singleton, or pinned FFI handle—from which heap reachability is traced."
+  },
+  {
+    "term": "Graph Reachability",
+    "description": "The formal criterion classifying any heap object reachable along a directed pointer chain from at least one GC root as live."
+  },
+  {
+    "term": "Precise Stack Map",
+    "description": "Compiler-generated safepoint metadata identifying exactly which call-stack slots and registers hold traced object references versus raw primitive numbers."
+  },
+  {
+    "term": "Pinned Native Handle",
+    "description": "An explicit GC root registering a managed buffer with native OS or C libraries so the collector neither moves nor frees it during asynchronous I/O."
+  }
+]
