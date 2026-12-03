@@ -2,7 +2,7 @@
 
 Crossing between **User Mode (`Ring 3`)** and **Kernel Mode (`Ring 0`)** via a system call (`read`, `write`, `recv`, `epoll_wait`) costs tens to hundreds of nanoseconds even when zero I/O blocks—and triggers orders-of-magnitude heavier cache and TLB damage whenever the kernel puts the thread to sleep and switches CPU cores. Batching small operations in user space slashes this trap overhead dramatically.
 
-You need: User Mode (Ring 3) vs. Kernel Mode (Ring 0) and Call Stack Frames, Frame Pointers, and Stack Pointers.
+You need: User Mode vs. Kernel Mode Privilege Rings and Call Stack Frames, Frame Pointers, and Stack Pointers.
 
 ## Mode Switch vs. Full Context Switch
 

@@ -1,4 +1,4 @@
-# User Mode (Ring 3) vs. Kernel Mode (Ring 0)
+# User Mode vs. Kernel Mode Privilege Rings
 
 Every line of application code runs inside an untrusted hardware sandbox enforced directly by the CPU's silicon registers—not merely by software convention. If a buggy web server could rewrite page-table mappings, turn off hardware interrupts, or read raw NVMe disk blocks indiscriminately, a single null pointer dereference could corrupt every neighboring container on the machine. **Hardware privilege rings** enforce strict isolation between **User Mode (Ring 3)** and **Kernel Mode (Ring 0)**.
 
