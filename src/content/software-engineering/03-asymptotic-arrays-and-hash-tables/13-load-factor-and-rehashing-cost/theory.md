@@ -30,7 +30,7 @@ Large in-memory feature stores and session indexes frequently freeze services fo
 
 ## In practice
 
-Target `maxLoadFactor` around `0.65`–`0.85` for open addressing, size caches upfront using `expectedUniqueKeys / maxLoadFactor` to skip warmup rehashes completely, and track `maxSingleRehashEntries` in telemetry when profiling tail-latency spikes.
+Target `maxLoadFactor` around `0.65`–`0.85` for open addressing, size caches upfront using `expectedUniqueKeys / maxLoadFactor` to skip warmup rehashes completely, and track `maxSingleRehashEntries` in telemetry when profiling tail-latency spikes. Avoiding unscheduled full-table rehashes on hot request threads keeps P99 response times stable under sudden startup bursts.
 
 ## Check yourself
 

@@ -1,7 +1,7 @@
 {
   "title": "Primitive Contiguous Arrays in Hardware",
   "summary": "How fixed-stride base-plus-offset arithmetic unlocks O(1) random access, eliminates boxing indirection, and engages hardware prefetchers and SIMD lanes.",
-  "level": "foundational",
+  "level": "beginner",
   "tags": ["theory", "core", "performance"],
   "preview": false,
   "resources": [

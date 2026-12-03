@@ -1,7 +1,7 @@
 {
   "title": "Omega and Theta Asymptotic Bounds",
   "summary": "Why Big O upper bounds alone cannot tell worst-case cliffs apart from typical runtime behavior, and how Omega and Theta describe best, average, and tight execution envelopes.",
-  "level": "foundational",
+  "level": "beginner",
   "tags": ["theory", "core", "performance"],
   "preview": false,
   "resources": [
