@@ -1,0 +1,21 @@
+{
+  "title": "Cache Mapping: Direct-Mapped and Set-Associative",
+  "summary": "How cache geometries slice addresses into tag, set index, and block offset, why power-of-two strides cause set conflicts, and how associativity trades comparator cost for conflict resilience.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "Arm Developer Documentation",
+      "url": "https://developer.arm.com/documentation/"
+    }
+  ]
+}

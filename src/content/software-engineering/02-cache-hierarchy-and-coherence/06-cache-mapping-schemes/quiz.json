@@ -1,0 +1,57 @@
+[
+  {
+    "question": "How many cache sets exist in a 32,768-byte (32 KiB), 8-way set-associative cache with 64-byte lines?",
+    "options": [
+      "32 sets",
+      "64 sets",
+      "512 sets",
+      "4,096 sets"
+    ],
+    "answer": 1,
+    "explanation": "Total lines = 32,768 / 64 = 512 lines; dividing by 8 ways per set gives 512 / 8 = 64 sets."
+  },
+  {
+    "question": "In address bit partitioning, why are the set-index bits taken from the middle of the address rather than the highest bits?",
+    "options": [
+      "Because highest bits belong to the block offset",
+      "So consecutive cache lines spread across neighboring sets instead of piling adjacent sequential reads into set 0",
+      "Because DRAM ignores the highest address bits",
+      "So direct-mapped caches become fully associative"
+    ],
+    "answer": 1,
+    "explanation": "Placing set-index bits just above the block offset ensures sequential cache lines step smoothly across sets 0, 1, 2, ..., preventing spatial aliasing."
+  },
+  {
+    "question": "What happens to the set index in a fully associative cache (`cacheSizeBytes = lineSizeBytes * ways`)?",
+    "options": [
+      "The set index equals the block offset",
+      "There is only 1 set (`setCount = 1`), so `setIndex` is always 0",
+      "The tag becomes zero for all addresses",
+      "Each byte gets its own set"
+    ],
+    "answer": 1,
+    "explanation": "With a single set holding all ways, zero address bits are needed for set selection and every address maps to set 0."
+  },
+  {
+    "question": "Two distinct addresses hit the same set in a 4-way set-associative cache. Will they conflict and evict each other?",
+    "options": [
+      "Yes, every shared set index forces immediate eviction",
+      "No, because a 4-way set holds up to 4 distinct tags simultaneously without conflict",
+      "Only if both addresses are multiples of 64",
+      "Only when write-back is enabled"
+    ],
+    "answer": 1,
+    "explanation": "A 4-way set can hold 4 distinct tags concurrently; conflict evictions in that set start only once a 5th distinct tag maps there."
+  },
+  {
+    "question": "Why do power-of-two array strides (such as 4,096 bytes) trigger conflict misses in 32 KiB 8-way L1d caches?",
+    "options": [
+      "4,096 equals 64 sets * 64-byte lines, so every stride lands on the exact same set index",
+      "4,096-byte strides exceed 64-bit integers",
+      "CPU prefetchers turn off on even numbers",
+      "4,096 bytes cannot fit inside L3"
+    ],
+    "answer": 0,
+    "explanation": "When stride is a multiple of `setCount * lineSizeBytes` (64 * 64 = 4,096), `lineIndex % setCount` stays constant across every access."
+  }
+]
