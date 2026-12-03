@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Binary Search Tree",
+    "description": "A rooted binary tree where every node's key exceeds all keys in its left subtree and is smaller than all keys in its right subtree."
+  },
+  {
+    "term": "Tree Degeneration",
+    "description": "The collapse of an unbalanced BST's height toward N when skewed or sorted insertions leave empty subtrees on one side."
+  },
+  {
+    "term": "In-Order Traversal",
+    "description": "Visiting left subtree, current node, and right subtree recursively to emit BST keys in ascending sorted order."
+  },
+  {
+    "term": "Monotonic Key Stream",
+    "description": "A sequence of strictly increasing or decreasing keys, such as timestamps or auto-increment IDs, that triggers worst-case BST skew."
+  }
+]

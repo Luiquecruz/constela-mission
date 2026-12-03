@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Implicit Tree Layout",
+    "description": "Mapping a complete binary tree level by level into a contiguous array where parent and child indices are computed arithmetically."
+  },
+  {
+    "term": "Heap Property",
+    "description": "The partial ordering invariant requiring each parent in a min-heap to hold a priority no greater than either of its children."
+  },
+  {
+    "term": "Bottom-Up Heapify",
+    "description": "Floyd's O(N) heap construction algorithm that sifts internal array nodes downward in reverse level order starting near N/2."
+  },
+  {
+    "term": "Complete Binary Tree",
+    "description": "A binary tree where every level except possibly the last is completely filled and last-level leaves pack tightly from the left."
+  }
+]

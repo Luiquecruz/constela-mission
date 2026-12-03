@@ -1,0 +1,17 @@
+{
+  "title": "Tries and Prefix Routing Tables",
+  "summary": "Implementing character-indexed prefix trees with strict terminal markers, lexicographical autocomplete DFS, and safe bottom-up orphan node pruning on delete.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "ACM Digital Library: Fast String Indexing and Tries",
+      "url": "https://dl.acm.org/doi/10.1145/2490873"
+    },
+    {
+      "label": "GitHub / Envoy Prefix Matching Concepts",
+      "url": "https://github.com/envoyproxy/envoy"
+    }
+  ]
+}

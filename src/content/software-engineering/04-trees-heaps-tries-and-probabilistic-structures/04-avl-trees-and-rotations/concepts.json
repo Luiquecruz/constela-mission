@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Balance Factor",
+    "description": "The signed height difference between a node's left subtree and right subtree, constrained to -1, 0, or 1 in an AVL tree."
+  },
+  {
+    "term": "Tree Rotation",
+    "description": "An O(1) local pointer rearrangement that shifts subtree heights by one level while preserving sorted in-order key ordering."
+  },
+  {
+    "term": "Double Rotation",
+    "description": "Two consecutive opposite-direction rotations applied to straighten a Left-Right or Right-Left zig-zag imbalance."
+  },
+  {
+    "term": "Subtree Height",
+    "description": "The cached longest edge path plus one from a node down to its deepest leaf, updated bottom-up after every mutation."
+  }
+]

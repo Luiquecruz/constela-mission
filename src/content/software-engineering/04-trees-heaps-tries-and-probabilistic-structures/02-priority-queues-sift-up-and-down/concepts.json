@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Sift Up",
+    "description": "Bubbling a newly appended heap element upward toward root index 0 while its priority outranks its parent."
+  },
+  {
+    "term": "Sift Down",
+    "description": "Restoring heap order after root extraction by swapping the promoted tail element with its smaller child repeatedly."
+  },
+  {
+    "term": "Monotonic Tie Breaker",
+    "description": "An ever-increasing insertion sequence counter paired with priority keys so equal-priority items drain in FIFO order."
+  },
+  {
+    "term": "Top-K Extraction",
+    "description": "Retrieving the K smallest-priority items cleanly without sorting the remaining elements in the backlog."
+  }
+]

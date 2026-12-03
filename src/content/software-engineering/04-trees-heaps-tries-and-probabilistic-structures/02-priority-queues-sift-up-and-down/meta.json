@@ -1,0 +1,17 @@
+{
+  "title": "Priority Queues with Sift Up and Sift Down",
+  "summary": "Implementing an array-backed min-priority queue with monotonic FIFO tie breaking, bidirectional sifting, and bounded top-K urgent task scheduling.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Python Standard Library: heapq Priority Queue Notes",
+      "url": "https://docs.python.org/3/library/heapq.html"
+    },
+    {
+      "label": "Microsoft Learn: PriorityQueue<TElement, TPriority>",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "AVL vs. Red-Black Trees in Production Runtimes",
+  "summary": "Comparing lookup depth, deletion rotation cascades, metadata footprint, and why standard libraries and OS kernels split between AVL, Red-Black, and cache-packed B-trees.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: Red-Black Trees (rbtree)",
+      "url": "https://docs.kernel.org/core-api/rbtree.html"
+    },
+    {
+      "label": "Microsoft Learn: SortedDictionary<TKey, TValue>",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sorteddictionary-2"
+    }
+  ]
+}

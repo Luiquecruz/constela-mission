@@ -1,0 +1,17 @@
+{
+  "title": "AVL Trees and Rebalancing Rotations",
+  "summary": "Enforcing strict per-node height balance with LL/RR single rotations and LR/RL double rotations so sorted key streams never degrade past logarithmic depth.",
+  "level": "advanced",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "ACM Digital Library: Balanced Tree Algorithms",
+      "url": "https://dl.acm.org/doi/10.1145/2490873"
+    },
+    {
+      "label": "PostgreSQL Docs: Index Balancing and Search Paths",
+      "url": "https://www.postgresql.org/docs/current/indexes-types.html"
+    }
+  ]
+}
