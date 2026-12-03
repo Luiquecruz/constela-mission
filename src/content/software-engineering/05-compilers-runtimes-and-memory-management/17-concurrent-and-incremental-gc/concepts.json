@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Concurrent Tracing GC",
+    "description": "A collector that executes graph marking and pointer reclamation on background threads simultaneously while application threads remain running."
+  },
+  {
+    "term": "Tri-Color Write Barrier",
+    "description": "Compiler-injected instrumentation around reference field writes ensuring concurrent mutators never hide reachable White objects behind already-scanned Black parents."
+  },
+  {
+    "term": "Floating Garbage",
+    "description": "Objects that become unreachable after a concurrent SATB GC cycle starts and stay retained conservatively until the following cycle reclaims them."
+  },
+  {
+    "term": "Concurrent Mode Failure",
+    "description": "An emergency fallback stall triggered when mutator threads exhaust remaining heap headroom faster than concurrent GC threads finish scanning."
+  }
+]

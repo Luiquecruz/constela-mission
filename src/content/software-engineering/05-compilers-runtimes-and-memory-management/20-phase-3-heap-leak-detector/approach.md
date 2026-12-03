@@ -1,0 +1,1 @@
+Run reachability pruning and fixed-point dominator analysis on each snapshot, accumulate global reachable-byte slopes and consecutive growth streaks, classify growing tags against all three leak thresholds, and rank final-snapshot nodes by positive retained-size delta.

@@ -1,0 +1,1 @@
+Maintain a `Map<string, HeapNode>` storing `sizeBytes`, `rootRefs`, `refCount`, and an `outgoing: Set<string>`. Implement an iterative worklist `decrementRef(startId)` to cascade zero-count frees safely across arbitrary DAGs and self-loops, paired with root BFS in `detectLeakedCycles()`.

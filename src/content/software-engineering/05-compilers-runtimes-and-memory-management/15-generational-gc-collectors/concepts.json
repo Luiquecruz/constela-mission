@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Minor Collection",
+    "description": "A fast garbage collection pass scanning and reclaiming only young generations (Gen 0 and Gen 1) while skipping Tenured Gen 2 scans."
+  },
+  {
+    "term": "Remembered Set",
+    "description": "An index maintained by write barriers recording old-to-young references so minor collections preserve young targets held by Tenured objects."
+  },
+  {
+    "term": "Tenured Generation (Gen 2)",
+    "description": "The oldest heap region holding long-lived objects promoted past promotionAge, collected infrequently during full major passes."
+  },
+  {
+    "term": "Promotion Age",
+    "description": "The survivor collection threshold after which a surviving young object moves out of Gen 1 into the Tenured Gen 2 heap."
+  }
+]

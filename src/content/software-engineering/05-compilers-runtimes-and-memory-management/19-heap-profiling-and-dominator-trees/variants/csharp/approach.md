@@ -1,0 +1,1 @@
+Assign reverse-post-order indices `1..n` to reachable nodes from `Roots`, run iterative fixed-point `HashSet<int>` predecessor intersections anchored at `0`, compute immediate dominators from set cardinality, and sum strictly dominated node weights.

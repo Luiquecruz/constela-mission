@@ -1,0 +1,17 @@
+{
+  "title": "The Generational Hypothesis: Infant Mortality in Heaps",
+  "summary": "Explaining the empirical weak generational hypothesis—why most heap allocations die within milliseconds and how nursery copying slashes GC pause times.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "V8 Blog: High-Speed Young-Generation Scavenger",
+      "url": "https://v8.dev/blog/orinoco-parallel-scavenger"
+    },
+    {
+      "label": ".NET Docs: Workstation and Server Generational Garbage Collection",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals"
+    }
+  ]
+}
