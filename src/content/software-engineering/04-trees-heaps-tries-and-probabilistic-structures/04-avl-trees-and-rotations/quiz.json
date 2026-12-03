@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Inserting keys `30`, `10`, and `20` into an empty AVL tree creates which imbalance and requires which rotations?",
+    "options": [
+      "Left-Left imbalance resolved by a single right rotation",
+      "Right-Right imbalance resolved by a single left rotation",
+      "Left-Right zig-zag imbalance resolved by rotating the left child left, then rotating the root right",
+      "Right-Left zig-zag imbalance requiring zero rotations"
+    ],
+    "answer": 2,
+    "explanation": "With `30` at root, `10` at left, and `20` as `10`'s right child (`LR`), a single right rotation leaves `20` skewed; rotating `10` left first then `30` right balances `20` at root."
+  },
+  {
+    "question": "Why must a rotation helper update the demoted node's cached height before the promoted node's cached height?",
+    "options": [
+      "Because the demoted node becomes a child of the promoted node, so the promoted node's height depends directly on the demoted node's new height",
+      "Because CPU caches invalidate child pointers top-down",
+      "Because height values must stay negative during rotations",
+      "Because duplicate keys sort before smaller keys"
+    ],
+    "answer": 0,
+    "explanation": "Recomputing child heights before parent heights prevents stale `height` reads when evaluating ancestor balance factors."
+  },
+  {
+    "question": "What range of balance factor (`height(left) - height(right)`) is valid for every node in a balanced AVL tree?",
+    "options": [
+      "Strictly `0` only",
+      "`-1`, `0`, or `+1`",
+      "`-2` to `+2`",
+      "Any non-negative integer"
+    ],
+    "answer": 1,
+    "explanation": "AVL invariants allow subtrees of any node to differ in height by at most 1 level (`-1 <= bf <= 1`)."
+  },
+  {
+    "question": "What does an AVL tree preserve across every left or right rotation?",
+    "options": [
+      "Exact insertion timestamps",
+      "Identical array index positions",
+      "Equal black-height counters",
+      "The ascending in-order traversal sequence (`inOrder()`) of all keys"
+    ],
+    "answer": 3,
+    "explanation": "Rotations restructure parent-child links while respecting strict BST left-less-than-root-less-than-right ordering."
+  },
+  {
+    "question": "How tall can an AVL tree become when inserting 15 strictly ascending keys `[1..15]` sequentially?",
+    "options": [
+      "Height 4, balanced cleanly across all branches",
+      "Height 15 right-skewed chain",
+      "Height 8 alternating zig-zag",
+      "Height 16 with duplicate leaf stubs"
+    ],
+    "answer": 0,
+    "explanation": "Single left rotations automatically rebalance ascending insertions, achieving a completely balanced 4-level tree for 15 keys."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "title": "Radix Trees and Compressed Prefix Routing",
+  "summary": "Compressing single-child trie chains into multi-character edges via edge splitting, longest-prefix URL/CIDR matching, and post-delete branch merging.",
+  "level": "advanced",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: Radix Trees and XArray",
+      "url": "https://docs.kernel.org/core-api/xarray.html"
+    },
+    {
+      "label": "ACM Digital Library: PATRICIA and Compressed Prefix Trees",
+      "url": "https://dl.acm.org/doi/10.1145/2490873"
+    }
+  ]
+}

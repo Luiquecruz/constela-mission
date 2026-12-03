@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Deletion Rotation Cascade",
+    "description": "Rebalancing propagation during AVL node removal where restoring height invariants triggers rotations across multiple ancestors up to the root."
+  },
+  {
+    "term": "Pointer Alignment Tagging",
+    "description": "Storing a single Red-Black color bit inside unused low alignment bits of a parent pointer to eliminate extra node bytes."
+  },
+  {
+    "term": "Read-to-Write Ratio",
+    "description": "The workload balance between lookups and structural mutations that determines whether tighter AVL depth or faster Red-Black writes wins."
+  },
+  {
+    "term": "In-Memory B-Tree",
+    "description": "A multi-way balanced search tree packing multiple sorted keys per cache-line-aligned node to cut pointer-chasing stalls."
+  }
+]

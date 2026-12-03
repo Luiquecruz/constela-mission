@@ -1,0 +1,17 @@
+{
+  "title": "Binary Search Trees and Linear Degradation",
+  "summary": "Why standard unbalanced BSTs achieve O(log N) only on random keys yet collapse to O(N) degenerate chains under sorted or timestamp-ordered production traffic.",
+  "level": "beginner",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "PostgreSQL Docs: Index Types and Balanced Trees",
+      "url": "https://www.postgresql.org/docs/current/indexes-types.html"
+    },
+    {
+      "label": "ACM Queue: Tree Structures in Modern Engines",
+      "url": "https://dl.acm.org/doi/10.1145/2490873"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A hot loop sums an 8-byte price field across records whose full AoS size is 64 bytes (`8` hot + `56` cold bytes) on 64-byte cache lines. What is the AoS cache utilization?",
+    "options": [
+      "100%",
+      "50%",
+      "12.5% (`8 / 64` bytes per transferred line)",
+      "87.5%"
+    ],
+    "answer": 2,
+    "explanation": "Each iteration fetches one complete 64-byte cache line containing 8 useful bytes and 56 unreferenced cold bytes (`8 / 64 = 12.5%`)."
+  },
+  {
+    "question": "Moving that 8-byte price field into a Structure-of-Arrays column reduces DRAM line transfers across 8,000 records by roughly what factor?",
+    "options": [
+      "8x fewer line transfers (coalescing 8 hot fields per 64-byte line)",
+      "Zero reduction",
+      "64x fewer line transfers",
+      "2x more line transfers"
+    ],
+    "answer": 0,
+    "explanation": "Packing 8 consecutive 8-byte prices per 64-byte cache line cuts `lineTransfers` from `8,000` down to `1,000`."
+  },
+  {
+    "question": "Why is `bytesTransferred` computed as `lineTransfers * lineSizeBytes` even if a loop reads only two 8-byte items (`16` useful bytes) from one 64-byte line?",
+    "options": [
+      "CPUs round useful bytes up to 32 bytes only",
+      "Cache hardware transfers entire 64-byte lines atomically across the memory bus regardless of how few bytes the instruction inspects",
+      "L1d discards unused bytes before loading them",
+      "DRAM ignores byte offsets"
+    ],
+    "answer": 1,
+    "explanation": "Every miss pulls an entire `lineSizeBytes` cache line from lower memory, so small partial batches waste the unused line tail (`16 / 64 = 0.25`)."
+  },
+  {
+    "question": "Which access pattern actually favors Array-of-Structures (AoS) over Structure-of-Arrays (SoA)?",
+    "options": [
+      "Streaming one numeric field across 10,000,000 records",
+      "Running SIMD vector additions over a single timestamp column",
+      "Filtering records strictly by a single 4-byte status flag",
+      "Random point lookups that immediately read all 6 fields of one specific record ID together"
+    ],
+    "answer": 3,
+    "explanation": "When every query reads all fields of one random object, AoS keeps all fields inside one cache line instead of chasing 6 separate column misses."
+  },
+  {
+    "question": "Beyond cutting DRAM traffic, what secondary CPU optimization does separating columns into SoA unlock cleanly?",
+    "options": [
+      "SIMD vectorization across dense contiguous scalar columns",
+      "Eliminating virtual memory page tables",
+      "Turning O(N) loops into O(1)",
+      "Replacing L1d SRAM with DRAM banks"
+    ],
+    "answer": 0,
+    "explanation": "Homogeneous contiguous scalar columns load straight into AVX/NEON vector lanes without scatter/gather unpacking overhead."
+  }
+]

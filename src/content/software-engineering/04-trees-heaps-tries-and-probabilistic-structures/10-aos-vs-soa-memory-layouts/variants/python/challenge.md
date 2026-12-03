@@ -1,0 +1,7 @@
+Implement `compare_aos_vs_soa(config: dict) -> dict` in Python comparing AoS vs. SoA streaming cache efficiency:
+
+- `config` keys: `"record_count"`, `"hot_field_bytes"`, `"cold_fields_bytes"`, `"line_size_bytes"`, `"l1_hit_ns"`, `"ram_latency_ns"`.
+- AoS stride: `hot_field_bytes + cold_fields_bytes` (reads `i * stride`); SoA stride: `hot_field_bytes` (reads `i * hot_field_bytes`) under a single-line streaming model.
+- Each layout returns `{"accesses": record_count, "line_transfers", "coalesced_hits": record_count - line_transfers, "bytes_transferred": line_transfers * line_size_bytes, "useful_bytes": record_count * hot_field_bytes, "cache_utilization": 0.0 if bytes_transferred == 0 else useful_bytes / bytes_transferred, "total_latency_ns": record_count * l1_hit_ns + line_transfers * ram_latency_ns, "amat_ns": 0.0 if record_count == 0 else total_latency_ns / record_count}`.
+- Returns `{"aos", "soa", "line_reduction_ratio": 1.0 if soa["line_transfers"] == 0 else aos["line_transfers"] / soa["line_transfers"], "latency_speedup_ratio": 1.0 if soa["total_latency_ns"] == 0 else aos["total_latency_ns"] / soa["total_latency_ns"]}` (`record_count = 0` yields zero metrics and ratios of `1.0`).
+- Rejects `bool` scalars, `record_count` outside `0..100_000`, `hot_field_bytes` outside `1..line_size_bytes`, negative `cold_fields_bytes`, non-power-of-two `line_size_bytes`, or invalid latencies.

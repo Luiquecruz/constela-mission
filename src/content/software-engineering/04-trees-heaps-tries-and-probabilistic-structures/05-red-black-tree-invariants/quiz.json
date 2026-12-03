@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does every newly inserted node in a Red-Black tree start colored `RED` rather than `BLACK`?",
+    "options": [
+      "Inserting a `RED` node preserves the equal `black-height` invariant across all root-to-leaf paths immediately",
+      "`RED` nodes skip parent comparison checks",
+      "`BLACK` nodes cannot sit at leaf positions",
+      "`RED` nodes consume fewer SRAM bytes per node"
+    ],
+    "answer": 0,
+    "explanation": "Adding a `BLACK` leaf would change black height on one path only, whereas adding `RED` preserves black heights everywhere and risks only a local red-red check."
+  },
+  {
+    "question": "In a valid Red-Black tree where the shortest root-to-leaf path has 5 `BLACK` nodes, what is the maximum possible length of any root-to-leaf path?",
+    "options": [
+      "5 nodes",
+      "6 nodes",
+      "10 nodes (alternating `BLACK` and `RED`)",
+      "25 nodes"
+    ],
+    "answer": 2,
+    "explanation": "Because every path has black height 5 and no two `RED` nodes can sit consecutively, at most 5 `RED` nodes can interleave, capping length at 2x."
+  },
+  {
+    "question": "When a red-red insertion violation has a `RED` uncle, how does the Red-Black fixup resolve that level?",
+    "options": [
+      "It performs a triple pointer rotation",
+      "It flips parent and uncle to `BLACK` and grandparent to `RED` with zero pointer rotations",
+      "It deletes the uncle subtree",
+      "It resets the entire tree to `BLACK`"
+    ],
+    "answer": 1,
+    "explanation": "A red uncle requires only local recoloring—pushing blackness down from grandparent—before checking upward without modifying tree topology."
+  },
+  {
+    "question": "How many structural pointer rotations can a single Red-Black tree insertion perform at most?",
+    "options": [
+      "Up to `log2(N)` rotations cascading all the way up on every insert",
+      "At least 4 rotations",
+      "Zero rotations ever",
+      "At most 2 rotations (a single or double rotation triggered once at a black uncle)"
+    ],
+    "answer": 3,
+    "explanation": "Red-uncle recoloring performs zero rotations; once fixup hits a black uncle, 1 single or 1 double rotation terminates insertion completely."
+  },
+  {
+    "question": "Why must the Red-Black root node always end up colored `BLACK`?",
+    "options": [
+      "So root-to-leaf paths never start with a `RED` node that could mask height bounds or violate the root invariant across merges",
+      "Because `RED` roots disable binary search comparisons",
+      "Because operating systems store root pointers in ROM",
+      "To convert the tree into an AVL tree"
+    ],
+    "answer": 0,
+    "explanation": "Repainting the root `BLACK` (when color flips turn it red) increments global black height uniformly across every path by 1."
+  }
+]

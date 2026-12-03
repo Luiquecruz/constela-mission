@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does the Linux kernel use Red-Black trees (`rbtree`) rather than AVL trees for scheduling and virtual-memory region maps experiencing frequent inserts and removals?",
+    "options": [
+      "AVL trees cannot store integers",
+      "Red-Black trees cap rotations at O(1) per insert (<= 2) and delete (<= 3), avoiding O(log N) AVL deletion rotation cascades",
+      "Red-Black trees require zero node colors",
+      "AVL trees allow linear worst-case height on ascending keys"
+    ],
+    "answer": 1,
+    "explanation": "Bounded worst-case pointer rotations keep structural mutations fast and lock-hold durations tight during continuous churn."
+  },
+  {
+    "question": "Which balanced binary tree provides strictly tighter worst-case height (`~1.44 log2(N)`) for lookup-heavy workloads?",
+    "options": [
+      "AVL tree",
+      "Singly linked list",
+      "Red-Black tree",
+      "Unbalanced BST"
+    ],
+    "answer": 0,
+    "explanation": "AVL's strict height-difference <= 1 rule keeps search paths shallower than Red-Black's 2x color depth bound."
+  },
+  {
+    "question": "How can low-level runtimes avoid dedicating an extra 4-byte or 8-byte word strictly for a Red-Black node's color?",
+    "options": [
+      "Computing color dynamically from key hash",
+      "Sharing one color bit globally for the whole tree",
+      "Packing the 1-bit color flag into the always-zero lowest alignment bit of an aligned parent pointer",
+      "Storing color in L1i cache"
+    ],
+    "answer": 2,
+    "explanation": "Aligned heap/kernel structs have even-aligned addresses whose bottom bit is unused, letting code pack `RED`/`BLACK` in zero extra struct bytes."
+  },
+  {
+    "question": "Why do in-memory B-trees frequently outperform both AVL and Red-Black trees on 10,000,000-key ordered maps?",
+    "options": [
+      "B-trees disable bounds checking completely",
+      "B-trees eliminate all key comparisons",
+      "B-trees require O(1) memory total",
+      "B-trees pack multiple sorted keys contiguously into each cache-line-sized node, reducing DRAM pointer hops dramatically"
+    ],
+    "answer": 3,
+    "explanation": "Higher branching factor slashes tree height and leverages spatial locality inside each node's 64-byte cache lines."
+  },
+  {
+    "question": "When is an immutable sorted contiguous array with binary search generally superior to both AVL and Red-Black trees?",
+    "options": [
+      "When insertions happen once every millisecond",
+      "When deletions dominate 90% of traffic",
+      "When keys are built once or batched infrequently and served exclusively via lookups and range scans",
+      "When keys cannot be compared"
+    ],
+    "answer": 2,
+    "explanation": "A packed sorted array has zero pointer overhead, halves memory footprint, and coalesces final binary-search probes inside single cache lines."
+  }
+]
