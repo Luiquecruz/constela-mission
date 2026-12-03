@@ -14,11 +14,11 @@
     "question": "In a three-level hierarchy with local miss rates L1 = 10%, L2 = 20%, and L3 = 50%, what fraction of all CPU accesses reach DRAM?",
     "options": [
       "80%",
-      "1%",
       "10%",
+      "1%",
       "0.5%"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The global DRAM reach probability multiplies local miss rates across tiers: 0.10 * 0.20 * 0.50 = 0.01 (1%)."
   },
   {
@@ -36,11 +36,11 @@
     "question": "Which change lowers AMAT the most when `L1 = 1 ns (10% miss)` and `RAM = 100 ns`?",
     "options": [
       "Cutting L1 hit time from 1 ns to 0.5 ns",
-      "Cutting L1 miss rate from 10% to 2%",
+      "Disabling L1 write-back",
       "Renaming L1 sets",
-      "Disabling L1 write-back"
+      "Cutting L1 miss rate from 10% to 2%"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Cutting L1 miss rate from 10% to 2% saves 0.08 * 100 = 8 ns per access, sixteen times more than halving the 1 ns L1 hit time."
   },
   {

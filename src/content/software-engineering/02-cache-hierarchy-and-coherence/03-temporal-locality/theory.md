@@ -22,9 +22,9 @@ A real-time pricing engine or feature-flag evaluator often performs brilliantly 
 
 ## Common mistakes
 
-- Assuming LRU caches degrade gracefully past capacity when full-scan loops larger than the cache suffer near-zero reuse (thrashing).
-- Optimizing inner arithmetic while processing arrays in full-dataset passes instead of tiling blocks to fit L1d or L2.
-- Allocating short-lived intermediate buffers per iteration instead of reusing a single small hot buffer that stays warm in L1d.
+- Assuming LRU caches degrade gracefully past capacity when full-scan loops larger than the cache suffer near-zero reuse and constant eviction thrashing across every iteration.
+- Optimizing inner arithmetic while processing large arrays in full-dataset passes instead of tiling blocks so every working subset stays resident inside L1d or L2.
+- Allocating short-lived intermediate buffers per iteration instead of reusing a single small hot buffer that stays warm in L1d across requests.
 
 ## In practice
 

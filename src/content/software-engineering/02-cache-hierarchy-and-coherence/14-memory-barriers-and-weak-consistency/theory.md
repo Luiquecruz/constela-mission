@@ -26,9 +26,9 @@ Lock-free queues, ring buffers, and custom double-checked singletons written wit
 
 ## Common mistakes
 
-- Assuming cache coherence (MESI) automatically guarantees cross-variable sequential consistency across cores without memory barriers.
-- Treating `volatile` or non-atomic reads/writes as cross-thread synchronization primitives on weakly ordered Arm64 processors.
-- Relying on x86-64 test runs to validate custom lock-free code without testing under weak memory models or formal atomic acquire/release semantics.
+- Assuming cache coherence protocols like MESI automatically guarantee cross-variable sequential consistency across cores without inserting explicit memory barriers or atomic orderings.
+- Treating `volatile` keywords or plain non-atomic reads and writes as cross-thread synchronization primitives on weakly ordered Arm64 or RISC-V processors.
+- Relying on x86-64 test runs to validate custom lock-free code without verifying correctness under weak memory models or pairing formal acquire/release atomics.
 
 ## In practice
 

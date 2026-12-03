@@ -2,7 +2,7 @@
 
 Scaling an application across 16 or 64 CPU cores should make independent per-thread work run proportionally faster. Yet developers often watch multicore benchmarks slow down dramatically as more threads join, even when threads never touch the same variable and use zero locks. The culprit is almost always **false sharing**.
 
-You need: Cache Line Anatomy: The 64-Byte Standard and Average Memory Access Time (AMAT).
+You need: Cache Line Anatomy: The 64-Byte Standard and Average Memory Access Time.
 
 ## Coherence Operates on Cache Lines, Not Variables
 

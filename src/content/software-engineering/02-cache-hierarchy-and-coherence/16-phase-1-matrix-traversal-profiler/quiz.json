@@ -2,12 +2,12 @@
   {
     "question": "In a row-major matrix with `rows = 4`, `cols = 16`, and `elementBytes = 8`, what is the byte address of element `(r = 1, c = 2)`?",
     "options": [
-      "(1 * 4 + 2) * 8 = 48",
       "(1 * 16 + 2) * 8 = 144",
+      "(1 * 4 + 2) * 8 = 48",
       "(2 * 16 + 1) * 8 = 264",
       "(2 * 4 + 1) * 8 = 72"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Row-major indexing skips `r` complete rows of `cols` elements plus `c` elements: `(1 * 16 + 2) * 8 = 144`."
   },
   {
@@ -25,22 +25,22 @@
     "question": "If a traversal records `32` accesses, `4` misses, `l1HitNs = 1`, and `ramLatencyNs = 100`, what are `totalLatencyNs` and `amatNs`?",
     "options": [
       "428 ns total, 13.375 ns AMAT",
-      "432 ns total, 13.5 ns AMAT",
       "400 ns total, 12.5 ns AMAT",
+      "432 ns total, 13.5 ns AMAT",
       "32 ns total, 1.0 ns AMAT"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Every access pays `1 ns` lookup (`32 * 1 = 32`) plus `4` misses paying `100 ns` (`400`), giving `432 ns` total and `432 / 32 = 13.5 ns` AMAT."
   },
   {
     "question": "How is a set-associative LRU cache's `setCount` determined from `cacheSizeBytes`, `lineSizeBytes`, and `ways`?",
     "options": [
       "`cacheSizeBytes / lineSizeBytes`",
-      "`cacheSizeBytes / (lineSizeBytes * ways)`",
+      "`cacheSizeBytes * ways / lineSizeBytes`",
       "`lineSizeBytes * ways`",
-      "`cacheSizeBytes * ways / lineSizeBytes`"
+      "`cacheSizeBytes / (lineSizeBytes * ways)`"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Dividing total bytes by bytes-per-line gives total lines, and dividing total lines by ways-per-set gives the number of sets."
   },
   {

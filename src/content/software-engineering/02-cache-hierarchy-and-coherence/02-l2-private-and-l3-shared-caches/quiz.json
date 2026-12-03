@@ -14,22 +14,22 @@
     "question": "What happens in a strictly inclusive L3 hierarchy when L3 evicts a line that is currently held in a core's L1d?",
     "options": [
       "The line stays in L1d permanently until the process exits",
-      "L3 issues a back-invalidation to remove the line from L1d and L2 as well",
       "L1d promotes the line to DRAM automatically",
+      "L3 issues a back-invalidation to remove the line from L1d and L2 as well",
       "The core enters kernel mode to remap virtual memory"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "To preserve the inclusion invariant, evicting a line from an inclusive L3 requires invalidating any copies in upper L1 and L2 caches."
   },
   {
     "question": "Which cache hierarchy policy avoids duplicating L1/L2 lines in L3 so total unique cache capacity is maximized?",
     "options": [
       "Strictly inclusive",
-      "Exclusive",
+      "Direct-mapped",
       "Write-through",
-      "Direct-mapped"
+      "Exclusive"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "An exclusive hierarchy keeps each line in only one level (transferring L2 evictions as victims into L3), avoiding duplicate capacity across levels."
   },
   {

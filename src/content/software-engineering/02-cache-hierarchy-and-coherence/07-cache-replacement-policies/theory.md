@@ -13,7 +13,9 @@ Two fundamental textbook policies illustrate the design space:
 
 ## Scan Pollution and Belady's Anomaly
 
-Even true LRU suffers when an unblocked scan larger than the cache sweeps through: every new line replaces an old hot line before reuse. Worse, FIFO exhibits **Belady's anomaly** on certain access sequences—increasing cache ways can counterintuitively *increase* misses under FIFO, whereas stack algorithms like true LRU never suffer Belady's anomaly.
+Even true LRU suffers when an unblocked scan larger than the cache sweeps through: every new line replaces an old hot line before reuse, flushing the entire working set in one pass. Worse, FIFO exhibits **Belady's anomaly** on certain access sequences—increasing cache ways can counterintuitively *increase* misses under FIFO because eviction boundaries shift unfavorably, whereas stack algorithms like true LRU never suffer Belady's anomaly.
+
+By contrast, an optimal clairvoyant policy (**Belady's MIN**) evicts whichever line will not be needed for the longest time in the future, serving as the theoretical benchmark against which online hardware policies are evaluated.
 
 ## What breaks in production
 
@@ -21,13 +23,13 @@ An in-memory session or metadata cache using plain FIFO eviction drops heavily q
 
 ## Common mistakes
 
-- Updating recency order on hits under FIFO when FIFO must preserve original insertion order regardless of hits.
-- Forgetting to move a hit line to the most-recently-used end under LRU, turning LRU into accidental FIFO.
+- Updating recency order on cache hits under FIFO when FIFO must preserve original insertion order strictly regardless of how many hits occur.
+- Forgetting to move a hit line to the most-recently-used end under LRU, accidentally turning an LRU implementation into plain FIFO eviction behavior.
 - Expecting hardware 16-way L3 caches to implement exact mathematical LRU rather than tree-PLRU or adaptive RRIP approximations.
 
 ## In practice
 
-Use LRU (or scan-resistant segmented LRU / W-TinyLFU in software caches) whenever hit recency predicts future reuse, and verify that cache hits actually refresh eviction priority in your implementation rather than degrading into FIFO order.
+Use LRU (or scan-resistant segmented LRU / W-TinyLFU in software caches) whenever hit recency predicts future reuse, and verify that cache hits actually refresh eviction priority in your implementation rather than degrading into FIFO order. When workloads mix hot point lookups with cold scans, prefer scan-resistant or partitioned policies.
 
 ## Check yourself
 

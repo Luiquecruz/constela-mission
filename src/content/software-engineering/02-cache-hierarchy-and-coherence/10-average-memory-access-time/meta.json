@@ -1,5 +1,5 @@
 {
-  "title": "Average Memory Access Time (AMAT)",
+  "title": "Average Memory Access Time",
   "summary": "How multi-level cache hit times and conditional local miss rates combine into recursive AMAT, and why small L1 miss-rate increases dominate tail memory latency.",
   "level": "intermediate",
   "tags": ["practice", "core", "performance"],

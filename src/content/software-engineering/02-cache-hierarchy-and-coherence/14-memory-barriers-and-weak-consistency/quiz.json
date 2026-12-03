@@ -25,11 +25,11 @@
     "question": "Why do bugs in custom lock-free code often surface only after migrating from x86-64 servers to Arm64 instances?",
     "options": [
       "Arm64 lacks L1d caches",
-      "Arm64 uses weak memory ordering that allows Store-Store and Load-Load reordering masked by x86-64 TSO",
+      "Arm64 swaps byte endianness on cache misses",
       "Arm64 disables atomic instructions on multithreaded processes",
-      "Arm64 swaps byte endianness on cache misses"
+      "Arm64 uses weak memory ordering that allows Store-Store and Load-Load reordering masked by x86-64 TSO"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Unfenced Store-Store or Load-Load pairs happen to stay ordered under x86-64 TSO, whereas Arm64's weak ordering exposes missing barriers."
   },
   {

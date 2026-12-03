@@ -14,11 +14,11 @@
     "question": "Why do wide set-associative CPU caches (such as 16-way L3) avoid exact LRU hardware?",
     "options": [
       "Exact LRU cannot handle 64-byte lines",
-      "Tracking exact recency among 16 ways requires excessive state bits and comparator updates per access, so hardware uses PLRU or RRIP",
       "Exact LRU increases Belady's anomaly",
+      "Tracking exact recency among 16 ways requires excessive state bits and comparator updates per access, so hardware uses PLRU or RRIP",
       "Exact LRU only works in write-through caches"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Exact LRU needs factorial state permutations (`log2(N!)` bits), making tree-PLRU or RRIP far cheaper in die area and energy for 8+ ways."
   },
   {
@@ -36,11 +36,11 @@
     "question": "What happens during scan pollution in a plain LRU cache?",
     "options": [
       "Repeatedly hit keys stay pinned forever",
-      "A single sequential pass of one-time keys larger than the cache evicts all hot working keys",
+      "Set index bits swap with block offset bits",
       "Write-back dirty bits turn into read-only tags",
-      "Set index bits swap with block offset bits"
+      "A single sequential pass of one-time keys larger than the cache evicts all hot working keys"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Every miss in the one-pass scan inserts at the MRU end, pushing older hot entries out of the LRU end before they are accessed again."
   },
   {

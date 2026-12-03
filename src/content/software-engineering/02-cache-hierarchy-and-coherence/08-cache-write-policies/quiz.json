@@ -14,11 +14,11 @@
     "question": "What does a set dirty bit indicate on a write-back cache line?",
     "options": [
       "The cache line contains corrupted parity bits",
-      "The line holds modifications not yet written to lower cache or DRAM and must be flushed on eviction",
       "The line is currently locked by an OS syscall",
+      "The line holds modifications not yet written to lower cache or DRAM and must be flushed on eviction",
       "The line was fetched by a hardware prefetcher"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A dirty bit tracks lines modified in cache relative to lower memory so clean evictions can simply drop lines without writing them back."
   },
   {
@@ -36,11 +36,11 @@
     "question": "When are non-temporal (streaming) store instructions most beneficial?",
     "options": [
       "Incrementing a hot request counter shared across iterations",
-      "Writing large buffers sequentially that will not be read back soon, avoiding pollution of L1/L2/L3",
+      "Updating small stack variables inside a recursive function",
       "Reading linked-list nodes on a hot loop",
-      "Updating small stack variables inside a recursive function"
+      "Writing large buffers sequentially that will not be read back soon, avoiding pollution of L1/L2/L3"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Non-temporal stores stream via write-combining buffers straight toward memory without evicting active working data from CPU caches."
   },
   {

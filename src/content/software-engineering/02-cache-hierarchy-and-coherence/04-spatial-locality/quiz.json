@@ -14,22 +14,22 @@
     "question": "Why does pointer chasing through scattered heap objects underutilize cache capacity?",
     "options": [
       "Heap pointers cannot be cached in L1d",
-      "Each pointer dereference pulls an entire 64-byte line even if only a few hot bytes on that line are read",
       "Pointers disable VIPT tag comparison",
+      "Each pointer dereference pulls an entire 64-byte line even if only a few hot bytes on that line are read",
       "Contiguous arrays bypass DRAM row buffers"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Memory fetches move whole cache lines, so touching one small scattered object fills cache space with unrelated neighboring bytes."
   },
   {
     "question": "How does hot/cold field splitting accelerate scanning an array of records?",
     "options": [
       "It removes all bounds checks from the runtime",
-      "It packs only frequently queried fields tightly together so more records fit in each 64-byte cache line",
+      "It forces all records onto the stack",
       "It encrypts cold fields before storing them in L3",
-      "It forces all records onto the stack"
+      "It packs only frequently queried fields tightly together so more records fit in each 64-byte cache line"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Moving bulky cold metadata out of the hot struct shrinks record stride, allowing each fetched cache line to satisfy more loop iterations."
   },
   {

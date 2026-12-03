@@ -11,7 +11,7 @@ On mainstream x86-64 and server Arm processors, a cache line is 64 bytes wide (t
 - **Cache line index:** `Math.floor(byteAddress / lineSizeBytes)` identifies which aligned `lineSizeBytes`-byte block owns that byte.
 - **Byte offset within line:** `byteAddress % lineSizeBytes` locates the byte inside the line (`0..63` for 64-byte lines).
 
-If a loop reads byte `64`, `68`, `72`, and `76`, all four accesses resolve to line index `1`. After the first read pulls line `1` into L1d, the next three hit immediately without another memory-bus transfer.
+If a loop reads byte `64`, `68`, `72`, and `76`, all four accesses resolve to line index `1`. After the first read pulls line `1` from lower cache or DRAM into L1d, the next three hit immediately without issuing another memory-bus transfer. Even when software asks for a single byte, hardware still fetches and tracks the entire aligned 64-byte line.
 
 ## Split-Line Accesses and Strided Jumps
 
@@ -32,7 +32,7 @@ A binary network packet parser or telemetry decoder that reads unaligned 64-bit 
 
 ## In practice
 
-Align hot struct headers and atomic fields to natural boundaries inside 64-byte lines, pack sequential records densely so loops coalesce multiple elements per line transfer, and avoid straddling cache-line boundaries on frequently read fields.
+Align hot struct headers and atomic fields to natural boundaries inside 64-byte lines, pack sequential records densely so loops coalesce multiple elements per line transfer, and avoid straddling cache-line boundaries on frequently read fields. When analyzing binary layouts or buffer serialization formats, compute first and last line indices explicitly to spot accidental boundary splits before they reach hot loops.
 
 ## Check yourself
 

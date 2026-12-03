@@ -3,11 +3,11 @@
     "question": "Why does a CPU core separate L1 into L1i and L1d caches?",
     "options": [
       "Because DRAM stores instructions and data on different physical DIMMs",
-      "To eliminate structural port contention when fetching instructions and executing loads or stores in the same cycle",
       "Because instructions are encrypted before entering L1d",
+      "To eliminate structural port contention when fetching instructions and executing loads or stores in the same cycle",
       "To allow L1i to bypass physical address tagging completely"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Splitting L1 into instruction and data arrays gives the fetch front end and load/store pipelines independent ports so they do not stall each other every cycle."
   },
   {
@@ -25,11 +25,11 @@
     "question": "Which coding pattern most directly increases L1i miss rates on a hot request path?",
     "options": [
       "Allocating a large contiguous byte array for request payloads",
-      "Aggressive inlining of large, cold error-handling branches into every call site",
+      "Using integer minor units instead of floating-point numbers",
       "Aligning struct fields on 8-byte boundaries",
-      "Using integer minor units instead of floating-point numbers"
+      "Aggressive inlining of large, cold error-handling branches into every call site"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Inlining cold branches bloats the machine code footprint along the hot path, spilling active instructions out of the small L1i capacity."
   },
   {
