@@ -1,0 +1,17 @@
+{
+  "title": "Circular Queues and Ring Buffers",
+  "summary": "Implementing bounded FIFO queues in fixed contiguous backing arrays with wrap-around cursors and explicit reject vs. overwrite backpressure policies.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: Generic Ring Buffer (kfifo)",
+      "url": "https://docs.kernel.org/core-api/kfifo.html"
+    },
+    {
+      "label": "Google SRE Book: Addressing Cascading Failures",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/"
+    }
+  ]
+}

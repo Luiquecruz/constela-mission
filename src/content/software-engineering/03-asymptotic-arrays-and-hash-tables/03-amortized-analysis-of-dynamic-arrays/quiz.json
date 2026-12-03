@@ -1,0 +1,57 @@
+[
+  {
+    "question": "When a dynamic array at `size = 8, capacity = 8` receives its 9th append and doubles capacity, how many logical element writes occur on that step?",
+    "options": [
+      "1 write, because only index 8 is written",
+      "8 writes, skipping the newly appended item",
+      "9 writes: 8 existing elements copied into the new block plus 1 write for the new item",
+      "16 writes, zeroing every slot up to capacity"
+    ],
+    "answer": 2,
+    "explanation": "Reallocating forces copying all `size` existing elements (8) to the new buffer before writing the incoming element (1), totaling 9 writes."
+  },
+  {
+    "question": "Why does resizing a dynamic array by adding a fixed `+100` slots on each overflow violate O(1) amortized append time?",
+    "options": [
+      "Reallocations happen every 100 items, causing copied elements to grow quadratically as Theta(N^2)",
+      "CPU caches reject non-power-of-two array capacities",
+      "Adding 100 disables virtual memory paging",
+      "Linear growth prevents bounds checks from executing"
+    ],
+    "answer": 0,
+    "explanation": "Fixed additive increments force roughly N/100 reallocations copying 100 + 200 + ... + N elements, summing to O(N^2) total writes."
+  },
+  {
+    "question": "In the accounting method for doubling growth starting from `capacity = 1`, what does `minBalance >= 0` prove for a given `creditPerAppend`?",
+    "options": [
+      "That the array never triggers any resize operation",
+      "That memory usage drops below size bytes",
+      "That every resize occurs in constant hardware time",
+      "That accumulated credits from earlier appends always cover every resize copy cost, proving O(1) amortized writes"
+    ],
+    "answer": 3,
+    "explanation": "If bank balance never dips below zero, cumulative real writes never exceed `creditPerAppend * appendCount`, bounding amortized writes by that constant."
+  },
+  {
+    "question": "Why can an O(1) amortized dynamic array still violate strict P99 tail-latency targets on a single request?",
+    "options": [
+      "Amortized bounds prevent compiler inlining",
+      "The individual request that triggers a large capacity doubling absorbs the entire O(N) allocation and copy pause",
+      "Amortized arrays consume O(N^2) RAM space",
+      "Every 10th append flushes DRAM across all sockets"
+    ],
+    "answer": 1,
+    "explanation": "Amortized analysis averages across N steps, so an unlucky single step at large N still suffers a full linear-time copy spike."
+  },
+  {
+    "question": "If 1,024 elements are appended one by one starting from `capacity = 1` with `growthFactor = 2`, roughly how many total element copies occur across all resizes?",
+    "options": [
+      "512 copies",
+      "1,023 copies",
+      "2,048 copies",
+      "1,048,576 copies"
+    ],
+    "answer": 1,
+    "explanation": "Copies occur at sizes 1, 2, 4, ..., 512, whose geometric sum `1 + 2 + ... + 512` equals `1,023`."
+  }
+]
