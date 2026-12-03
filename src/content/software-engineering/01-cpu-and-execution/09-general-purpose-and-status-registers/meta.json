@@ -1,0 +1,12 @@
+{
+  "title": "General-Purpose and Status Registers",
+  "summary": "Model 8-bit signed general-purpose registers and ALU status flags (zero, negative, carry, overflow), and implement non-destructive comparisons and overflow-safe signed branches.",
+  "level": "intermediate",
+  "tags": ["practice", "core"],
+  "preview": false,
+  "resources": [
+    { "label": "Arm: A64 Instruction Set Architecture", "url": "https://developer.arm.com/Architectures/A64" },
+    { "label": "Intel: 64 and IA-32 Architectures Software Developer Manuals", "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html" },
+    { "label": "Microsoft Learn: x64 Architecture and Register Reference", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/x64-architecture" }
+  ]
+}

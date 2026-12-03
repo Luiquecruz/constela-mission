@@ -1,0 +1,8 @@
+[
+  { "term": "General-purpose register (GPR)", "description": "A fast, addressable on-core register used to hold working operands, counters, pointers, and results without accessing main memory." },
+  { "term": "Status register (flags)", "description": "A control register holding one-bit ALU condition indicators such as zero, negative, carry, and overflow updated by arithmetic and comparison instructions." },
+  { "term": "Carry flag (C)", "description": "The unsigned status bit set when an addition exceeds the maximum unsigned bit width or when a subtraction requires an unsigned borrow." },
+  { "term": "Overflow flag (V)", "description": "The signed status bit set when two's-complement addition or subtraction wraps past the representable signed range." },
+  { "term": "Non-destructive compare (CMP)", "description": "An instruction that subtracts two operands to set ALU status flags while leaving all general-purpose registers unchanged." },
+  { "term": "Signed less-than condition", "description": "The branch predicate (negative != overflow) that remains accurate even when two's-complement subtraction overflows." }
+]

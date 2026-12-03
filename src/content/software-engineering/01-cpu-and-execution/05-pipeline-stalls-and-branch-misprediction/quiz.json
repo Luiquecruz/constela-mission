@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why must a pipelined processor predict conditional branches during instruction fetch rather than waiting for the execute stage?",
+    "options": [
+      "The ALU cannot compute branch comparisons unless speculation is enabled",
+      "Instruction registers erase the branch target after one cycle",
+      "Waiting for execute would insert empty pipeline bubbles on every branch and collapse throughput",
+      "Static predictors are required by memory controllers before reading RAM"
+    ],
+    "answer": 2,
+    "explanation": "A new instruction must enter fetch every clock cycle to sustain IPC near 1.0, so stalling until a branch resolves in execute wastes cycles on every branch."
+  },
+  {
+    "question": "A two-bit saturating counter is currently at state 3 (strongly taken). The branch resolves as not-taken once, then taken on the next iteration. What happens?",
+    "options": [
+      "The counter drops to state 2 (weakly taken) on the exit, so the next iteration still predicts taken and hits",
+      "The counter resets immediately to state 0 and mispredicts the next iteration",
+      "The counter wraps around from 3 to 0 on overflow",
+      "The counter freezes at state 3 permanently"
+    ],
+    "answer": 0,
+    "explanation": "Decrementing from strongly taken (3) moves to weakly taken (2), which still predicts taken on the next branch and avoids a second misprediction."
+  },
+  {
+    "question": "What happens when a dynamic predictor guesses taken, speculatively fetches three younger instructions, and the execute stage resolves the branch as not-taken?",
+    "options": [
+      "Both paths are committed to architectural registers simultaneously",
+      "The ALU converts the younger instructions into floating-point operations",
+      "The processor halts until the operating system schedules another thread",
+      "The speculatively fetched instructions are squashed, creating a pipeline flush penalty before fetching the fall-through path"
+    ],
+    "answer": 3,
+    "explanation": "Wrong-path instructions cannot commit architectural state, so the pipeline flushes them and restarts fetch from the true target, wasting penalty cycles."
+  },
+  {
+    "question": "Over 1,000 branches, a predictor makes 40 mispredictions on a pipeline with a 15-cycle flush penalty. What are the total penalty cycles and prediction accuracy?",
+    "options": [
+      "40 penalty cycles and 0.96 accuracy",
+      "600 penalty cycles and 0.96 accuracy",
+      "600 penalty cycles and 0.04 accuracy",
+      "15,000 penalty cycles and 0.96 accuracy"
+    ],
+    "answer": 1,
+    "explanation": "Total penalty equals 40 mispredictions times 15 cycles (600 cycles), and accuracy equals (1,000 - 40) / 1,000 = 0.96."
+  },
+  {
+    "question": "Why does sorting an array before running a threshold-counting loop often make the loop dramatically faster even though the loop still executes the exact same comparisons?",
+    "options": [
+      "Sorting eliminates the ALU comparison instruction from machine code",
+      "Sorting compresses integers into two's complement automatically",
+      "Sorting turns random 50/50 branch outcomes into long predictable runs of not-taken followed by taken, reducing misprediction flushes",
+      "Sorting reduces the number of bits in the program counter"
+    ],
+    "answer": 2,
+    "explanation": "Unsorted random data causes near-50% misprediction rates on a threshold branch, while sorted data lets the branch predictor achieve nearly 100% accuracy."
+  },
+  {
+    "question": "In a two-bit saturating counter starting at state 1 (weakly not-taken), what is the prediction and final state after observing `[true, true]`?",
+    "options": [
+      "First predicts not-taken (mispredict, state becomes 2), second predicts taken (hit, state becomes 3)",
+      "Both predict taken (0 mispredictions, final state 3)",
+      "Both predict not-taken (2 mispredictions, final state 1)",
+      "First predicts taken (hit, state becomes 2), second predicts not-taken (mispredict, state becomes 1)"
+    ],
+    "answer": 0,
+    "explanation": "State 1 predicts not-taken so the first taken branch mispredicts and moves the counter to state 2 (weakly taken); the second branch predicts taken, hits, and saturates at state 3."
+  }
+]

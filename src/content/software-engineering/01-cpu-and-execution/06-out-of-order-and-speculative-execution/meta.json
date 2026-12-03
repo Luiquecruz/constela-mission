@@ -1,0 +1,20 @@
+{
+  "title": "Out-of-Order and Speculative Execution",
+  "summary": "How register renaming, reservation stations, and the reorder buffer let CPUs execute independent work around stalls while preserving precise exceptions, and why speculative execution introduces microarchitectural side channels.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: Hardware Vulnerabilities",
+      "url": "https://docs.kernel.org/admin-guide/hw-vuln/index.html"
+    },
+    {
+      "label": "Arm Developer Documentation",
+      "url": "https://developer.arm.com/documentation/"
+    },
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    }
+  ]
+}

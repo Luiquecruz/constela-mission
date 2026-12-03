@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Why can SRAM retain a stored bit without periodic refresh cycles while DRAM cannot?",
+    "options": [
+      "SRAM stores bits in magnetic cores inside the CPU socket",
+      "SRAM uses a larger capacitor that holds charge for several hours",
+      "SRAM uses an active cross-coupled transistor latch that reinforces its state while powered, whereas DRAM stores charge in a leaky capacitor",
+      "SRAM runs only during bootloader initialization"
+    ],
+    "answer": 2,
+    "explanation": "A six-transistor SRAM latch actively drives its output high or low as long as power is supplied, while a DRAM capacitor steadily leaks charge."
+  },
+  {
+    "question": "What happens physically inside a 1T1C DRAM cell the moment its wordline opens to read a bit?",
+    "options": [
+      "The cell shares charge with the precharged bitline to be sensed, disturbing its stored voltage and forcing the sense amplifier to restore the bit immediately",
+      "Six transistors swap voltage states without touching any capacitor",
+      "The memory controller moves the bit permanently into the L1 cache",
+      "The cell loses power until the next CPU reset vector"
+    ],
+    "answer": 0,
+    "explanation": "Reading a DRAM cell is destructive because charge sharing with the bitline disturbs the cell capacitor voltage for both 1s and 0s, requiring sense-amplifier restoration."
+  },
+  {
+    "question": "Two consecutive memory requests target the same DRAM bank but land in different rows. What extra steps must the memory controller perform before serving the second request?",
+    "options": [
+      "It doubles the CPU clock frequency for one cycle",
+      "It switches the bank from DRAM mode to SRAM mode",
+      "It skips the row buffer and reads directly from the hard disk",
+      "It precharges the currently open row and activates the new row into the row buffer"
+    ],
+    "answer": 3,
+    "explanation": "A row-buffer conflict requires closing the active row (precharge) and opening the target row into the sense amplifiers (activate) before column access."
+  },
+  {
+    "question": "Why do processors use SRAM for L1/L2/L3 caches and DRAM for gigabytes of main memory?",
+    "options": [
+      "DRAM cannot be addressed by 64-bit pointers",
+      "SRAM is fast enough for core caches but costs six transistors per bit and high leakage area, while 1T1C DRAM achieves far higher density at lower cost",
+      "SRAM only works with floating-point instructions",
+      "DRAM consumes zero electrical power during writes"
+    ],
+    "answer": 1,
+    "explanation": "The 6T-versus-1T1C transistor count makes SRAM roughly an order of magnitude larger and costlier per bit than DRAM, forcing a hierarchy between small fast SRAM and large dense DRAM."
+  },
+  {
+    "question": "Why does elevated ambient temperature in a server rack hurt DRAM performance and reliability?",
+    "options": [
+      "Higher temperatures convert DRAM capacitors into SRAM latches",
+      "Higher temperatures disable all CPU branch predictors",
+      "Capacitor charge leaks faster when hot, forcing shorter refresh intervals that steal memory bus time and raise soft-error risk",
+      "Higher temperatures reduce the size of the program counter"
+    ],
+    "answer": 2,
+    "explanation": "Thermal leakage shrinks DRAM retention windows, causing controllers to refresh rows more frequently and increasing ECC error rates."
+  },
+  {
+    "question": "Why does scanning a contiguous flat array sequentially take better advantage of DRAM physics than chasing random pointers across the heap?",
+    "options": [
+      "Sequential reads repeatedly hit an already-open row buffer at column speed instead of triggering constant precharge and activate penalties",
+      "Flat arrays bypass the DRAM memory controller entirely",
+      "Pointer chasing turns DRAM reads into non-destructive operations",
+      "Contiguous arrays do not require DRAM refresh cycles"
+    ],
+    "answer": 0,
+    "explanation": "Contiguous addresses fall within the same DRAM row (several kilobytes), yielding fast row-buffer hits rather than per-access row conflicts."
+  }
+]

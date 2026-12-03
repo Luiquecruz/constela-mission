@@ -1,0 +1,8 @@
+[
+  { "term": "Memory wall", "description": "The widening performance gap between fast CPU instruction execution and slow DRAM main-memory access latency." },
+  { "term": "Memory latency", "description": "The elapsed time from issuing a single memory read request until the requested data arrives at the core." },
+  { "term": "Memory bandwidth", "description": "The maximum rate at which bytes can be transferred between memory and the processor over a given interval." },
+  { "term": "Arithmetic intensity", "description": "The ratio of computational operations performed per byte of data transferred from main memory." },
+  { "term": "Roofline model", "description": "A performance bound showing that throughput is limited by either peak compute rate or peak memory bandwidth times arithmetic intensity." },
+  { "term": "Memory-bound workload", "description": "A program whose execution speed is limited by waiting for memory transfers rather than by ALU or execution-unit throughput." }
+]

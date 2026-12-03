@@ -1,0 +1,26 @@
+[
+  {
+    "term": "SRAM (Static RAM)",
+    "description": "High-speed on-die memory built from six-transistor cross-coupled latches that retain bits without refresh while powered, used for CPU caches."
+  },
+  {
+    "term": "DRAM (Dynamic RAM)",
+    "description": "High-density main memory built from one transistor and one charge-storing capacitor per bit that requires periodic refresh to prevent data loss."
+  },
+  {
+    "term": "Destructive read",
+    "description": "A DRAM read behavior in which charge sharing with the bitline disturbs the cell capacitor voltage, requiring sense amplifiers to amplify and restore the bit immediately after sensing."
+  },
+  {
+    "term": "DRAM refresh cycle",
+    "description": "Periodic background reading and rewriting of DRAM rows by the memory controller to replenish charge lost through capacitor leakage."
+  },
+  {
+    "term": "Row buffer",
+    "description": "An array of sense amplifiers at the base of a DRAM bank that holds the currently active row so subsequent column accesses within that row complete quickly."
+  },
+  {
+    "term": "Precharge latency",
+    "description": "The delay required to close an open DRAM row and equalize bitline voltages before activating a different row in the same bank."
+  }
+]
