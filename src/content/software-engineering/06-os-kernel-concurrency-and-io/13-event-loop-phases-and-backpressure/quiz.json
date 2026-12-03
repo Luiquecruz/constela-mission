@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why can a hot loop chaining `Promise.resolve().then(...)` starve incoming network sockets in a Node.js event loop?",
+    "options": [
+      "Because Promises allocate OS kernel spinlocks.",
+      "Because the microtask queue drains after callbacks before the event loop can advance into the I/O poll phase.",
+      "Because Promises automatically lower the process RLIMIT_NOFILE soft limit.",
+      "Because TCP disables ACKs while Promises remain pending."
+    ],
+    "answer": 1,
+    "explanation": "Microtask checkpoints execute before macrotask phase transitions; endless microtask scheduling prevents the loop from polling sockets."
+  },
+  {
+    "question": "A writable stream configures `highWaterMark = 1024` and `lowWaterMark = 256`. The buffer reaches `1200` bytes (`applyBackpressure = true`), then downstream flushes `500` bytes leaving `700` bytes buffered. What is `applyBackpressure` now?",
+    "options": [
+      "`false`, because 700 is smaller than 1024.",
+      "`false`, because every `consumeStream` call resets backpressure.",
+      "`true`, because hysteresis keeps backpressure active until `bufferedBytes <= lowWaterMark` (256).",
+      "It raises an immediate `EMFILE` exception."
+    ],
+    "answer": 2,
+    "explanation": "Hysteresis preserves backpressure across the intermediate deadband so fast upstream readers do not flap pause/resume on every small write."
+  },
+  {
+    "question": "What is the canonical macrotask execution order within a single tick of a `libuv`-modeled event loop?",
+    "options": [
+      "`timers -> io -> check -> close`",
+      "`close -> check -> io -> timers`",
+      "`io -> timers -> close -> check`",
+      "`check -> timers -> io -> close`"
+    ],
+    "answer": 0,
+    "explanation": "A standard tick processes due timers first, then I/O poll callbacks, then check (setImmediate), and finally close cleanup handlers."
+  },
+  {
+    "question": "Suppose `maxMicrotasksPerTurn` is `100` and `250` microtasks sit queued before tick 1 starts. How should the event loop protect macrotask liveness?",
+    "options": [
+      "Discard the remaining 150 microtasks permanently with a warning",
+      "Run all 250 microtasks immediately and delay timers by 10 seconds",
+      "Block `epoll_wait` permanently until external threads clear the queue",
+      "Run 100 microtasks during turn 1, execute turn 1's macrotask phases, and carry the remaining 150 microtasks into subsequent turns"
+    ],
+    "answer": 3,
+    "explanation": "Enforcing a per-turn microtask budget bounds starvation without losing queued microtasks, preserving macrotask I/O and timer responsiveness."
+  },
+  {
+    "question": "Why does ignoring `stream.write() === false` backpressure while streaming large S3 files to slow mobile clients trigger container OOMKills?",
+    "options": [
+      "Unthrottled upstream reads accumulate unbounded buffered chunks in heap/external memory faster than the slow TCP socket drains them",
+      "Kernel file descriptors double on every chunk write",
+      "Backpressure clears V8 inline caches across modules",
+      "Slow clients switch TCP automatically to synchronous disk `fsync()`"
+    ],
+    "answer": 0,
+    "explanation": "Writable streams accept buffered writes into memory while returning false to warn producers; ignoring that signal queues unbounded bytes until OOM."
+  }
+]

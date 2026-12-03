@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Macrotask Phase Ordering",
+    "description": "Each libuv-style event loop tick runs due timers, ready I/O, check callbacks, and close handlers in deterministic sequence."
+  },
+  {
+    "term": "Microtask Checkpoint",
+    "description": "Between macrotask phases, the runtime drains Promise and microtask callbacks before moving onward to I/O polling or timers."
+  },
+  {
+    "term": "Microtask Starvation Budget",
+    "description": "Capping microtasks executed per loop turn prevents recursive Promise loops from freezing I/O callbacks and heartbeats indefinitely."
+  },
+  {
+    "term": "Stream Backpressure Hysteresis",
+    "description": "Write buffers latch backpressure active at highWaterMark and unlatch only after draining down to lowWaterMark to stop producer flapping."
+  }
+]

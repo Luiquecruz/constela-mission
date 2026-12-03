@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Lowest-Unused File Descriptor",
+    "description": "POSIX mandates that open, socket, and dup return the lowest unused non-negative integer descriptor below the RLIMIT_NOFILE soft limit."
+  },
+  {
+    "term": "Open File Description (OFD)",
+    "description": "A kernel-wide table entry tracking file status flags, offset, and reference count across duplicated or inherited file descriptors."
+  },
+  {
+    "term": "Soft vs. Hard ulimit Ceilings",
+    "description": "Unprivileged processes may adjust softLimit dynamically up to hardLimit, while allocations hitting softLimit fail immediately with EMFILE."
+  },
+  {
+    "term": "EMFILE vs. ENFILE",
+    "description": "EMFILE indicates per-process RLIMIT_NOFILE exhaustion, whereas ENFILE signals exhaustion of the kernel-wide system file table."
+  }
+]

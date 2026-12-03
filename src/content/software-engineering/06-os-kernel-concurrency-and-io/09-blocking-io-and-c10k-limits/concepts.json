@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Blocking Socket Wait Queue",
+    "description": "A thread reading an empty blocking socket sleeps in TASK_INTERRUPTIBLE off-CPU until a packet wakeup restores it to runnable state."
+  },
+  {
+    "term": "The C10K Scaling Wall",
+    "description": "Allocating one OS thread per client socket degrades around 10,000+ connections due to stack RAM, pids quotas, and cache/TLB thrashing."
+  },
+  {
+    "term": "Kernel Thread Stack Overhead",
+    "description": "Every OS thread reserves virtual user stack pages plus unswappable kernel stack memory and task control structures."
+  },
+  {
+    "term": "Buffered L7 Reverse Proxy Shielding",
+    "description": "Synchronous worker pools remain viable at high external fanout when an event-driven proxy absorbs slow idle connections upstream."
+  }
+]

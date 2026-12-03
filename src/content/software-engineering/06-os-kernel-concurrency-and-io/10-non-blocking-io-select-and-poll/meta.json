@@ -1,0 +1,17 @@
+{
+  "title": "Non-Blocking I/O, EAGAIN, select, and poll",
+  "summary": "Explaining O_NONBLOCK semantics, partial reads and writes, why select() hits a 1024 FD ceiling, and why poll() degrades linearly at O(N).",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Programmer's Manual: select(2)",
+      "url": "https://man7.org/linux/man-pages/man2/select.2.html"
+    },
+    {
+      "label": "Linux Programmer's Manual: poll(2)",
+      "url": "https://man7.org/linux/man-pages/man2/poll.2.html"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "File Descriptors, Per-Process Tables, and ulimit Exhaustion",
+  "summary": "Modeling per-process file descriptor allocation, Open File Description reference counting across dup and close, and RLIMIT_NOFILE soft/hard bounds.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "sre"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Programmer's Manual: open(2)",
+      "url": "https://man7.org/linux/man-pages/man2/open.2.html"
+    },
+    {
+      "label": "Linux Programmer's Manual: dup(2) and dup2(2)",
+      "url": "https://man7.org/linux/man-pages/man2/dup.2.html"
+    },
+    {
+      "label": "Linux Programmer's Manual: setrlimit(2)",
+      "url": "https://man7.org/linux/man-pages/man2/setrlimit.2.html"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Stateful Kernel Interest Set",
+    "description": "epoll registers watched descriptors once via epoll_ctl into a kernel red-black tree, avoiding O(N) user-to-kernel array copies on every wait."
+  },
+  {
+    "term": "Ready List (rdllist)",
+    "description": "Interrupt and socket callbacks enqueue only active descriptors onto rdllist so epoll_wait collects ready events in O(K) work."
+  },
+  {
+    "term": "Level-Triggered Notification",
+    "description": "A descriptor remains reportable on every epoll_wait invocation as long as unread bytes remain buffered in the socket."
+  },
+  {
+    "term": "Edge-Triggered Disarming (EPOLLET)",
+    "description": "An edge-triggered descriptor notifies only once per new arrival transition, stalling unread tail bytes unless user space drains until EAGAIN."
+  }
+]
