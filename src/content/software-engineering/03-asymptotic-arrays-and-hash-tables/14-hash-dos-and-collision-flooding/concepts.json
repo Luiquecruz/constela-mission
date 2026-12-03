@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Hash DoS",
+    "description": "An algorithmic complexity attack where crafted colliding keys degrade O(N) hash-table operations into O(N^2) CPU exhaustion."
+  },
+  {
+    "term": "Keyed Hash Seed",
+    "description": "A per-process secret random integer mixed into hash initialization so external attackers cannot predict colliding buckets."
+  },
+  {
+    "term": "Collision Flooding",
+    "description": "Supplying thousands of distinct keys engineered to hash into a single bucket chain and saturate CPU cycles."
+  },
+  {
+    "term": "Degraded Bucket",
+    "description": "A hash bucket whose chain length exceeds a safe threshold, signaling localized linear-scan complexity."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What transforms an O(1) expected hash table into Theta(N^2) during a Hash DoS attack?",
+    "options": [
+      "Sending strings containing uppercase letters",
+      "Using 64-bit integers as dictionary values",
+      "Forcing N distinct keys into a single bucket chain so every insertion scans all prior keys",
+      "Allocating buckets lazily instead of eagerly"
+    ],
+    "answer": 2,
+    "explanation": "Inserting N colliding keys into one bucket performs 0 + 1 + ... + (N - 1) = N(N - 1)/2 comparisons, stalling the CPU."
+  },
+  {
+    "question": "Why does automatic load-factor rehashing fail to stop collision flooding against a weak unseeded hash?",
+    "options": [
+      "Rehashing disables CPU caches permanently",
+      "Rehashing stops whenever N exceeds 100",
+      "Collision chains automatically rebalance into binary trees without resizing",
+      "Adversarial keys sharing the same base hash still collapse together even into a larger bucket modulus"
+    ],
+    "answer": 3,
+    "explanation": "Expanding capacity leaves all identical-sum or multi-collision keys hashing to the same residue modulo capacity unless a secret keyed seed scrambles dispersion."
+  },
+  {
+    "question": "What subtle bug breaks security if a developer checks `if (seed)` instead of `seed !== null` (`seed is not None`)?",
+    "options": [
+      "Negative seeds turn into floats",
+      "The integer `0` evaluates falsy, causing a valid `seed = 0` to bypass seeded hashing and run the vulnerable unseeded mode",
+      "Seeds larger than 1,000 overflow 64-bit registers",
+      "It doubles memory consumption per key"
+    ],
+    "answer": 1,
+    "explanation": "Truthiness treats `0` the same as `null`/`None`, accidentally reverting requests or tests configured with `seed = 0` to unseeded hashing."
+  },
+  {
+    "question": "How does per-process randomized hash seeding defend web servers against precomputed collision payloads?",
+    "options": [
+      "It prevents attackers outside the host from computing which keys collide in that specific server's hash table",
+      "It turns every dictionary into a doubly linked list",
+      "It guarantees zero collisions for all possible inputs",
+      "It compresses HTTP form fields automatically"
+    ],
+    "answer": 0,
+    "explanation": "Because bucket positions depend on a secret per-process random seed, offline collision sets scatter unpredictably across buckets at runtime."
+  },
+  {
+    "question": "Beyond keyed hashing, what complementary defense protects API parsers at untrusted request boundaries?",
+    "options": [
+      "Disabling garbage collection during JSON parsing",
+      "Converting every dictionary lookup to a full-table scan",
+      "Removing UTF-8 validation from incoming streams",
+      "Enforcing strict upper bounds on request key counts and body sizes before allocation"
+    ],
+    "answer": 3,
+    "explanation": "Hard limits on parsed parameter/field counts cap maximum comparisons and memory growth regardless of bucket distribution."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "title": "Hash Collisions and Separate Chaining",
+  "summary": "Resolving bucket collisions with linked or small contiguous chains, preserving in-place updates, and tracking chain depth and load factor across buckets.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "OpenDSA / MIT Press Archive via V8: Hash Tables and Chaining",
+      "url": "https://v8.dev/blog"
+    },
+    {
+      "label": "Microsoft Learn: Dictionary<TKey, TValue> Internals",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2"
+    }
+  ]
+}

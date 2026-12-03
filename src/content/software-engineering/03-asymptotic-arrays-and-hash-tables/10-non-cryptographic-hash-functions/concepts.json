@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Non-Cryptographic Hash",
+    "description": "A fast deterministic hash function optimized for uniform table dispersion and hardware throughput rather than cryptographic collision resistance."
+  },
+  {
+    "term": "Avalanche Effect",
+    "description": "The dispersion property where toggling any single input bit flips approximately half of all output hash bits."
+  },
+  {
+    "term": "FNV-1a",
+    "description": "A byte-oriented non-cryptographic hash algorithm that XORs each input byte into the state before multiplying modulo 2^32."
+  },
+  {
+    "term": "Unsigned 32-Bit Wrap-Around",
+    "description": "Modular 2^32 arithmetic keeping intermediate hash products and logical right shifts strictly non-negative."
+  }
+]

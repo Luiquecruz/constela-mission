@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Under Knuth's linear-probing formulas, how many expected probes does an unsuccessful lookup perform at load factor `alpha = 0.8`?",
+    "options": [
+      "1.4 probes",
+      "3.0 probes",
+      "13.0 probes",
+      "50.5 probes"
+    ],
+    "answer": 2,
+    "explanation": "Unsuccessful linear probing scales as `0.5 * (1 + 1 / (1 - 0.8)^2) = 0.5 * (1 + 25) = 13.0` probes on average."
+  },
+  {
+    "question": "What happens when a table already holding `"user:1"` receives another upsert for `"user:1"` right at its load-factor threshold?",
+    "options": [
+      "The table updates the existing entry in place without increasing `size` or triggering a rehash",
+      "The table always doubles capacity first",
+      "The table converts duplicate keys into tombstones",
+      "The key switches from open addressing to chaining"
+    ],
+    "answer": 0,
+    "explanation": "Rehashing triggers only when inserting a distinct new key pushes `(size + 1) / capacity` above `maxLoadFactor`."
+  },
+  {
+    "question": "If you expect 600 unique keys and your open-addressing map enforces `maxLoadFactor = 0.75`, what initial capacity avoids any rehash?",
+    "options": [
+      "450 slots",
+      "600 slots",
+      "799 slots",
+      "At least 800 slots (`600 / 0.75`)"
+    ],
+    "answer": 3,
+    "explanation": "At capacity 800, 600 keys reach exact load `600 / 800 = 0.75 <= maxLoadFactor`, avoiding resize spikes."
+  },
+  {
+    "question": "Why must resizing a hash table rehash every live entry rather than simply copying bytes verbatim like a dynamic array?",
+    "options": [
+      "Changing `capacity` alters `hash % capacity`, so existing keys map to different home slots in the new table",
+      "Keys expire during reallocation",
+      "CPU caches reject verbatim copies of strings",
+      "Old keys must be converted to base-10 integers"
+    ],
+    "answer": 0,
+    "explanation": "Because bucket positions depend modulo `capacity`, increasing `capacity` moves keys to new home indices and breaks old probe chains if copied directly."
+  },
+  {
+    "question": "Which growth strategy keeps amortized rehash cost O(1) per unique insertion?",
+    "options": [
+      "Growing bucket capacity by `+16` slots per rehash",
+      "Multiplying capacity geometrically (e.g., `2x`) whenever `loadFactor` crosses a constant threshold like `0.75`",
+      "Setting `maxLoadFactor = 1.0` without ever resizing",
+      "Rehashing on every single write"
+    ],
+    "answer": 1,
+    "explanation": "Geometric capacity expansion keeps total rehashed keys across N insertions bounded by a geometric series proportional to N."
+  }
+]
