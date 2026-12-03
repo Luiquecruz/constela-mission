@@ -1,0 +1,18 @@
+[
+  {
+    "term": "M:N Cooperative Multiplexing",
+    "description": "Scheduling many lightweight user-space coroutines onto a small pool of M kernel worker threads without per-task OS context switches."
+  },
+  {
+    "term": "Stackless State Machine",
+    "description": "Compiler-generated async coroutine representation storing only live variables across await suspension points in compact objects."
+  },
+  {
+    "term": "Cooperative Yield Point",
+    "description": "An explicit yield or async I/O suspension where a coroutine voluntarily returns control of its carrier thread to peer runnable tasks."
+  },
+  {
+    "term": "CPU Hogging (Task Starvation)",
+    "description": "Running prolonged synchronous compute loops inside a cooperative coroutine without yielding, stalling all peer coroutines on that worker."
+  }
+]
