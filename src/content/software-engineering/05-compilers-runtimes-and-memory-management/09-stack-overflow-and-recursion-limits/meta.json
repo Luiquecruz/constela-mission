@@ -1,0 +1,17 @@
+{
+  "title": "Stack Overflow and Recursion Depth Limits",
+  "summary": "Understanding thread stack memory caps, unbounded recursion faults, non-guaranteed tail-call elimination, and iterative heap-backed stack rewrites.",
+  "level": "beginner",
+  "tags": ["theory", "core"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Python sys.getrecursionlimit and Call Stack Depth Guard",
+      "url": "https://docs.python.org/3/library/sys.html#sys.getrecursionlimit"
+    },
+    {
+      "label": ".NET Runtime StackOverflowException Mechanics",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.stackoverflowexception"
+    }
+  ]
+}

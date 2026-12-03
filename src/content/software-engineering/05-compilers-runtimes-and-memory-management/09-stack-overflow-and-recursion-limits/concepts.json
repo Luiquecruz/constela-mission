@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Stack Overflow",
+    "description": "An error triggered when nested call frames exceed the fixed per-thread stack memory boundary or interpreter recursion limit."
+  },
+  {
+    "term": "Tail-Call Elimination",
+    "description": "A compiler optimization replacing a tail-position function call with a jump that reuses the current stack frame instead of pushing a new frame."
+  },
+  {
+    "term": "Explicit Heap Stack",
+    "description": "An iterative traversal pattern managing pending work items inside a dynamically sized heap array rather than relying on nested call-stack frames."
+  },
+  {
+    "term": "Stack Frame Footprint",
+    "description": "Total aligned bytes consumed per function activation across saved registers, control pointers, and local variables, determining maximum call depth."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "title": "Ahead-of-Time Compilation Trade-Offs",
+  "summary": "Comparing Ahead-of-Time (AOT) compilation against JIT execution across cold-start latency, memory footprint, binary size, and profile-guided optimization.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": ".NET Native AOT Deployment Architecture",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/"
+    },
+    {
+      "label": "LLVM Profile-Guided Optimization (PGO) Overview",
+      "url": "https://github.com/llvm/llvm-project"
+    }
+  ]
+}

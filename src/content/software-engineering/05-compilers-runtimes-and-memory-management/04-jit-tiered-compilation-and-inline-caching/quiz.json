@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does a call site become permanently `megamorphic` after observing more than `maxPolymorphicShapes` distinct hidden classes?",
+    "options": [
+      "Unbounded linear stub chains bloat I-cache and take longer than falling back to a shared hash table lookup",
+      "Operating systems forbid more than 4 shapes per process",
+      "Polymorphic stubs cannot read numeric properties",
+      "The interpreter deletes all global variables at megamorphic sites"
+    ],
+    "answer": 0,
+    "explanation": "Checking a tiny stub of 1-4 shapes stays fast in L1i, but scanning dozens of shapes inline wastes instruction cache and turns slower than a shared hash stub."
+  },
+  {
+    "question": "In tiered compilation, why don't runtimes compile every loaded function directly with the heaviest optimizing JIT on first call?",
+    "options": [
+      "Optimizing compilers cannot compile loops cleanly",
+      "Cold startup code often executes only once, so spending heavy optimization time upfront causes severe startup stalls without payoff",
+      "Interpreters require zero CPU registers",
+      "Baseline JIT code cannot read memory addresses"
+    ],
+    "answer": 1,
+    "explanation": "Full optimization costs far more compile CPU than one-shot initialization needs; tiered compilation defers optimization until profiling proves hotness."
+  },
+  {
+    "question": "What happens when a function compiled to `optimized` assuming numeric values suddenly receives a non-numeric argument?",
+    "options": [
+      "The CPU silently converts the string pointer into a floating-point sum",
+      "The inline cache changes from uninitialized to monomorphic",
+      "Speculative type guards trigger deoptimization, returning execution to `interpreter`, resetting hotness, and paying a deopt penalty",
+      "The process immediately aborts with an out-of-memory panic"
+    ],
+    "answer": 2,
+    "explanation": "Optimized JIT code relies on lightweight type guards; when violated, it bails out cleanly to the interpreter and re-collects type feedback."
+  },
+  {
+    "question": "How can application code unintentionally degrade a hot API serializer from `monomorphic` (`~1 ns`) to `megamorphic`?",
+    "options": [
+      "By pre-allocating fixed object fields in identical order in a class constructor",
+      "By executing inside a strict TypeScript module",
+      "By returning numeric timestamps instead of integers",
+      "By constructing plain response objects with keys added conditionally in varying orders"
+    ],
+    "answer": 3,
+    "explanation": "Adding keys in differing orders or omitting properties dynamically produces distinct hidden shapes per branch, quickly exhausting `maxPolymorphicShapes`."
+  },
+  {
+    "question": "Suppose `baselineThreshold = 3`, `optimizeThreshold = 6`, and calls begin from cold `interpreter`. On which call number does the call site compile to `baseline`?",
+    "options": [
+      "Call 3, when hotness reaches 3 after running its 3rd interpreter execution",
+      "Call 1 immediately before execution",
+      "Call 6 alongside optimization",
+      "Never, unless a deoptimization happens first"
+    ],
+    "answer": 0,
+    "explanation": "Each normal execution increments hotness by 1; after the 3rd call, `hotness` hits `baselineThreshold` (`3`), triggering the promotion to `baseline`."
+  }
+]

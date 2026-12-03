@@ -1,0 +1,17 @@
+{
+  "title": "From Source Code to Binary: Lexing, AST, and Semantics",
+  "summary": "Tracing how compilers transform human-readable characters into token streams, abstract syntax trees, type-checked semantic graphs, and executable instructions.",
+  "level": "beginner",
+  "tags": ["theory", "core"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "GNU GCC Internals: Passes and Files of the Compiler",
+      "url": "https://github.com/gcc-mirror/gcc"
+    },
+    {
+      "label": "LLVM Language Reference and Compiler Architecture",
+      "url": "https://github.com/llvm/llvm-project"
+    }
+  ]
+}

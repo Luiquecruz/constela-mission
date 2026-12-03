@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Tiered Compilation",
+    "description": "A progressive JIT pipeline running cold code in an interpreter, warming hot functions in a fast baseline JIT, and optimizing sustained hot paths later."
+  },
+  {
+    "term": "Monomorphic Inline Cache",
+    "description": "A call-site property cache specialized for exactly one observed object shape, verifying shape equivalence with a single pointer guard."
+  },
+  {
+    "term": "Megamorphic Degradation",
+    "description": "The permanent fallback from fast inline shape guards to a slower global lookup stub once distinct object shapes exceed maxPolymorphicShapes."
+  },
+  {
+    "term": "Speculative Deoptimization",
+    "description": "The safe bailout mechanism that discards optimized native code and resumes in the interpreter when runtime value types violate JIT assumptions."
+  }
+]

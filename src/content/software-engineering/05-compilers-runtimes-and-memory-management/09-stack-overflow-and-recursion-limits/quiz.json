@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does a recursive function allocating a `32 KiB` local buffer per frame overflow a `1 MiB` thread stack after only ~32 calls?",
+    "options": [
+      "Maximum recursion depth equals total stack budget divided by each activation frame's size, so oversized locals exhaust headroom rapidly",
+      "The OS halves stack size after every 10 recursive calls",
+      "Return addresses double in width on every recursion depth",
+      "Guard pages expand downward dynamically"
+    ],
+    "answer": 0,
+    "explanation": "`1,024 KiB / 32 KiB = 32` frames maximum regardless of how simple the function logic looks."
+  },
+  {
+    "question": "Why is assuming Tail-Call Elimination (TCE) will prevent stack overflow unsafe across mainstream V8, CPython, and standard CLR servers?",
+    "options": [
+      "Tail calls cannot accept integer parameters",
+      "Most mainstream runtimes omit general TCE intentionally to preserve accurate exception stack traces and debugging inspection",
+      "Tail calls allocate objects inside `.bss` segments",
+      "CPUs forbid jump instructions inside loops"
+    ],
+    "answer": 1,
+    "explanation": "Eliminating tail frames erases caller history needed for meaningful stack traces and diagnostics, so mainstream engines keep normal frames pushed."
+  },
+  {
+    "question": "What makes a true native OS `StackOverflowException` typically impossible to recover from inside `try/catch` handlers?",
+    "options": [
+      "Try/catch blocks only operate on string errors",
+      "The garbage collector immediately shuts down the CPU",
+      "With virtually zero remaining stack space, the runtime lacks safe frame room to run catch handlers or unwind arbitrarily",
+      "Exceptions revert virtual address randomization"
+    ],
+    "answer": 2,
+    "explanation": "Exception dispatch and catch blocks themselves push call frames; once stack memory hits the guard page, recovery code risks re-faulting immediately."
+  },
+  {
+    "question": "What happens when simply doubling `sys.setrecursionlimit` in Python to accommodate a `50,000`-deep recursive parse?",
+    "options": [
+      "Python automatically rewrites recursion into loops cleanly",
+      "Python shifts local variables into CPU L1 cache",
+      "Heap memory compresses by 50%",
+      "Raising the interpreter cap past native C-stack headroom causes an immediate fatal C-level segmentation fault instead of a clean catchable error"
+    ],
+    "answer": 3,
+    "explanation": "Each Python evaluation frame also pushes native C-stack state; bypassing Python's safety cap lets recursion slam directly into the OS stack guard page."
+  },
+  {
+    "question": "How should you safely traverse an arbitrary customer-uploaded AST or DAG of unknown depth in production?",
+    "options": [
+      "Use an explicit `while` loop backed by a heap array stack plus cycle/visited tracking and an explicit node/depth bound",
+      "Mark the recursive helper `async` expecting zero stack usage",
+      "Disable ASLR on production hosts",
+      "Store nodes inside thread-local stack buffers"
+    ],
+    "answer": 0,
+    "explanation": "Iterative traversal with an explicit heap stack scales cleanly up to gigabytes of RAM while enforcing deterministic cycle detection and safety limits."
+  }
+]

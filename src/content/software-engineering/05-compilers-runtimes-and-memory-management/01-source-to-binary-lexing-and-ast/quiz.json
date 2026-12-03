@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why do production compilers separate lexical scanning from parsing instead of matching raw character strings inside every grammar rule?",
+    "options": [
+      "Scanning characters once into compact tokens avoids redundant whitespace, comment, and identifier slicing across nested grammar rules",
+      "Lexers automatically resolve recursive type inference and allocate heap objects",
+      "Parsers cannot inspect integer literals without running machine code optimization first",
+      "Lexers replace all conditional branches with hash tables"
+    ],
+    "answer": 0,
+    "explanation": "A linear lexer folds whitespace, comments, multi-character operators, and numbers into fixed token tags so parser rules operate cleanly on token streams."
+  },
+  {
+    "question": "In an Abstract Syntax Tree (AST) for `(1 + 2) * 3`, which node sits at the root of the expression?",
+    "options": [
+      "The literal `1`",
+      "The `Add` node (`1 + 2`)",
+      "The `Mul` node whose left child is `Add(1, 2)` and right child is `3`",
+      "A left parenthesis token"
+    ],
+    "answer": 2,
+    "explanation": "Parentheses establish evaluation grouping during parsing, producing an `Add(1, 2)` child subtree beneath the outer `Mul` root without keeping parenthesis tokens."
+  },
+  {
+    "question": "Which error passes parsing cleanly yet fails during semantic analysis?",
+    "options": [
+      "An unclosed string literal missing its ending quote",
+      "Two consecutive binary operators like `x = 1 + * 2`",
+      "An unrecognized Unicode control symbol inside an expression",
+      "Adding a boolean value to an integer variable declared in an outer scope when the language forbids implicit coercion"
+    ],
+    "answer": 3,
+    "explanation": "Syntactically `a + b` forms a valid binary expression node; only semantic symbol resolution and type checking discover that operand types are incompatible."
+  },
+  {
+    "question": "Why can recursive-descent parsers crash on maliciously nested inputs such as 50,000 open parentheses?",
+    "options": [
+      "Each nested expression pushes a host call-stack frame, exhausting stack space without an explicit nesting depth guard",
+      "Tokens overflow 64-bit registers during lexing",
+      "Semantic analysis multiplies symbol table slots exponentially",
+      "Whitespace stripping requires quadratic memory allocations"
+    ],
+    "answer": 0,
+    "explanation": "Because recursive descent mirrors grammar nesting on the thread call stack, unbounded input depth triggers stack overflow unless a max-depth limit rejects it."
+  },
+  {
+    "question": "When building a code formatter rather than an optimizing compiler, why is a Concrete Syntax Tree (CST) often preferred over a stripped AST?",
+    "options": [
+      "CSTs compile directly to x86 binary bytes without register allocation",
+      "CSTs retain exact punctuation, trivia, comments, and parenthetical structure needed to rewrite formatting losslessly",
+      "CSTs ignore variable names and scopes completely",
+      "CSTs eliminate every branching instruction in user programs"
+    ],
+    "answer": 1,
+    "explanation": "Formatters and refactoring tools must preserve comments, commas, and explicit parentheses, which a CST keeps intact whereas an AST discards syntactic trivia."
+  }
+]

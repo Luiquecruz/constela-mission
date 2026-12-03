@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Type Guard",
+    "description": "A cheap inline runtime check inserted into JIT-compiled code that verifies an object shape or value tag matches speculated assumptions before executing unboxed fast paths."
+  },
+  {
+    "term": "Deoptimization (Bailout)",
+    "description": "The process of reconstructing interpreter stack frames from native registers and discarding invalid speculative JIT code when a runtime guard fails."
+  },
+  {
+    "term": "Type Stability",
+    "description": "Keeping variables, array elements, and object property shapes uniform across invocations so optimizing compilers avoid polymorphic bloat and deopt loops."
+  },
+  {
+    "term": "Deoptimization Thrashing",
+    "description": "Repeated cycles of optimizing a function on narrow profiling data, immediately bailing out on mixed inputs, and stalling warm-up until optimization is disabled."
+  }
+]
