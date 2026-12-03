@@ -1,0 +1,17 @@
+{
+  "title": "Hash DoS and Algorithmic Complexity Attacks",
+  "summary": "How attackers craft colliding HTTP or JSON keys against predictable unseeded hash functions to trigger O(N^2) CPU exhaustion, and how per-process randomized seeds (SipHash / seeded mixing) neutralize the flood.",
+  "level": "advanced",
+  "tags": ["practice", "security", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "OWASP Denial of Service Prevention Cheat Sheet",
+      "url": "https://owasp.org/www-community/attacks/Denial_of_Service"
+    },
+    {
+      "label": "USENIX Security: Denial of Service via Algorithmic Complexity Attacks",
+      "url": "https://www.usenix.org/legacy/events/sec03/tech/crosby.html"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Open Addressing, Linear Probing, and Robin Hood Hashing",
+  "summary": "Packing hash entries into flat contiguous arrays with linear probing, handling deletion tombstones safely, and bounding tail probe distances via Robin Hood swaps.",
+  "level": "advanced",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Google Abseil / SwissTable Design Notes (ACM)",
+      "url": "https://dl.acm.org/doi/10.1145/3129633"
+    },
+    {
+      "label": "Rust HashMap / SwissTable Architecture Overview (GitHub)",
+      "url": "https://github.com/rust-lang/hashbrown"
+    }
+  ]
+}
