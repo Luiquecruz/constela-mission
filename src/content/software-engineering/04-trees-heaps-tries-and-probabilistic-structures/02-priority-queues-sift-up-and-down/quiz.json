@@ -1,0 +1,57 @@
+[
+  {
+    "question": "After removing the root of a min-heap and moving tail element `10` to index `0` above `left = 8` and `right = 2`, which child must `10` swap with?",
+    "options": [
+      "Always the left child (`8`)",
+      "Whichever child sits deepest in memory",
+      "The smaller of the two existing children (`right = 2`), keeping `2` above `8` and `10`",
+      "Neither child, because index 0 never sifts down"
+    ],
+    "answer": 2,
+    "explanation": "Swapping with the smaller child (`2`) places the minimum of `{10, 8, 2}` at the root so the min-heap invariant holds over both subtrees."
+  },
+  {
+    "question": "Why does a priority queue assign a monotonic `seq` counter to each pushed entry?",
+    "options": [
+      "Heap swaps scramble insertion positions, so comparing `seq` ensures equal-priority items pop in deterministic FIFO order",
+      "To convert a min-heap into a max-heap",
+      "To skip computing parent indices during sift up",
+      "To keep the backing array sorted globally"
+    ],
+    "answer": 0,
+    "explanation": "Arbitrary sifting can move later equal-priority elements above earlier ones unless `(priority, seq)` breaks ties strictly by arrival order."
+  },
+  {
+    "question": "How many array elements must move inside memory during a single `pop()` on a flat 1,024-node binary heap?",
+    "options": [
+      "1,023 elements shifted left by one slot",
+      "Only 1 tail element copied to root followed by at most 10 down-sift swaps along one tree path",
+      "Zero swaps ever",
+      "512 leaf elements sorted in reverse"
+    ],
+    "answer": 1,
+    "explanation": "Moving the last slot to index `0` and sifting down touches at most `floor(log2(1,024)) = 10` tree levels."
+  },
+  {
+    "question": "Why must `siftDown` check `right < size` separately from `left < size`?",
+    "options": [
+      "Only right children hold odd priorities",
+      "The last parent node in a heap of even size has a valid `left` child but no `right` child (`right == size`)",
+      "Left children sit at negative indices",
+      "Every internal node always has zero right children"
+    ],
+    "answer": 1,
+    "explanation": "In a complete binary tree with even node count, the rightmost internal node has only a left leaf, so reading `right` unguarded goes out of bounds."
+  },
+  {
+    "question": "What happens if an implementation deletes index `0` by calling `array.shift()` instead of promoting the tail element and sifting down?",
+    "options": [
+      "Parent and child index offsets shift invalidly and every `pop()` drops to Theta(N) linear time",
+      "Sift down runs twice as fast",
+      "The array automatically re-sorts in O(1)",
+      "Tie-breaking switches from FIFO to LIFO"
+    ],
+    "answer": 0,
+    "explanation": "`shift()` moves all N - 1 items left, invalidating parent-child pairing (`2*i+1`, `2*i+2`) across siblings."
+  }
+]

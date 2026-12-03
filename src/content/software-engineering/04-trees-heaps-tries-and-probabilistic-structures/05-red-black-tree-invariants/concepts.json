@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Black Height",
+    "description": "The constant number of black nodes crossed along every path from a given Red-Black node down to any null leaf sentinel."
+  },
+  {
+    "term": "Red-Red Violation",
+    "description": "A temporary insertion state where a newly inserted red node has a red parent, repaired via uncle recoloring or rotation."
+  },
+  {
+    "term": "Color Flip",
+    "description": "Repainting a parent and uncle black and grandparent red to resolve a red-red violation without rotating subtree pointers."
+  },
+  {
+    "term": "Relaxed Balance Bound",
+    "description": "A height invariant permitting up to 2x path-length ratio between shortest and longest branches to lower mutation rebalancing frequency."
+  }
+]

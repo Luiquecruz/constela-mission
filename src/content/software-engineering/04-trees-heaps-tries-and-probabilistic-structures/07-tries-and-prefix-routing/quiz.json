@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A trie contains only `\"application\"`. What must `search(\"app\")` and `startsWith(\"app\")` return respectively?",
+    "options": [
+      "Both return `true`",
+      "`search(\"app\")` returns `{ found: false, value: null }`, while `startsWith(\"app\")` returns `true`",
+      "`search(\"app\")` returns `{ found: true, value: null }`, while `startsWith(\"app\")` returns `false`",
+      "Both return `false`"
+    ],
+    "answer": 1,
+    "explanation": "The prefix `'a' -> 'p' -> 'p'` exists in the tree (`startsWith` is true), but its ending node has `isTerminal = false` (`search` is false)."
+  },
+  {
+    "question": "If a trie contains `\"car\"` (terminal) and `\"cart\"` (terminal) and you call `delete(\"cart\")`, what happens to the node for `'t'` and the node for `'r'`?",
+    "options": [
+      "Node `'t'` is pruned because it is no longer terminal and has zero children, while node `'r'` stays because `'car'` is still terminal",
+      "Both `'t'` and `'r'` stay forever with `isTerminal = false`",
+      "The entire branch `'c' -> 'a' -> 'r' -> 't'` is erased including `'car'`",
+      "The root node is replaced by `'c'`"
+    ],
+    "answer": 0,
+    "explanation": "Bottom-up pruning deletes empty non-terminal nodes back until hitting a node that is either terminal (`'r'`) or has another child."
+  },
+  {
+    "question": "Why does trie lookup complexity `O(L)` outperform binary-search trees `O(L log N)` on massive string routing tables?",
+    "options": [
+      "Hash collisions never occur inside tries",
+      "Each lookup inspects only one edge per character of the target key of length `L`, independent of total dictionary size `N`",
+      "Tries store every word in a single 64-byte line",
+      "Binary search trees cannot index ASCII characters"
+    ],
+    "answer": 1,
+    "explanation": "BST string comparisons cost `O(L)` per node across `log N` tree levels (`O(L log N)`), whereas a trie checks each query character at most once."
+  },
+  {
+    "question": "What happens in an empty trie (just initialized, zero inserted words) when checking `startsWith(\"\")`?",
+    "options": [
+      "Returns `true` because the root exists",
+      "Returns `false` because zero keys exist in the trie",
+      "Throws an out-of-bounds error",
+      "Inserts the empty key automatically"
+    ],
+    "answer": 1,
+    "explanation": "An empty collection matches zero prefixes, so `startsWith` checks `size > 0` before treating the root as an active prefix."
+  },
+  {
+    "question": "Why should trie `autocomplete` sort child characters by ordinal code point rather than locale collation?",
+    "options": [
+      "Locale rules alter case and punctuation ordering depending on host OS settings, breaking cross-platform determinism",
+      "Ordinal sorting removes duplicate strings automatically",
+      "Locale sorting ignores prefix lengths above 8",
+      "Code-point sorting hashes strings to 32-bit integers"
+    ],
+    "answer": 0,
+    "explanation": "Code-point ordinal order produces identical deterministic sequences across Node, Python, and C# regardless of machine locale."
+  }
+]

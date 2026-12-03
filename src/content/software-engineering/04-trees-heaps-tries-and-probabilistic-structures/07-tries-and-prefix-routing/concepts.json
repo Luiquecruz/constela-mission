@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Prefix Tree",
+    "description": "An ordered tree indexing strings character by character along root-to-node paths so common prefixes share memory."
+  },
+  {
+    "term": "Terminal Marker",
+    "description": "A boolean flag on a trie node indicating that the path from root to that node forms a complete stored key."
+  },
+  {
+    "term": "Orphan Node Pruning",
+    "description": "Removing unused non-terminal ancestor nodes bottom-up after deleting a key with no remaining descendants."
+  },
+  {
+    "term": "Lexicographical Traversal",
+    "description": "Depth-first exploration sorting child edges by character code point to emit matching words in deterministic sorted order."
+  }
+]
