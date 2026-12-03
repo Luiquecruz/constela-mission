@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "question": "Why does checking the LRU cache before probing the Bloom filter matter on read-heavy hot traffic?",
+      "options": [
+        "Serving an LRU hit skips hashing the key across k Bloom probes and reads the cached value directly in O(1)",
+        "The Bloom filter cannot track keys that were recently promoted to the MRU position",
+        "Checking the Bloom filter first would evict the least recently used item immediately",
+        "LRU caches return fewer false positives than Bloom filters for existing keys"
+      ],
+      "answer": 0,
+      "explanation": "Hot keys live directly in the LRU map. Checking the LRU first serves repeated hits in one hash lookup and avoids running k Bloom probes unnecessarily."
+    },
+    {
+      "question": "What happens later if put(key, value) inserts into the LRU cache and backing store but forgets to add the key to the Bloom filter?",
+      "options": [
+        "The LRU cache immediately rejects the put with a capacity overflow error",
+        "Once LRU traffic evicts the key, later reads get falsely rejected at the Bloom guard instead of reloading from the store",
+        "False positives rise above 100% on the very next read request",
+        "The backing store duplicates the key on every subsequent read"
+      ],
+      "answer": 1,
+      "explanation": "While the key stays hot in LRU it appears to work, but after eviction a read falls through to the Bloom filter, which falsely reports the key absent and hides real data."
+    },
+    {
+      "question": "Which telemetry counters must increment when get(key) hits all 1 bits in the Bloom filter for a key that is absent from the backing store?",
+      "options": [
+        "bloomRejects only",
+        "evictions and lruHits",
+        "storeReads and falsePositives",
+        "bloomRejects and falsePositives"
+      ],
+      "answer": 2,
+      "explanation": "Because every Bloom probe bit was 1, the lookup cannot reject early and must query the backing store (storeReads++), where finding nothing confirms a false positive (falsePositives++)."
+    },
+    {
+      "question": "When put(key, value) updates a key that is already present in a full LRU cache, how should evictions change?",
+      "options": [
+        "Increment evictions twice: once for the old value and once for the new value",
+        "Increment evictions once to clear room at the tail",
+        "Clear the Bloom filter before re-inserting the key",
+        "Do not increment evictions; update the value in place and promote the key to MRU"
+      ],
+      "answer": 3,
+      "explanation": "Updating an already-cached key keeps the total LRU entry count unchanged, so no entry is evicted—the node simply moves to MRU with its new value."
+    },
+    {
+      "question": "When a Bloom filter bitset becomes nearly 100% saturated with 1 bits, what symptom appears in cache telemetry?",
+      "options": [
+        "falsePositives grows above zero while bloomRejects drops sharply, sending misses to the backing store",
+        "lruHits drops to zero even when hot keys are repeatedly accessed",
+        "evictions reverses order and removes MRU items instead of LRU items",
+        "put stops persisting new values into the backing store"
+      ],
+      "answer": 0,
+      "explanation": "A saturated Bloom bitset turns almost every probe into all-1s, eliminating Bloom rejections and forwarding missing-key lookups straight to the backing store as false positives."
+    }
+  ]
+}

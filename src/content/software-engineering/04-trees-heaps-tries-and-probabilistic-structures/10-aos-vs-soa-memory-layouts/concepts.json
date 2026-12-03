@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Array of Structures",
+    "description": "A record memory layout placing all hot and cold fields of each individual object adjacently in sequence."
+  },
+  {
+    "term": "Structure of Arrays",
+    "description": "A columnar memory layout grouping each field across all records into its own tightly packed contiguous array."
+  },
+  {
+    "term": "Cache Utilization",
+    "description": "The ratio of genuinely useful hot field bytes read by a loop to total aligned cache-line bytes fetched from lower memory."
+  },
+  {
+    "term": "Record Stride",
+    "description": "The fixed byte distance between corresponding hot fields of consecutive records in memory."
+  }
+]
