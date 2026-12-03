@@ -1,0 +1,17 @@
+{
+  "title": "Linked Lists and Pointer Chasing",
+  "summary": "Why pointer-linked nodes lose to contiguous arrays across modern memory hierarchies, how dependent loads stall out-of-order CPUs, and the rare niches where linked lists earn their keep.",
+  "level": "beginner",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "Linux Kernel Documentation: Doubly Linked Lists",
+      "url": "https://docs.kernel.org/core-api/kernel-api.html"
+    }
+  ]
+}

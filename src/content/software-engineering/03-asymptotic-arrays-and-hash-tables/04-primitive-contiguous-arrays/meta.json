@@ -1,0 +1,17 @@
+{
+  "title": "Primitive Contiguous Arrays in Hardware",
+  "summary": "How fixed-stride base-plus-offset arithmetic unlocks O(1) random access, eliminates boxing indirection, and engages hardware prefetchers and SIMD lanes.",
+  "level": "beginner",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "V8 Blog: Elements kinds in V8",
+      "url": "https://v8.dev/blog/elements-kinds"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Load Factor Threshold",
+    "description": "The maximum allowed occupancy ratio before inserting a new key triggers allocation and rehashing into a larger bucket array."
+  },
+  {
+    "term": "Rehashing",
+    "description": "Recomputing bucket positions for all existing unique keys inside a newly resized hash table capacity."
+  },
+  {
+    "term": "Primary Clustering",
+    "description": "The formation of long contiguous occupied runs under linear probing as nearby clusters merge near high load factors."
+  },
+  {
+    "term": "Pre-Sized Map",
+    "description": "A hash table allocated with initial capacity at or above expected unique keys divided by max load factor to prevent warmup rehashes."
+  }
+]

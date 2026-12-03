@@ -1,0 +1,17 @@
+{
+  "title": "Non-Cryptographic Hash Functions and Dispersion",
+  "summary": "Why hash tables use unsigned 32-bit FNV-1a and Murmur-style avalanche mixing instead of slow SHA hashes, and how signed-shift bugs break bucket indexing.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "IETF Datatracker: The FNV Non-Cryptographic Hash Algorithm",
+      "url": "https://datatracker.ietf.org/doc/draft-eastlake-fnv/"
+    },
+    {
+      "label": "Mozilla MDN: Math.imul() and 32-Bit Multiplication",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/imul"
+    }
+  ]
+}
