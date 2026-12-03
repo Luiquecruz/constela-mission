@@ -2,7 +2,7 @@
 
 Call stacks only allocate LIFO buffers tied to a single function invocation. Whenever data must outlive the creating function or grow dynamically at runtime, programs turn to a **Heap allocator** managing an explicit address arena via free lists, placement strategies, and neighbor coalescing.
 
-You need: Process Address Space: Text, Data, BSS, Heap, and Stack and Memory Alignment and Struct Padding.
+You need: Process Address Space: Text, Data, BSS, Heap, and Stack and Memory Alignment and Padding Against False Sharing.
 
 ## Free-List Placement: First-Fit vs. Best-Fit
 

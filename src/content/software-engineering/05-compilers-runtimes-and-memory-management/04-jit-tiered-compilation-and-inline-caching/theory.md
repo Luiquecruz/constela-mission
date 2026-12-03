@@ -31,9 +31,9 @@ Latency benchmarks measured immediately after container boot look wildly optimis
 
 ## Common mistakes
 
-- Failing to transition a polymorphic inline cache to `megamorphic` permanently once `uniqueShapes` exceeds `maxPolymorphicShapes`, distorting lookup latency models.
-- Promoting straight to the optimizing JIT on every call without respecting `baselineThreshold` and `optimizeThreshold` warm-up counters.
-- Leaving `tier` at `'optimized'` after a speculative type guard fails instead of dropping back to `'interpreter'` and resetting hotness on deoptimization.
+- Failing to transition a polymorphic inline cache to `megamorphic` permanently once `uniqueShapes` exceeds `maxPolymorphicShapes`, which distorts lookup latency models and pretends oversized inline stubs stay fast forever.
+- Promoting straight to the optimizing JIT on every call without respecting `baselineThreshold` and `optimizeThreshold` warm-up counters across interpreter and baseline executions.
+- Leaving `tier` at `'optimized'` after a speculative numeric type guard fails instead of dropping back to `'interpreter'` and resetting hotness counters cleanly during deoptimization bailouts.
 
 ## In practice
 

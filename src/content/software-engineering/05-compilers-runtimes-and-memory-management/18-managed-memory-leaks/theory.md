@@ -23,9 +23,9 @@ A real-time WebSocket notification hub attaches one `onDisconnect` closure per s
 
 ## Common mistakes
 
-- Diagnosing leaks from instantaneous pre-GC memory spikes instead of measuring **post-major-GC live baseline growth across multiple intervals**.
-- Using standard strong `Map`/`Dictionary` caches keyed by dynamic user or session objects instead of bounded LRU eviction or `WeakMap` / weak references.
-- Subscribing anonymous callbacks to long-lived singletons or timers without deterministic teardown cleanup hooks (`AbortSignal`, `Dispose`, `removeListener`).
+- Diagnosing leaks from instantaneous pre-GC memory spikes instead of measuring **post-major-GC live baseline growth across multiple intervals**, mistaking healthy Gen 0 nursery churn for permanent retention.
+- Using standard strong `Map`/`Dictionary` caches keyed by dynamic user or session objects without bounded LRU/TTL eviction or weak references.
+- Subscribing anonymous callbacks and timers to long-lived singletons without deterministic teardown cleanup hooks (`AbortSignal`, `Dispose`, `removeListener`) along error and shutdown paths.
 
 ## In practice
 
