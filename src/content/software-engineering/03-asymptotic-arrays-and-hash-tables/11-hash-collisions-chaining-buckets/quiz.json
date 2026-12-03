@@ -35,12 +35,12 @@
   {
     "question": "Why does separate chaining still accept insertions above `loadFactor = 1.0` without throwing capacity errors?",
     "options": [
-      "Because each bucket chain can hold multiple entries rather than limiting each table slot to a single occupant",
       "Because hash functions adjust outputs to never collide above 1.0",
+      "Because each bucket chain can hold multiple entries rather than limiting each table slot to a single occupant",
       "Because CPU caches resize L1d sets dynamically",
       "Because keys compress into 1-byte tags"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Chained buckets grow beyond one entry per slot, degrading speed smoothly instead of filling a fixed-slot array completely."
   },
   {

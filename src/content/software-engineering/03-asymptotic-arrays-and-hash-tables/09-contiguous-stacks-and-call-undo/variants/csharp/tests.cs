@@ -26,7 +26,7 @@ public static class StackToolsTests
             },
             5);
 
-        Assert.Equal(new string[] { "insert-header", "add-table" }, result.Applied);
+        Assert.SequenceEqual(new string[] { "insert-header", "add-table" }, result.Applied);
         Assert.Equal(0, result.RedoCount);
         Assert.Equal(0, result.EvictedCount);
     }
@@ -47,7 +47,7 @@ public static class StackToolsTests
             },
             3);
 
-        Assert.Equal(new string[] { "c2", "c3" }, result.Applied);
+        Assert.SequenceEqual(new string[] { "c2", "c3" }, result.Applied);
         Assert.Equal(1, result.RedoCount);
         Assert.Equal(1, result.EvictedCount);
     }
