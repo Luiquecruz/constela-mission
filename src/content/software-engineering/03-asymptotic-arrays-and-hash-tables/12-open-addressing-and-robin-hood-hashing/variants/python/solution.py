@@ -31,6 +31,7 @@ class OpenAddressingTable:
         self._slots: dict[int, tuple] = {}
         self._size = 0
         self._tombstones = 0
+        self._has_reused_tombstone = False
 
     def _home_index(self, key: str) -> int:
         if not isinstance(key, str):
@@ -58,7 +59,7 @@ class OpenAddressingTable:
             slot_key, _, slot_psl = slot[1], slot[2], slot[3]
             if slot_key == key:
                 return (True, idx, probes, first_tombstone, idx)
-            if self._strategy == "robin-hood" and slot_psl < dist:
+            if self._strategy == "robin-hood" and not self._has_reused_tombstone and slot_psl < dist:
                 return (False, idx, probes, first_tombstone, idx)
 
         return (False, -1, self._capacity, first_tombstone, -1)
@@ -97,6 +98,7 @@ class OpenAddressingTable:
             if slot is None or slot is _TOMBSTONE:
                 if slot is _TOMBSTONE:
                     self._tombstones -= 1
+                    self._has_reused_tombstone = True
                 self._slots[cur_idx] = ("occupied", cur_key, cur_val, cur_dist)
                 self._size += 1
                 return {"probes": rh_probes, "swaps": swaps}

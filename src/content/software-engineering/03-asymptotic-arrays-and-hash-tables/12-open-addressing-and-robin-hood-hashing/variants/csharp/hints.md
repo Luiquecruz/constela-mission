@@ -6,4 +6,4 @@ Use `Dictionary<int, Slot>` for sparse storage so large capacities consume zero 
 
 ---
 
-In Robin Hood lookups, break early as soon as `slot.Psl < dist`.
+In Robin Hood lookups, break early as soon as `slot.Psl < dist` only while no tombstone reuse has broken the probe-distance invariant; disable the early cutoff once a tombstone slot is reused so displaced later entries stay reachable.

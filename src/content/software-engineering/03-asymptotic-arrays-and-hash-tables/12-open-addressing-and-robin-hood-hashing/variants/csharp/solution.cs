@@ -23,6 +23,7 @@ public sealed class OpenAddressingTable
     private readonly Dictionary<int, Slot> _slots = new();
     private int _size;
     private int _tombstones;
+    private bool _hasReusedTombstone;
 
     public OpenAddressingTable(
         int capacity,
@@ -83,7 +84,7 @@ public sealed class OpenAddressingTable
             {
                 return (true, idx, dist + 1, firstTombstone, idx);
             }
-            if (_strategy == "robin-hood" && slot.Psl < dist)
+            if (_strategy == "robin-hood" && !_hasReusedTombstone && slot.Psl < dist)
             {
                 return (false, idx, dist + 1, firstTombstone, idx);
             }
@@ -137,6 +138,7 @@ public sealed class OpenAddressingTable
                 if (slot is not null && slot.IsTombstone)
                 {
                     _tombstones--;
+                    _hasReusedTombstone = true;
                 }
                 _slots[curIdx] = new Slot { IsTombstone = false, Key = curKey, Value = curValue, Psl = curDist };
                 _size++;
