@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Which resources belong privately to each OS kernel thread rather than being shared across all threads of the same process?",
+    "options": [
+      "CPU registers, stack pointer, private call stack, and thread scheduling state",
+      "The virtual heap arena and global `.data` variables",
+      "Compiled `.text` machine instructions",
+      "The process open file descriptor table"
+    ],
+    "answer": 0,
+    "explanation": "Threads share heap, code, globals, and open FDs, while each thread keeps independent CPU registers and a private call stack."
+  },
+  {
+    "question": "Why do threads in the same process switch faster than separate OS processes on the same core?",
+    "options": [
+      "Thread switches require zero register saving",
+      "Because sibling threads share the identical page table (`mm_struct`), switching avoids flushing process virtual memory mappings (`CR3`/TLB)",
+      "Threads execute completely inside Ring 0 without traps",
+      "Threads allocate zero stack memory"
+    ],
+    "answer": 1,
+    "explanation": "Preserving virtual page tables saves expensive TLB flushes, though register swaps and L1/L2 cache eviction overhead remain."
+  },
+  {
+    "question": "How does Linux CFS locate the next runnable thread to execute in $O(1)$ amortized dispatch?",
+    "options": [
+      "It scans all sleeping sockets in a hash table",
+      "It always picks whichever thread allocated the most heap bytes",
+      "It indexes runnable threads by `vruntime` inside a Red-Black tree and selects the cached leftmost node with minimum `vruntime`",
+      "It enforces cooperative manual `yield()` calls only"
+    ],
+    "answer": 2,
+    "explanation": "CFS tracks `vruntime` in a self-balancing Red-Black tree (`O(log N)` re-insert) and caches the minimum-`vruntime` leftmost leaf for `O(1)` next-task lookup."
+  },
+  {
+    "question": "What happens when an engineer runs 256 CPU-intensive threads inside an 8-vCPU Docker container?",
+    "options": [
+      "Throughput scales linearly to 256×",
+      "The kernel automatically disables preemption",
+      "Copy-on-Write freezes all threads cleanly",
+      "Excessive thread preemption triggers context-switch storms, L1/L2 cache thrashing, and memory pressure from 256 private thread stacks (**oversubscription**)"
+    ],
+    "answer": 3,
+    "explanation": "More runnable threads than cores means constant context switching with zero extra silicon execution units, destroying throughput."
+  },
+  {
+    "question": "Why can an interactive thread that wakes up from disk/network sleep preempt a background batch cruncher immediately under CFS?",
+    "options": [
+      "While sleeping on I/O, its `vruntime` stalled far below the busy cruncher's `vruntime`, placing it at the leftmost edge of the CFS runqueue",
+      "Sleeping threads double their virtual stack sizes",
+      "I/O threads run permanently in Ring 0",
+      "Background threads reset their `vruntime` to infinity on every syscall"
+    ],
+    "answer": 0,
+    "explanation": "Because `vruntime` advances only while actively burning CPU, blocked I/O tasks accumulate tiny `vruntime` and get immediate fairness priority upon waking."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "title": "User Mode (Ring 3) vs. Kernel Mode (Ring 0)",
+  "summary": "Understanding hardware CPU privilege rings, protected page tables and I/O instructions, and why the boundary between user space and kernel space protects system stability.",
+  "level": "beginner",
+  "tags": ["theory", "core", "security"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Intel 64 Architecture: Privilege Levels and Protection Rings",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "Linux Kernel Documentation: Unprivileged User Space Isolation",
+      "url": "https://docs.kernel.org/userspace-api/index.html"
+    }
+  ]
+}

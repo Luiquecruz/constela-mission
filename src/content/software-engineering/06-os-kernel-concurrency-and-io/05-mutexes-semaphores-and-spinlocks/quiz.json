@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Thread A holds a `Mutex`, and Thread B attempts `unlock('B')`. How must a compliant Mutex behave?",
+    "options": [
+      "Reject the unlock with an ownership error because only the acquiring owner Thread A may unlock the mutex",
+      "Unlock silently and clear the waiter queue",
+      "Transfer ownership to Thread B",
+      "Convert the mutex into a counting semaphore"
+    ],
+    "answer": 0,
+    "explanation": "Strict ownership ensures corrupted or mismatched caller paths fail immediately instead of tearing open another thread's active critical section."
+  },
+  {
+    "question": "When Thread A unlocks a `Mutex` that has `[B, C]` queued in its waiter list, who owns the mutex right afterward?",
+    "options": [
+      "Nobody (`owner = null`); B and C race again from scratch",
+      "Thread B, removed from the head of the FIFO waiter queue and granted immediate ownership",
+      "Thread C, via LIFO stack priority",
+      "Thread A keeps ownership until queue empties"
+    ],
+    "answer": 1,
+    "explanation": "Direct FIFO waiter handoff prevents starvation and avoids waking multiple sleepers unnecessarily."
+  },
+  {
+    "question": "If a `contextSwitchNs` takes `1,500 ns` (`3,000 ns` round-trip park+wake) and a lock critical section holds for `200 ns` (`spinPollNs = 25 ns`), which primitive wins on CPU cost?",
+    "options": [
+      "Sleeping mutex (`3,000 ns` < `200 ns`)",
+      "Both cost identical CPU",
+      "Spinlock (`200 ns` of spinning CPU burn vs. `3,000 ns` of scheduler park/unpark switches)",
+      "Neither works without `.bss` barriers"
+    ],
+    "answer": 2,
+    "explanation": "When hold duration stays far below `2 * contextSwitchNs`, short spinning avoids costly context switches completely."
+  },
+  {
+    "question": "What happens if a `CountingSemaphore` initialized at `maxPermits = 3, initialPermits = 3` receives `release()` with zero waiters?",
+    "options": [
+      "Permits silently grow to `4` above `maxPermits`",
+      "Permits drop to `0` safely",
+      "It queues a phantom waiter",
+      "It throws an error refusing to exceed `maxPermits`"
+    ],
+    "answer": 3,
+    "explanation": "Bounded semaphores reject excess releases to catch unbalanced release bugs instead of leaking pool capacity above physical limits."
+  },
+  {
+    "question": "Why can pure user-space spinlocks severely harm container tail latency compared to OS `futex` mutexes?",
+    "options": [
+      "If the OS preempts the lock-holding thread mid-critical-section, spinning peers burn 100% CPU starving the very core the holder needs to finish and unlock",
+      "Spinlocks allocate huge call stack frames on every iteration",
+      "Futexes automatically bypass privilege rings completely",
+      "Spinlocks forbid FIFO ordering by definition"
+    ],
+    "answer": 0,
+    "explanation": "On oversubscribed or preemptive schedulers, busy-spinning steals CPU from the paused lock holder, extending delays from nanoseconds to milliseconds."
+  }
+]
