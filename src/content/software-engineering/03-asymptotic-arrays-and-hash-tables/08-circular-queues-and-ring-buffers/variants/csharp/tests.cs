@@ -16,12 +16,12 @@ public static class RingBufferTests
         Assert.Equal(true, q.IsFull);
         Assert.Equal(false, q.Enqueue(40));
         Assert.Equal(1, q.DroppedCount);
-        Assert.Equal(new int[] { 10, 20, 30 }, q.Snapshot());
+        Assert.SequenceEqual(new int[] { 10, 20, 30 }, q.Snapshot());
 
         Assert.Equal(10, q.Dequeue());
         Assert.Equal(20, q.Peek());
         Assert.Equal(true, q.Enqueue(40));
-        Assert.Equal(new int[] { 20, 30, 40 }, q.Snapshot());
+        Assert.SequenceEqual(new int[] { 20, 30, 40 }, q.Snapshot());
     }
 
     // beginner mistake: advancing tail during full-buffer overwrite without advancing head to the new oldest slot
@@ -36,7 +36,7 @@ public static class RingBufferTests
         Assert.Equal(true, q.Enqueue(5));
         Assert.Equal(2, q.DroppedCount);
         Assert.Equal(3, q.Size);
-        Assert.Equal(new int[] { 3, 4, 5 }, q.Snapshot());
+        Assert.SequenceEqual(new int[] { 3, 4, 5 }, q.Snapshot());
         Assert.Equal(3, q.Dequeue());
         Assert.Equal(4, q.Dequeue());
         Assert.Equal(5, q.Dequeue());

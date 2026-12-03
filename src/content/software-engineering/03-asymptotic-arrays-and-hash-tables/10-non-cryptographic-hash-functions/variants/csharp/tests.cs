@@ -19,18 +19,43 @@ public static class NonCryptoHashTests
     {
         var keys = new[] { "k0", "k1", "k2", "k3", "k4", "k5", "k6", "k7" };
         var dist = NonCryptoHash.MeasureBucketDistribution(keys, 4, true);
-        Assert.Equal(keys.Length, dist.BucketCounts.Sum());
-        Assert.Equal(true, dist.BucketCounts.All(c => c >= 0));
-        Assert.Equal(dist.BucketCounts.Sum(c => Math.Max(0, c - 1)), dist.CollisionCount);
-        Assert.Equal(dist.BucketCounts.Count(c => c == 0), dist.EmptyBuckets);
-        Assert.Equal(dist.BucketCounts.Max(), dist.MaxBucketLoad);
+        int total = 0;
+        bool allNonNeg = true;
+        int collisions = 0;
+        int empty = 0;
+        int maxLoad = 0;
+        foreach (int c in dist.BucketCounts)
+        {
+            total += c;
+            if (c < 0)
+            {
+                allNonNeg = false;
+            }
+            if (c > 1)
+            {
+                collisions += c - 1;
+            }
+            if (c == 0)
+            {
+                empty++;
+            }
+            if (c > maxLoad)
+            {
+                maxLoad = c;
+            }
+        }
+        Assert.Equal(keys.Length, total);
+        Assert.Equal(true, allNonNeg);
+        Assert.Equal(collisions, dist.CollisionCount);
+        Assert.Equal(empty, dist.EmptyBuckets);
+        Assert.Equal(maxLoad, dist.MaxBucketLoad);
     }
 
     [Test("shows zero collisions for empty key sets across buckets")]
     public static void HandlesEmptyKeySet()
     {
         var dist = NonCryptoHash.MeasureBucketDistribution(Array.Empty<string>(), 4, true);
-        Assert.Equal(new int[] { 0, 0, 0, 0 }, dist.BucketCounts);
+        Assert.SequenceEqual(new int[] { 0, 0, 0, 0 }, dist.BucketCounts);
         Assert.Equal(0, dist.MaxBucketLoad);
         Assert.Equal(4, dist.EmptyBuckets);
         Assert.Equal(0, dist.CollisionCount);

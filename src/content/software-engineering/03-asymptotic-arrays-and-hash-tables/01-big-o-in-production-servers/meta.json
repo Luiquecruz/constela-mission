@@ -1,7 +1,7 @@
 {
   "title": "Big O Complexity in Production Servers",
   "summary": "How asymptotic upper bounds translate into real request-latency budgets, why hidden quadratic loops collapse services under tenant growth, and when hardware constants still decide winner vs. loser.",
-  "level": "foundational",
+  "level": "beginner",
   "tags": ["theory", "core", "performance"],
   "preview": false,
   "resources": [

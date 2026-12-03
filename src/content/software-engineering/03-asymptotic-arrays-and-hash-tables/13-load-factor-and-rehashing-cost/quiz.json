@@ -11,7 +11,7 @@
     "explanation": "Unsuccessful linear probing scales as `0.5 * (1 + 1 / (1 - 0.8)^2) = 0.5 * (1 + 25) = 13.0` probes on average."
   },
   {
-    "question": "What happens when a table already holding `"user:1"` receives another upsert for `"user:1"` right at its load-factor threshold?",
+    "question": "What happens when a table already holding `'user:1'` receives another upsert for `'user:1'` right at its load-factor threshold?",
     "options": [
       "The table updates the existing entry in place without increasing `size` or triggering a rehash",
       "The table always doubles capacity first",
