@@ -1,0 +1,57 @@
+[
+  {
+    "question": "How does V8 avoid storing a full string-keyed hash table inside every dynamically created JavaScript object?",
+    "options": [
+      "Objects with the same property creation order share a hidden class descriptor (`Map`) recording fixed byte offsets per property",
+      "V8 forbids adding properties to objects after initial construction",
+      "Every property is stored in a global SQLite metadata database",
+      "V8 compiles every object literal into stack-only assembly registers"
+    ],
+    "answer": 0,
+    "explanation": "By sharing a hidden class `Map` that records field offsets once per object shape, each instance stores only its raw field values at fixed offsets."
+  },
+  {
+    "question": "Why does standard CPython pair immediate reference counting with a secondary generational cycle collector?",
+    "options": [
+      "Reference counting handles floating-point numbers while the cycle collector handles strings",
+      "Reference counts never drop to zero for objects participating in mutual reference cycles (`a -> b -> a`), requiring periodic reachability tracing to break cycles",
+      "Reference counting runs only when OS virtual memory exceeds 80%",
+      "The cycle collector replaces the need for stack frames"
+    ],
+    "answer": 1,
+    "explanation": "Self-referencing or circular object graphs keep `refcount >= 1` even after external roots disappear, so a cyclic detector must periodically identify and reclaim unreachable islands."
+  },
+  {
+    "question": "In the .NET CLR, why does storing 10,000 coordinates as a `struct` array dramatically reduce GC overhead compared to an array of heap classes?",
+    "options": [
+      "Structs automatically disable CPU caching",
+      "Reference classes cannot hold numeric fields",
+      "Value structs pack inline directly inside the single array allocation with no per-element heap headers or outgoing reference pointers for GC to scan",
+      "The CLR bypasses compilation for value types"
+    ],
+    "answer": 2,
+    "explanation": "Contiguous value-type structs omit object headers and per-item heap pointers, saving RAM, eliminating pointer chasing, and freeing the GC from tracing 10,000 child edges."
+  },
+  {
+    "question": "Why do pure CPU-bound Python threads typically fail to scale across multiple cores under standard CPython?",
+    "options": [
+      "CPython allocates thread stacks on disk instead of RAM",
+      "Operating system kernels refuse to schedule Python processes across cores",
+      "Stack-based bytecode cannot loop without single-core interrupts",
+      "Threads must acquire the Global Interpreter Lock (GIL) to execute bytecode safely around reference counts"
+    ],
+    "answer": 3,
+    "explanation": "The GIL permits only one thread to execute Python bytecode at a time inside a process, serializing CPU-bound Python loops across cores unless native code releases it."
+  },
+  {
+    "question": "What common design goal do V8 (`Ignition` + `TurboFan`) and the .NET CLR (Tier 0 + Tier 1 `RyuJIT`) share?",
+    "options": [
+      "Start methods quickly with cheap baseline execution and invest heavy optimization CPU only on hot paths proven by runtime profiling",
+      "Require developers to compile all source files manually to assembly before deployment",
+      "Skip type speculation and run all loops in an uncached tree-walking AST interpreter",
+      "Store every local variable in a permanent Tenured heap segment"
+    ],
+    "answer": 0,
+    "explanation": "Tiered execution avoids stalling startup with expensive optimizations across cold initialization code while still delivering native optimized speed on hot paths."
+  }
+]

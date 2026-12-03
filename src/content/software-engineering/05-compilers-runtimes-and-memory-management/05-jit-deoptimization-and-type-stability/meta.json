@@ -1,0 +1,17 @@
+{
+  "title": "JIT Deoptimization and Type Stability",
+  "summary": "Why speculative JIT machine code relies on monomorphic type guards, how type instability causes costly deoptimization bailouts, and how to stabilize hot paths.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "V8 Blog: Deoptimization and Bailouts Explained",
+      "url": "https://v8.dev/blog/turbofan-jit"
+    },
+    {
+      "label": "MDN Docs: Optimizing JavaScript Execution and Type Feedback",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance"
+    }
+  ]
+}

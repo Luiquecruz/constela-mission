@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why can 100 running worker instances of the same web binary share a single physical copy of the `.text` segment in RAM?",
+    "options": [
+      "`.text` is mapped read-only and non-writable (`R-X`), so one process cannot modify instructions visible to another",
+      "CPUs store `.text` exclusively inside thread-local stack pointers",
+      "The linker merges all 100 processes into one OS thread",
+      "Instruction pages never consume physical page frames"
+    ],
+    "answer": 0,
+    "explanation": "Immutable read-execute pages never diverge at runtime, allowing OS virtual memory page tables across processes to point cleanly to identical physical frames."
+  },
+  {
+    "question": "Where does an OS place a `static` global 8 MB buffer initialized solely to zeros, and how much disk space does it consume inside the executable?",
+    "options": [
+      "In `.text`, consuming 8 MB of executable machine opcodes",
+      "In `.bss`, consuming essentially zero bytes of disk payload because the OS maps zero-filled pages lazily at runtime",
+      "In `.data`, always writing 8 million zero bytes to disk",
+      "Inside the thread's call stack"
+    ],
+    "answer": 1,
+    "explanation": "Only the byte length of `.bss` is stored in the executable header; zeroed anonymous pages are demand-paged into RAM when written."
+  },
+  {
+    "question": "What triggers a hardware fault immediately before an overflowing call stack overwrites neighboring heap or thread memory?",
+    "options": [
+      "The Text segment shrinking to zero bytes",
+      "ASLR disabling pointer arithmetic",
+      "Touching an unmapped read/write-protected guard page positioned right past the end of the stack",
+      "Clearing the BSS segment"
+    ],
+    "answer": 2,
+    "explanation": "OS kernels place a non-accessible guard page at the stack limit; pushing a frame onto it traps immediately into a stack-overflow fault."
+  },
+  {
+    "question": "Which statement contrasts the Stack and Heap accurately inside a standard virtual address space?",
+    "options": [
+      "Heap allocations move a single pointer in O(1) while Stack uses free-list coalescing",
+      "Both Stack and Heap must share identical lifetime scoping tied to function return",
+      "Both Stack and Heap are mapped strictly read-only (`R--`)",
+      "The Stack grows downward per function call with LIFO pointer bumps, whereas the Heap grows upward for dynamic arbitrary-lifetime allocations"
+    ],
+    "answer": 3,
+    "explanation": "Thread stacks allocate and pop LIFO frames downward via simple stack-pointer arithmetic, while heaps allocate variable-lifetime memory dynamically upward."
+  },
+  {
+    "question": "Why does allocating a 4 MB temporary byte buffer directly on a worker thread's call stack risk a production crash?",
+    "options": [
+      "Typical OS thread stacks are tightly capped (often 1–8 MiB), so large local arrays consume the remaining headroom and hit the guard page",
+      "Stack bytes cannot be read by CPU caches",
+      "Large stack arrays automatically overwrite `.rodata` string constants",
+      "Operating systems compress stack allocations above 64 bytes"
+    ],
+    "answer": 0,
+    "explanation": "Because per-thread stack reserves are tiny compared to system RAM, multi-megabyte scratch buffers belong on the heap or pooled arenas rather than thread stacks."
+  }
+]

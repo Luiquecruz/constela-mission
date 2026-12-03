@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Hidden Class (Map)",
+    "description": "An internal runtime shape descriptor sharing property names and fixed field byte offsets across identically structured dynamic objects."
+  },
+  {
+    "term": "Specializing Adaptive Interpreter",
+    "description": "A bytecode execution strategy that rewrites generic instructions in place into type-specialized fast instructions based on observed runtime operands."
+  },
+  {
+    "term": "Value Type vs. Reference Type",
+    "description": "The runtime distinction between inline stack or array-embedded structs without heap headers versus heap-allocated objects accessed through pointers."
+  },
+  {
+    "term": "Global Interpreter Lock",
+    "description": "A mutex serializing bytecode execution across threads in CPython so non-atomic reference-count updates remain safe."
+  }
+]
