@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Natural Alignment",
+    "description": "Placing a field of alignment A at a byte offset divisible by A so hardware loads do not straddle bus or cache boundaries unnecessarily."
+  },
+  {
+    "term": "Internal Padding",
+    "description": "Unused bytes inserted by a compiler between consecutive struct fields to satisfy the next field's alignment requirement."
+  },
+  {
+    "term": "Tail Padding",
+    "description": "Unused bytes appended at the end of a struct so its total size is a multiple of the struct's maximum alignment for contiguous arrays."
+  },
+  {
+    "term": "Cache-Line Isolation",
+    "description": "Raising a hot field's effective alignment to cache-line width so concurrent writers land on distinct cache lines."
+  },
+  {
+    "term": "Struct Packing Order",
+    "description": "Ordering fields from largest alignment to smallest to minimize internal and tail padding without changing field types."
+  }
+]

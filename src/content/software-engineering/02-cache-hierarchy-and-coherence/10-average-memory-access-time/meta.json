@@ -1,0 +1,21 @@
+{
+  "title": "Average Memory Access Time",
+  "summary": "How multi-level cache hit times and conditional local miss rates combine into recursive AMAT, and why small L1 miss-rate increases dominate tail memory latency.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "Agner Fog: Software Optimization Resources",
+      "url": "https://www.agner.org/optimize/"
+    },
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    }
+  ]
+}

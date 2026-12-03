@@ -1,0 +1,20 @@
+{
+  "title": "False Sharing in Multicore Systems",
+  "summary": "Why cache coherence at 64-byte line granularity causes cross-core ping-ponging on adjacent per-thread variables, and how thread-local sharding and padding restore multicore scaling.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "Microsoft Learn: Performance Tips and Cache Line Contention",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/threading/"
+    }
+  ]
+}

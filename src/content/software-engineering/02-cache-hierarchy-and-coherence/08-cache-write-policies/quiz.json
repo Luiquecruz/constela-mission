@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why do modern CPU L1d and L2 caches use write-back instead of write-through?",
+    "options": [
+      "Write-through cannot update 64-bit integers atomically",
+      "Write-back coalesces repeated writes to the same cache line locally, drastically reducing lower-level bus and DRAM traffic",
+      "Write-back guarantees durability across power loss",
+      "Write-through disables VIPT address translation"
+    ],
+    "answer": 1,
+    "explanation": "Write-back absorbs multiple writes to a hot line in SRAM and only emits one writeback when the dirty line is eventually evicted or shared."
+  },
+  {
+    "question": "What does a set dirty bit indicate on a write-back cache line?",
+    "options": [
+      "The cache line contains corrupted parity bits",
+      "The line is currently locked by an OS syscall",
+      "The line holds modifications not yet written to lower cache or DRAM and must be flushed on eviction",
+      "The line was fetched by a hardware prefetcher"
+    ],
+    "answer": 2,
+    "explanation": "A dirty bit tracks lines modified in cache relative to lower memory so clean evictions can simply drop lines without writing them back."
+  },
+  {
+    "question": "Why does write-allocate during a massive sequential buffer zeroing loop double DRAM traffic?",
+    "options": [
+      "Every write miss fetches the old 64-byte line from DRAM before overwriting it, then later writes the dirty line back",
+      "Write-allocate forces the CPU to write every byte twice into L1i",
+      "Write-allocate turns SRAM into DRAM refresh cycles",
+      "It disables all L2 caches across the socket"
+    ],
+    "answer": 0,
+    "explanation": "Write-allocate performs a read-for-ownership fetch of the prior cache line contents even when the loop is about to overwrite all 64 bytes."
+  },
+  {
+    "question": "When are non-temporal (streaming) store instructions most beneficial?",
+    "options": [
+      "Incrementing a hot request counter shared across iterations",
+      "Updating small stack variables inside a recursive function",
+      "Reading linked-list nodes on a hot loop",
+      "Writing large buffers sequentially that will not be read back soon, avoiding pollution of L1/L2/L3"
+    ],
+    "answer": 3,
+    "explanation": "Non-temporal stores stream via write-combining buffers straight toward memory without evicting active working data from CPU caches."
+  },
+  {
+    "question": "How does write-no-allocate handle a store whose target address is not currently in cache?",
+    "options": [
+      "It stalls until all cores flush L1d",
+      "It forwards the store toward lower memory without loading the missed line into the cache",
+      "It converts the cache into a fully associative victim buffer",
+      "It raises a segmentation fault"
+    ],
+    "answer": 1,
+    "explanation": "Write-no-allocate bypasses cache line allocation on a write miss, updating lower memory directly instead of displacing existing cached lines."
+  }
+]

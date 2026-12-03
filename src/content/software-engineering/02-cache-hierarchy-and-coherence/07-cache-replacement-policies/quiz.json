@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A 2-way cache set receives tag sequence `[10, 20, 10, 30]`. Which tags remain resident at the end under LRU versus FIFO?",
+    "options": [
+      "Both leave `[10, 30]`",
+      "LRU leaves `[10, 30]`, while FIFO leaves `[20, 30]`",
+      "LRU leaves `[20, 30]`, while FIFO leaves `[10, 30]`",
+      "Both leave `[20, 30]`"
+    ],
+    "answer": 1,
+    "explanation": "On the hit to 10, LRU refreshes 10 so 20 is evicted by 30 (leaving `[10, 30]`), whereas FIFO keeps 10 as oldest and evicts 10 (leaving `[20, 30]`)."
+  },
+  {
+    "question": "Why do wide set-associative CPU caches (such as 16-way L3) avoid exact LRU hardware?",
+    "options": [
+      "Exact LRU cannot handle 64-byte lines",
+      "Exact LRU increases Belady's anomaly",
+      "Tracking exact recency among 16 ways requires excessive state bits and comparator updates per access, so hardware uses PLRU or RRIP",
+      "Exact LRU only works in write-through caches"
+    ],
+    "answer": 2,
+    "explanation": "Exact LRU needs factorial state permutations (`log2(N!)` bits), making tree-PLRU or RRIP far cheaper in die area and energy for 8+ ways."
+  },
+  {
+    "question": "Which replacement policy is vulnerable to Belady's anomaly (more ways yielding more misses on specific traces)?",
+    "options": [
+      "FIFO",
+      "Exact LRU",
+      "Optimal clairvoyant (Belady's MIN)",
+      "Least Frequently Used with stack property"
+    ],
+    "answer": 0,
+    "explanation": "FIFO lacks the stack inclusion property, so increasing ways can alter eviction alignment and cause extra misses on contrived sequences."
+  },
+  {
+    "question": "What happens during scan pollution in a plain LRU cache?",
+    "options": [
+      "Repeatedly hit keys stay pinned forever",
+      "Set index bits swap with block offset bits",
+      "Write-back dirty bits turn into read-only tags",
+      "A single sequential pass of one-time keys larger than the cache evicts all hot working keys"
+    ],
+    "answer": 3,
+    "explanation": "Every miss in the one-pass scan inserts at the MRU end, pushing older hot entries out of the LRU end before they are accessed again."
+  },
+  {
+    "question": "When a cache hit occurs under FIFO, what changes in the set's eviction queue?",
+    "options": [
+      "The hit tag moves to the newest tail of the queue",
+      "Nothing changes in the queue order; only the hit counter increments",
+      "The oldest tag is immediately written back to DRAM",
+      "All tags are re-hashed"
+    ],
+    "answer": 1,
+    "explanation": "FIFO strictly evicts by original insertion age, so cache hits do not reposition elements in the queue."
+  }
+]
