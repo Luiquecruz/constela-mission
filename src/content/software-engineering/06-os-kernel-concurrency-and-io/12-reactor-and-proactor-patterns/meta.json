@@ -1,0 +1,17 @@
+{
+  "title": "Event-Driven Architectures: Reactor vs. Proactor",
+  "summary": "Comparing readiness-based Reactor loops against completion-based Proactor engines, why disk I/O pushes Reactors toward helper pools, and how io_uring bridges both.",
+  "level": "advanced",
+  "tags": ["theory", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "libuv Documentation: Design Overview",
+      "url": "https://github.com/libuv/libuv/blob/v1.x/docs/src/design.rst"
+    },
+    {
+      "label": "Linux Kernel Documentation: io_uring Interface",
+      "url": "https://docs.kernel.org/userspace-api/io_uring.html"
+    }
+  ]
+}

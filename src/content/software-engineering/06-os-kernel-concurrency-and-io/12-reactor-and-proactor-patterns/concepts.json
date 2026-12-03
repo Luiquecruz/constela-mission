@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Reactor Pattern",
+    "description": "An event-driven pattern where the demultiplexer notifies readiness so user-space handlers invoke non-blocking read or write syscalls directly."
+  },
+  {
+    "term": "Proactor Pattern",
+    "description": "An asynchronous I/O pattern where applications submit operations and buffers upfront and the kernel delivers completion events once bytes move."
+  },
+  {
+    "term": "io_uring Shared Rings",
+    "description": "Linux io_uring coordinates lockless user/kernel Submission and Completion Queue ring buffers to batch disk and network completions."
+  },
+  {
+    "term": "Background Disk Thread Pool",
+    "description": "Reactor runtimes such as libuv offload regular filesystem reads and synchronous DNS calls to worker threads because epoll rejects disk files."
+  }
+]

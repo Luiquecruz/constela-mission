@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why can an `async/await` server hold 200,000 suspended HTTP requests inside 500 MiB of RAM when 200,000 OS threads would crash the machine?",
+    "options": [
+      "Each `async` coroutine executes inside the Linux kernel red-black tree directly.",
+      "Stackless coroutines lower into small state-machine frames keeping only variables live across `await` boundaries instead of reserving multi-megabyte OS stacks.",
+      "`async` coroutines disable TCP socket buffers entirely.",
+      "OS kernels share one stack pointer across all user processes."
+    ],
+    "answer": 1,
+    "explanation": "Compiler-generated async state machines hold only cross-await state in compact frames, avoiding per-thread virtual/kernel stack RAM overhead."
+  },
+  {
+    "question": "On a single-threaded cooperative event loop (`asyncio` or Node.js), one coroutine executes `250 ms` of synchronous JSON serialization with zero `await` or `yield` points. What happens to 100 fast `/health` coroutines queued behind it?",
+    "options": [
+      "The runtime sends `SIGALRM` to preempt the heavy coroutine every 1 ms.",
+      "The OS migrates `/health` coroutines automatically into Ring 0.",
+      "Every queued `/health` coroutine stalls for the full `250 ms` because cooperative schedulers cannot preempt until the slice yields or completes.",
+      "`epoll_wait()` answers `/health` HTTP probes directly from the NIC driver."
+    ],
+    "answer": 2,
+    "explanation": "Cooperative executors depend on explicit yield or await points; continuous compute hogs the carrier thread and delays all peer coroutines."
+  },
+  {
+    "question": "What is the safest fix when a Python `asyncio` or Rust Tokio coroutine needs to run a `50 ms` CPU-heavy hash or blocking C call?",
+    "options": [
+      "Offload the blocking work to a bounded worker thread pool (`to_thread` / `spawn_blocking`) and `await` its completion future.",
+      "Raise `RLIMIT_NOFILE` soft limit to `65536`.",
+      "Wrap it inside recursive `Promise.resolve().then(...)` microtasks.",
+      "Switch sockets from edge-triggered to level-triggered `epoll`."
+    ],
+    "answer": 0,
+    "explanation": "Delegating CPU-heavy or blocking work to a bounded worker thread pool keeps the cooperative I/O executor thread responsive for concurrent tasks."
+  },
+  {
+    "question": "Unlike stackless `async/await` state machines, how do stackful goroutines or JVM Virtual Threads support suspension deep inside helper calls without async syntax viral coloring?",
+    "options": [
+      "They map every coroutine directly to its own kernel `task_struct` permanently",
+      "They allocate small resizable or continuation-managed user stacks whose registers/frame pointers swap completely in user space",
+      "They forbid nested helper functions inside coroutines",
+      "They store local variables only inside CPU L1 instruction cache"
+    ],
+    "answer": 1,
+    "explanation": "Stackful coroutines preserve an independent user call stack per task, allowing suspension at any call depth and resumption cleanly by swapping stack pointers."
+  },
+  {
+    "question": "If two cooperative coroutines execute back-to-back `COMPUTE(4)` steps, why does inserting `YIELD` between them avoid triggering a hogging threshold of `hogWarningSteps = 5`?",
+    "options": [
+      "`YIELD` permanently halts the coroutine and discards remaining ops",
+      "`YIELD` converts the coroutine into a kernel spinlock",
+      "`YIELD` increases `hogWarningSteps` automatically after every turn",
+      "`YIELD` breaks the continuous compute slice at 4 steps and lets queued peer coroutines advance before resuming the second slice of 4"
+    ],
+    "answer": 3,
+    "explanation": "Cooperative yields reset the continuous uninterrupted compute streak and interleave runnable peer tasks so no single task starves tail latency."
+  }
+]
