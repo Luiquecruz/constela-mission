@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Coffman Conditions",
+    "description": "The four necessary invariants for deadlock: mutual exclusion, hold and wait, no preemption, and circular wait."
+  },
+  {
+    "term": "Wait-For Graph",
+    "description": "A directed graph with edges T_waiter -> T_owner connecting blocked threads to owners of the locks they await."
+  },
+  {
+    "term": "Canonical Lock Ordering",
+    "description": "A deadlock-prevention discipline forcing threads to acquire multiple locks strictly in ascending total order to prevent circular wait cycles."
+  },
+  {
+    "term": "Multi-Hop Cycle",
+    "description": "A transitive deadlock ring spanning three or more threads waiting on one another sequentially around a cycle."
+  }
+]

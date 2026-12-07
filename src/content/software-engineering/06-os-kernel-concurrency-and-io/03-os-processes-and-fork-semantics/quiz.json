@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does a newly `fork()`ed child process holding a `1 GiB` preloaded config dictionary consume almost zero extra physical DRAM initially?",
+    "options": [
+      "The kernel marks shared page tables read-only (`Copy-on-Write`) so both parent and child map the exact same physical frames until one writes",
+      "The child deletes the dictionary automatically at launch",
+      "OS processes allocate config tables inside `.text` ROM",
+      "Page tables automatically compress RAM 100x"
+    ],
+    "answer": 0,
+    "explanation": "Copy-on-Write avoids copying untouched RAM upfront, splitting individual 4 KiB pages lazily only when writes actually occur."
+  },
+  {
+    "question": "Why does traversing shared Python dicts in forked CPython workers gradually destroy Copy-on-Write memory sharing?",
+    "options": [
+      "Dictionary lookups execute inside Ring 3 stack frames only",
+      "Reading Python objects increments `ob_refcnt` and GC headers stored inline on heap objects, writing to pages and triggering COW copies",
+      "Python processes forbid read-only page permissions",
+      "CPU caches overwrite virtual page tables after 10 reads"
+    ],
+    "answer": 1,
+    "explanation": "Even conceptual 'reads' mutate object headers when reference counts update inline, dirtying 4 KiB pages across every worker."
+  },
+  {
+    "question": "What hazard happens if a multi-threaded parent calls `fork()` and the child tries calling `malloc()` before calling `execve()`?",
+    "options": [
+      "All threads duplicate cleanly with unlocked mutexes",
+      "Virtual address space doubles automatically",
+      "`fork()` clones only the calling thread; if another thread held the allocator mutex mid-update during the fork, the child deadlocks forever waiting for a vanished owner",
+      "The child converts into a kernel thread automatically"
+    ],
+    "answer": 2,
+    "explanation": "Only the caller thread survives `fork()`; any mutex locked by non-cloned threads in the copied memory snapshot remains locked permanently."
+  },
+  {
+    "question": "What problem appears in `ps` and kernel limits if a daemon spawns child processes continuously without reaping exit statuses?",
+    "options": [
+      "Children convert into Ring 0 drivers",
+      "Thread stack guards expand into `.bss`",
+      "Open file limits reset to zero",
+      "Unreaped terminated children accumulate as `<defunct>` zombie entries until hitting system `PID` limits"
+    ],
+    "answer": 3,
+    "explanation": "Until the parent inspects the exit code via `waitpid()`, the kernel must hold the child's PID slot and exit record alive."
+  },
+  {
+    "question": "Why is multi-process isolation preferred over single-process multi-threading when running untrusted user extensions or crash-prone native libraries?",
+    "options": [
+      "Memory faults or segfaults stay trapped inside one child's isolated virtual address space without tearing down sibling workers",
+      "Process context switches share one heap pointer without MMU checks",
+      "Processes have zero IPC communication overhead",
+      "Processes consume smaller kernel descriptors than threads"
+    ],
+    "answer": 0,
+    "explanation": "Separate `mm_struct` virtual mappings enforce strict hardware memory walls so crashes or corruption in one worker cannot touch peers."
+  }
+]

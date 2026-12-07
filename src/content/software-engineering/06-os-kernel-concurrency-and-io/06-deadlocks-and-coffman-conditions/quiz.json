@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Which of the four Coffman conditions is violated when every service acquires `transfer(a, b)` locks strictly sorted by `min(a, b)` first?",
+    "options": [
+      "Circular Wait—if every edge moves strictly toward higher lock IDs, no cycle can ever point backward to close a ring",
+      "Mutual Exclusion—two threads suddenly hold the same account lock simultaneously",
+      "No Preemption—the OS kills threads mid-transfer automatically",
+      "Hold and Wait—threads release lock A immediately before reading lock B"
+    ],
+    "answer": 0,
+    "explanation": "Acquiring locks in a strict global total order creates a DAG of lock requests, making circular waits mathematically impossible."
+  },
+  {
+    "question": "Suppose `T1` holds `L1` and waits for `L2`, `T2` holds `L2` and waits for `L3`, and `T3` holds `L3` and waits for `L1`. Why do naive swap checks miss this?",
+    "options": [
+      "Threads cannot hold more than one lock in Linux",
+      "A 2-hop swap check inspects only direct `T_a <-> T_b` pairs instead of walking transitive multi-hop paths in the wait-for graph",
+      "Three-thread deadlocks resolve automatically via CFS",
+      "Lock L3 clears L1 automatically"
+    ],
+    "answer": 1,
+    "explanation": "No pair directly swaps with each other (`T1->T2`, `T2->T3`, `T3->T1`), so only transitive graph cycle traversal catches multi-hop rings."
+  },
+  {
+    "question": "Why does calling `lock(L1)` again inside a thread that already owns a non-reentrant lock `L1` break safety immediately?",
+    "options": [
+      "It turns `L1` into a semaphore with infinite permits",
+      "It double-frees `.text` instruction pages",
+      "The thread blocks waiting on itself (`T1 -> T1`), forming a single-node self-deadlock cycle",
+      "It promotes the thread cleanly to Ring 0"
+    ],
+    "answer": 2,
+    "explanation": "Without reentrancy tracking, re-locking an owned mutex leaves the thread queued waiting for its own unreachable unlock call."
+  },
+  {
+    "question": "Why are deadlocks rarely resolved automatically without restarting or killing involved tasks when all four Coffman conditions hold?",
+    "options": [
+      "Garbage collectors sweep locked threads within milliseconds",
+      "CPU caches automatically break mutex waiters",
+      "CFS boosts sleeping threads back onto CPU without unlocking",
+      "Every thread in the cycle is blocked waiting cleanly in kernel sleep queues, so none can run to reach its future `release()` statement"
+    ],
+    "answer": 3,
+    "explanation": "Because blocked threads are unrunnable until their awaited lock frees, nobody inside the cycle can advance to release what peers wait on."
+  },
+  {
+    "question": "In a `LockManager` with `enforceLockOrder = true`, thread `T1` holds `'lockB'` and attempts `acquire('T1', 'lockA')`. Why must this raise an error immediately?",
+    "options": [
+      "`'lockA' <= 'lockB'` violates ascending canonical lock order, preventing a potential circular wait before blocking can occur",
+      "`'lockA'` is reserved solely for kernel Ring 0 drivers",
+      "Threads cannot hold two different locks simultaneously",
+      "Lexicographical comparisons only apply to integers"
+    ],
+    "answer": 0,
+    "explanation": "Rejecting out-of-order requests upfront enforces strict ascending acquisition so circular waits can never form."
+  }
+]

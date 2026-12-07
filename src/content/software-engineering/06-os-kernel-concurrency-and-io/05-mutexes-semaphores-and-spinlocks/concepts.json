@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Mutex Ownership",
+    "description": "The strict exclusion invariant requiring only the acquiring thread to unlock a mutex, handing ownership directly to the head FIFO waiter when contended."
+  },
+  {
+    "term": "Counting Semaphore",
+    "description": "A bounded concurrency counter (`0..maxPermits`) gating shared resource pools without per-thread ownership restrictions."
+  },
+  {
+    "term": "Spinlock",
+    "description": "A synchronization lock whose waiting threads loop polling an atomic flag instead of sleeping via OS context switches."
+  },
+  {
+    "term": "FIFO Waiter Handoff",
+    "description": "Transferring ownership or a freed permit directly to the longest-waiting blocked thread upon release rather than dropping it to the open pool."
+  }
+]

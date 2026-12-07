@@ -1,0 +1,18 @@
+[
+  {
+    "term": "O_NONBLOCK and EAGAIN",
+    "description": "Non-blocking sockets return EAGAIN immediately when buffers are empty or full without suspending the calling thread."
+  },
+  {
+    "term": "Partial Socket Reads and Writes",
+    "description": "Non-blocking send and receive calls may transfer fewer bytes than requested when kernel socket buffers fill or drain."
+  },
+  {
+    "term": "select() FD_SETSIZE Limit",
+    "description": "POSIX select relies on fixed 1024-bit fd_set bitmasks mutated in place, causing O(maxfd) scans and overflow bugs at or above descriptor 1024."
+  },
+  {
+    "term": "poll() Linear Kernel Scanning",
+    "description": "POSIX poll lifts the 1024 descriptor ceiling via pollfd arrays but still copies and scans all N watched descriptors every call."
+  }
+]

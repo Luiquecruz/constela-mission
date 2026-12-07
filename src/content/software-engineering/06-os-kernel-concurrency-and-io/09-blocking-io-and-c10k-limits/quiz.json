@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What happens to a thread in Linux when it calls blocking `read()` on a TCP socket whose receive buffer is currently empty?",
+    "options": [
+      "It spins continuously in Ring 0 burning 100% CPU until bytes arrive.",
+      "The kernel places the thread on the socket's wait queue, puts it to sleep (`TASK_INTERRUPTIBLE`), and schedules another task.",
+      "The kernel aborts the thread with EAGAIN immediately.",
+      "The kernel forks a child helper thread to poll the NIC driver."
+    ],
+    "answer": 1,
+    "explanation": "Blocking read sleeps off-CPU on the socket wait queue until incoming packets trigger a wakeup, avoiding busy CPU polling."
+  },
+  {
+    "question": "Why does spawning 20,000 kernel threads for 20,000 mostly idle WebSocket connections severely degrade throughput even when aggregate bandwidth is low?",
+    "options": [
+      "Large cumulative thread stacks (user plus unswappable kernel stacks), pids.max limits, and cache/TLB invalidations overwhelm memory and scheduling.",
+      "TCP only supports 16,384 open sockets total per physical machine.",
+      "Blocking sockets disable NIC checksum offloading on Linux.",
+      "pthread_create forces a full disk fsync on every spawn."
+    ],
+    "answer": 0,
+    "explanation": "Per-thread stack allocations, kernel task structures, cgroup pids ceilings, and L1/L2/TLB thrashing create the classic C10K bottleneck."
+  },
+  {
+    "question": "How do traditional synchronous thread-per-request web workers still serve tens of thousands of slow external clients safely?",
+    "options": [
+      "By increasing pthread stack size from 8 MiB to 64 MiB.",
+      "By disabling TCP Nagle's algorithm globally.",
+      "By running behind an event-driven L7 reverse proxy that handles slow idle client sockets and dispatches only ready requests to a small worker pool.",
+      "By polling blocking `read()` in 1 ms sleep intervals."
+    ],
+    "answer": 2,
+    "explanation": "A multiplexed reverse proxy terminates tens of thousands of slow client sockets asynchronously and passes complete requests to a bounded backend pool."
+  },
+  {
+    "question": "Which container error commonly surfaces before physical host RAM fills completely when a service opens an unbounded thread per incoming connection?",
+    "options": [
+      "ENOMEM from GPU page table overflow",
+      "EISDIR on accept()",
+      "ENFILE from CPU instruction prefetch",
+      "EAGAIN on pthread_create caused by hitting cgroup pids.max or kernel.threads-max"
+    ],
+    "answer": 3,
+    "explanation": "Container runtimes cap total tasks via pids.max, rejecting new thread creation with EAGAIN well before aggregate user memory hits OOM."
+  },
+  {
+    "question": "Suppose 10,000 idle connections awaken together during a synchronized reconnect storm on a thread-per-connection server. What dominates latency?",
+    "options": [
+      "Constant-time vDSO clock reads",
+      "Scheduler runqueue churn, cross-core wakeups, and L1/L2 cache eviction across thousands of cold stacks",
+      "Copy-on-write fork tearing of stdin descriptors",
+      "Read-only `.text` segment relocation"
+    ],
+    "answer": 1,
+    "explanation": "Mass wakeups across thousands of distinct kernel threads thrash CPU runqueues and replace warm cache lines with cold thread stack frames."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What happens if an unprivileged Ring 3 application thread tries to execute a privileged instruction altering MMU page tables directly?",
+    "options": [
+      "The CPU raises a hardware protection fault that the kernel catches to terminate the offending process (`SIGSEGV`), keeping the host safe",
+      "The runtime promotes the thread quietly to Ring 0 permanently",
+      "The instruction executes silently as a no-op",
+      "The CPU shifts execution into `.bss` zero-filled pages"
+    ],
+    "answer": 0,
+    "explanation": "CPU privilege bits block privileged opcodes in Ring 3 immediately in silicon, trapping into the kernel so buggy or hostile apps cannot corrupt host state."
+  },
+  {
+    "question": "Which shared-kernel property matters most when assessing security isolation between Docker containers on the same Linux VM?",
+    "options": [
+      "Every container boots its own private Ring 0 kernel automatically",
+      "Containers isolate user-space (`Ring 3`) namespaces and cgroups while still sharing one underlying host Ring 0 kernel",
+      "Containers execute completely without system calls",
+      "Containers allocate stack frames directly in CPU L1 instruction cache"
+    ],
+    "answer": 1,
+    "explanation": "Unlike virtual machines with guest kernels, containers share the single host kernel—making syscall surface reduction (seccomp) essential."
+  },
+  {
+    "question": "On a server where `mpstat` shows `15% user` and `75% sys` CPU usage during file logging, where is CPU time actually going?",
+    "options": [
+      "Running garbage collection inside `.text` pages",
+      "Waiting on idle sleep timers",
+      "Spending massive time inside Ring 0 kernel code handling frequent unbuffered syscall traps and data copies",
+      "Executing speculative JIT branches in user space"
+    ],
+    "answer": 2,
+    "explanation": "High `%sys` CPU indicates threads spend most CPU cycles inside kernel privilege handling traps, locks, and copies rather than user-space logic."
+  },
+  {
+    "question": "How does Linux **vDSO** eliminate Ring 3 -> Ring 0 transition costs for calls like `clock_gettime()`?",
+    "options": [
+      "By caching timestamps permanently at process compile time",
+      "By turning off hardware interrupts globally",
+      "By moving user code permanently into Ring 0",
+      "By mapping a read-only kernel-updated page directly into user address space so timestamps read safely in Ring 3 without trapping"
+    ],
+    "answer": 3,
+    "explanation": "Because reading synchronized clock counters from a read-only mapped kernel page risks zero state corruption, vDSO bypasses syscall traps completely."
+  },
+  {
+    "question": "Why must Ring 0 system handlers validate and copy pointer arguments (`copy_from_user`) from Ring 3 callers instead of trusting user addresses directly?",
+    "options": [
+      "A buggy or malicious user thread could pass kernel pointers or unmapped addresses to trick Ring 0 into leaking or overwriting privileged kernel RAM",
+      "CPU registers drop 32 bits during function calls",
+      "User pointers always use reverse byte ordering",
+      "Kernel memory ignores virtual addresses"
+    ],
+    "answer": 0,
+    "explanation": "Because Ring 0 has authority to dereference any address, kernel handlers must verify that every caller pointer lies safely inside valid user-space memory."
+  }
+]
