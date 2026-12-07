@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Ring Buffer",
+    "description": "A fixed-capacity contiguous FIFO queue whose head and tail indices wrap modulo buffer capacity without copying elements."
+  },
+  {
+    "term": "Modular Wrap-Around",
+    "description": "Advancing array indices back to zero upon reaching capacity using remainder arithmetic modulo buffer length."
+  },
+  {
+    "term": "Reject Policy",
+    "description": "A bounded queue overflow mode that preserves older buffered items and refuses incoming writes while counting drops."
+  },
+  {
+    "term": "Overwrite Policy",
+    "description": "A bounded queue overflow mode that replaces the oldest buffered element with the newest write and advances head alongside tail."
+  }
+]

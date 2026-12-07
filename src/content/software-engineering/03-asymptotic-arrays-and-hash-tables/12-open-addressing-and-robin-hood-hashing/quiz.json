@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does deleting a middle entry by setting its slot back to `EMPTY` corrupt an open-addressing linear probing table?",
+    "options": [
+      "It shrinks table capacity by 1 slot",
+      "Future lookups for keys placed past that slot stop at `EMPTY` prematurely and falsely report missing",
+      "It converts UTF-8 keys into ASCII",
+      "Hardware prefetchers halt across `EMPTY` slots"
+    ],
+    "answer": 1,
+    "explanation": "Probe searches treat `EMPTY` as proof that a key was never placed farther along the run; a deleted mid-chain slot must become a tombstone instead."
+  },
+  {
+    "question": "During a Robin Hood insertion, when does the probing entry swap with the slot's current occupant?",
+    "options": [
+      "When the slot's current `psl` is strictly greater than the probing entry's `dist`",
+      "Every time any key collides regardless of distance",
+      "Only when `tombstones` equals zero",
+      "When the slot's current occupant has a strictly smaller probe distance (`slot.psl < dist`) than the probing entry"
+    ],
+    "answer": 3,
+    "explanation": "Robin Hood steals slots from 'richer' entries (smaller `psl`) so no individual key drifts arbitrarily far from home."
+  },
+  {
+    "question": "Why can a failed lookup in a Robin Hood hash table stop early before hitting an `EMPTY` slot?",
+    "options": [
+      "Once the probe distance `dist` exceeds an occupied slot's `psl`, the sought key would already have displaced that slot during insertion if present",
+      "Because Robin Hood prohibits keys from wrapping past index 0",
+      "Because all missing keys hash to slot 0",
+      "Because tombstones automatically sort keys alphabetically"
+    ],
+    "answer": 0,
+    "explanation": "The Robin Hood invariant guarantees no resident at `dist` has `psl < dist` along a missing key's probe path unless the sought key was never inserted."
+  },
+  {
+    "question": "What advantage does open addressing with linear probing offer over linked-list separate chaining on modern CPUs?",
+    "options": [
+      "It never suffers collisions below 100% load",
+      "Adjacent probe steps stay packed inside the same contiguous 64-byte cache line rather than chasing heap pointers",
+      "It ignores tombstones during deletion completely",
+      "It requires zero rehashing at 99% load"
+    ],
+    "answer": 1,
+    "explanation": "Consecutive slots `(home + 0), (home + 1), ...` share cache lines loaded at `home`, avoiding DRAM pointer stalls."
+  },
+  {
+    "question": "What happens in an open-addressing table if insertions stop occurring while heavy deletes accumulate tombstones without rehashing?",
+    "options": [
+      "`maxProbeDistance` drops to zero automatically",
+      "Tombstones count as free capacity for reads so lookups finish in 1 probe",
+      "Lookups still must skip tombstones until hitting `EMPTY`, degrading search speed toward the tombstone run length",
+      "Tombstones are evicted into L3 cache"
+    ],
+    "answer": 2,
+    "explanation": "Even when live `size` is low, uncleaned tombstones prevent searches from stopping at `EMPTY`, keeping probe chains artificially long."
+  }
+]

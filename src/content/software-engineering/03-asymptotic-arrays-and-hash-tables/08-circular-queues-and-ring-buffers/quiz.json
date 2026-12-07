@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does implementing a FIFO queue via `array.shift()` degrade server throughput under large backlogs?",
+    "options": [
+      "It forces heap pointers out to disk",
+      "Removing index 0 shifts every remaining queued element left in memory, costing Theta(N) per dequeue",
+      "It turns modular wrap-around into exponential allocation",
+      "It doubles cache line alignment width"
+    ],
+    "answer": 1,
+    "explanation": "Shifting N - 1 elements backward on every dequeue makes M operations on a queued backlog scale quadratically instead of O(1)."
+  },
+  {
+    "question": "When a full `overwrite` ring buffer accepts a new value at `tail`, how must its cursors update?",
+    "options": [
+      "Advance only `tail` and increment `size` past `capacity`",
+      "Reset both `head` and `tail` to zero",
+      "Advance both `tail` and `head` modulo `capacity`, leaving `size` equal to `capacity`",
+      "Decrement `head` backward by one slot"
+    ],
+    "answer": 2,
+    "explanation": "Because `tail` overwrote the oldest element at `head`, `head` must also step forward to point to the second-oldest element."
+  },
+  {
+    "question": "In a `capacity = 4` ring buffer with `head = 3` and `size = 2`, which physical slots hold the FIFO elements?",
+    "options": [
+      "Slots 3 and 0 in order",
+      "Slots 2 and 3 in order",
+      "Slots 0 and 1 in order",
+      "Slots 3 and 2 in order"
+    ],
+    "answer": 0,
+    "explanation": "Starting at `head = 3`, the second element wraps modulo 4 to `(3 + 1) % 4 = 0`, giving FIFO order `[slot 3, slot 0]`."
+  },
+  {
+    "question": "Which queue overflow policy is best suited for an in-memory flight recorder keeping the latest 1,000 diagnostic spans without blocking producers?",
+    "options": [
+      "Unbounded dynamic allocation",
+      "`reject` tail-drop",
+      "Wait-until-empty busy spinlock",
+      "`overwrite` oldest-drop"
+    ],
+    "answer": 3,
+    "explanation": "Overwrite policy ensures bounded memory consumption while continuously replacing stale telemetry with the newest spans."
+  },
+  {
+    "question": "Why do many ring-buffer implementations track `size` explicitly in addition to `head` and `tail`?",
+    "options": [
+      "`head == tail` holds true both when completely empty and when completely full, so `size` disambiguates the two states without sacrificing a slot",
+      "CPUs forbid reading `head` and `tail` in the same instruction",
+      "`size` doubles cache-line associativity",
+      "Explicit `size` eliminates modular division on `tail`"
+    ],
+    "answer": 0,
+    "explanation": "Without `size` (or a free-running unwrapped counter), `head == tail` is ambiguous between 0 items and `capacity` items unless one slot stays empty."
+  }
+]

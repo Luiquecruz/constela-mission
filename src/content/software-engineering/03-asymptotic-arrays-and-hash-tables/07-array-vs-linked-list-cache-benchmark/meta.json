@@ -1,0 +1,17 @@
+{
+  "title": "Contiguous Array vs. Linked List Cache Simulation",
+  "summary": "Quantifying cache-line transfers, coalesced hits, AMAT, and effective memory speedup between unit-stride contiguous arrays and scattered linked-list nodes.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "Agner Fog: Microarchitecture and Memory Access Latency",
+      "url": "https://www.agner.org/optimize/"
+    }
+  ]
+}
