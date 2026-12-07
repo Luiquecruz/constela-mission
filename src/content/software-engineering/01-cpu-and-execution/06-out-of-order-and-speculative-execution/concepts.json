@@ -1,0 +1,26 @@
+[
+  {
+    "term": "Register renaming",
+    "description": "A hardware technique that maps architectural register names onto a larger pool of physical registers to eliminate false WAR and WAW name dependencies."
+  },
+  {
+    "term": "Reservation station",
+    "description": "A hardware queue that holds decoded instructions until their true source operands and an execution unit become available for out-of-order dispatch."
+  },
+  {
+    "term": "Reorder buffer (ROB)",
+    "description": "A circular hardware buffer that tracks in-flight instructions in program order so results commit sequentially and mispredicted or faulting paths can be squashed cleanly."
+  },
+  {
+    "term": "Precise exceptions",
+    "description": "The guarantee that when an instruction faults, all older instructions have committed and no younger instructions have altered architectural state."
+  },
+  {
+    "term": "Speculative execution",
+    "description": "Executing instructions ahead of unresolved branches or memory checks using predicted paths, committing results only if speculation proves valid."
+  },
+  {
+    "term": "Transient execution side channel",
+    "description": "An information leak in which rolled-back speculative instructions leave observable microarchitectural traces such as populated cache lines."
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "title": "CPU Boot, Registers and the Clock",
+  "summary": "How a processor initializes at the reset vector, uses the program counter, instruction register, instruction decoder, microcode, and ALU to execute instructions, and trades sustained clock speed for IPC, multicore scaling, and thermal stability.",
+  "level": "beginner",
+  "tags": ["theory", "core"],
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "Arm Developer Documentation",
+      "url": "https://developer.arm.com/documentation/"
+    },
+    {
+      "label": "Agner Fog: Software Optimization Resources",
+      "url": "https://www.agner.org/optimize/"
+    }
+  ]
+}

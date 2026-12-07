@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Immediately after a hardware reset pulse finishes, how does a CPU know where to fetch its first instruction?",
+    "options": [
+      "The operating system kernel pushes the main function onto the stack",
+      "Hardware reset initializes instruction-fetch state to begin at the architecture-defined reset vector",
+      "The instruction register scans RAM until it finds a valid ELF header",
+      "Microcode queries the network card for a boot image"
+    ],
+    "answer": 1,
+    "explanation": "Before any OS or software exists, reset circuitry clears flags and sets the architecture-defined initial fetch state (such as CS.BASE + EIP on x86 or RVBARADDR on AArch64) to reach firmware at the reset vector."
+  },
+  {
+    "question": "Which component inside a CPU core holds the binary encoding of the instruction currently being decoded?",
+    "options": [
+      "The arithmetic logic unit (ALU)",
+      "A general-purpose data register",
+      "The reset vector latch",
+      "The instruction register (IR)"
+    ],
+    "answer": 3,
+    "explanation": "The program counter holds the address of the instruction, while the instruction register holds the fetched instruction bytes themselves during decoding."
+  },
+  {
+    "question": "Core A runs at 3 GHz with an IPC of 2.5, and Core B runs at 4 GHz with an IPC of 1.5 on the same workload. Which retires more instructions per second?",
+    "options": [
+      "Core A, because 3 GHz x 2.5 equals 7,500,000,000 instructions per second versus 6,000,000,000 on Core B",
+      "Core B, because higher clock frequency always determines throughput",
+      "Both execute at the exact same rate because the ALU runs asynchronously",
+      "Core B, because IPC cannot exceed 1.0 on physical silicon"
+    ],
+    "answer": 0,
+    "explanation": "Instruction throughput equals clock frequency multiplied by IPC, so higher execution efficiency on Core A beats Core B despite the lower clock rate."
+  },
+  {
+    "question": "Why did processor manufacturers stop scaling single-core clock frequencies aggressively past the 4-5 GHz range?",
+    "options": [
+      "Crystal oscillators cannot oscillate faster than 5 GHz in any medium",
+      "Instruction sets ran out of opcodes for faster clocks",
+      "Power density and heat dissipation grew unsafely once operating voltage could no longer scale down",
+      "Operating systems enforce a hard 5 GHz limit in the scheduler"
+    ],
+    "answer": 2,
+    "explanation": "Once voltage scaling stalled, pushing frequency higher caused quadratic/linear power and heat spikes that exceeded practical cooling limits."
+  },
+  {
+    "question": "Why do cloud operators roll out CPU microcode updates across server fleets without swapping physical hardware?",
+    "options": [
+      "To double the size of general-purpose registers in RAM",
+      "To patch silicon errata and security vulnerabilities in how complex instructions decode into micro-operations",
+      "To replace the crystal oscillator frequency multiplier with a software timer",
+      "To eliminate the need for an operating system bootloader"
+    ],
+    "answer": 1,
+    "explanation": "Microcode sits inside on-die control storage and translates complex instructions into micro-ops, allowing vendors to fix decoding bugs via boot or OS updates."
+  },
+  {
+    "question": "A compute service's P99 latency doubles during afternoon peaks with no code deploy and normal request volume. Hardware metrics show core frequencies dropping from 3.4 GHz to 1.4 GHz. What is the likeliest cause?",
+    "options": [
+      "The program counter wrapped past 64 bits",
+      "The reset vector triggered repeatedly on every HTTP request",
+      "Thermal throttling reduced clock frequency to protect the silicon from overheating",
+      "The ALU switched from binary to decimal arithmetic"
+    ],
+    "answer": 2,
+    "explanation": "When chip temperature or power draw hits safe thresholds, hardware lowers clock frequency (thermal throttling), directly slowing CPU-bound execution."
+  }
+]

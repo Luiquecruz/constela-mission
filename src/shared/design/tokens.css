@@ -136,6 +136,11 @@
   --accent-rgb: 219 227 240;
 }
 
+[data-trail='software-engineering'] {
+  --accent: #ede4d2;
+  --accent-rgb: 237 228 210;
+}
+
 @theme {
   --color-void: #0a0f18;
   --color-panel: #121c2a;

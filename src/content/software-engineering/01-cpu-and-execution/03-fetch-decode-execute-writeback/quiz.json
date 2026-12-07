@@ -1,0 +1,68 @@
+[
+  {
+    "question": "During which stage of the instruction cycle does the CPU read the next instruction from memory using the Program Counter?",
+    "options": [
+      "Decode",
+      "Fetch",
+      "Execute",
+      "Writeback"
+    ],
+    "answer": 1,
+    "explanation": "The Fetch stage uses the Program Counter (PC) to read the next instruction from instruction memory into the Instruction Register (IR)."
+  },
+  {
+    "question": "Suppose `R0` holds `3` and the CPU executes `JZ R0, 7` at address `4`. What is the next value of `PC`?",
+    "options": [
+      "5, because `R0` is non-zero so the branch is not taken",
+      "7, because `JZ` always jumps to `target`",
+      "0, because `JZ` resets `PC` on failure",
+      "3, because `PC` is set to the value of `R0`"
+    ],
+    "answer": 0,
+    "explanation": "JZ only branches when its source register equals zero. Because R0 is 3, the branch is not taken and PC advances sequentially to 4 + 1 = 5."
+  },
+  {
+    "question": "Why does fixed-width instruction encoding (such as 32-bit ARM instructions) simplify the Decode stage compared to variable-width encoding?",
+    "options": [
+      "It eliminates the need for a Program Counter",
+      "It allows registers to hold floating-point values without IEEE-754",
+      "It guarantees every instruction executes with zero ALU latency",
+      "The opcode and register bits sit at fixed offsets, so instruction boundaries are known immediately"
+    ],
+    "answer": 3,
+    "explanation": "With fixed-width instructions, the decoder does not need to scan byte by byte to find where one instruction ends and the next begins."
+  },
+  {
+    "question": "A container compiled with AVX-512 instructions is deployed to an older host CPU without AVX-512 support. What happens when the core fetches those instructions?",
+    "options": [
+      "The decoder falls back to interpreting them as two 16-bit instructions",
+      "The ALU silently clamps the vectors to zero",
+      "The CPU raises an illegal-instruction fault (`SIGILL`) during Decode because the opcode is unrecognized",
+      "Writeback skips the registers and continues to `HALT`"
+    ],
+    "answer": 2,
+    "explanation": "When a CPU decoder encounters an unknown opcode or unsupported ISA extension, it raises an illegal-instruction fault so the OS terminates the process."
+  },
+  {
+    "question": "Why does an instruction cycle simulator enforce a `maxCycles` bound even when every instruction in the program is valid?",
+    "options": [
+      "To catch non-terminating loops created by backward branches whose exit condition is never satisfied",
+      "Because `HALT` instructions cannot stop a CPU simulator",
+      "To convert variable-width instructions into fixed-width instructions",
+      "Because registers overflow back to zero after ten cycles"
+    ],
+    "answer": 0,
+    "explanation": "Valid instructions such as ADD and JZ can still form an infinite loop if the tested register never reaches zero; a cycle limit prevents hangs."
+  },
+  {
+    "question": "In the four-stage model, which instructions skip modifying a general-purpose register during Writeback?",
+    "options": [
+      "Only `LOAD` instructions",
+      "`ADD` and `SUB` instructions",
+      "`JZ` and `HALT` instructions",
+      "Every instruction writes back to `R0`"
+    ],
+    "answer": 2,
+    "explanation": "LOAD, ADD, and SUB write a computed or immediate value to a destination register, whereas JZ updates PC and HALT stops execution."
+  }
+]

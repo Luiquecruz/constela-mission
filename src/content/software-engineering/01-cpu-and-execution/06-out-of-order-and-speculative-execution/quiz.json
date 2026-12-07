@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Which class of pipeline dependencies does hardware register renaming eliminate?",
+    "options": [
+      "Read-After-Write (RAW) true data dependencies",
+      "Write-After-Read (WAR) and Write-After-Write (WAW) false name dependencies",
+      "Control hazards on unpredictable indirect jumps",
+      "DRAM row-buffer refresh pauses"
+    ],
+    "answer": 1,
+    "explanation": "Register renaming assigns each write a distinct physical register, removing name collisions (WAR and WAW) while keeping true producer-consumer RAW dependencies intact."
+  },
+  {
+    "question": "Instruction 1 stalls on a DRAM cache miss, while instruction 4 is an independent integer addition whose inputs are ready. In an out-of-order core, when can instruction 4 become permanently visible in architectural registers?",
+    "options": [
+      "Immediately after instruction 4 finishes in the ALU",
+      "Before instruction 1 fetches from L1 cache",
+      "Only when the instruction decoder skips instruction 1",
+      "Only after instruction 1 and all older instructions retire from the Reorder Buffer in program order"
+    ],
+    "answer": 3,
+    "explanation": "Execution happens out of order via reservation stations, but the Reorder Buffer retires instructions strictly in program order to preserve sequential semantics."
+  },
+  {
+    "question": "Why are Spectre-class side channels possible even though the Reorder Buffer discards every mispredicted speculative instruction?",
+    "options": [
+      "Transient instructions can still load memory addresses into CPU caches whose presence is later detected via access-time measurements",
+      "The Reorder Buffer commits transient instructions to architectural registers during interrupts",
+      "Register renaming disables memory protection page tables",
+      "Two-bit branch predictors store plaintext secrets inside the ALU"
+    ],
+    "answer": 0,
+    "explanation": "Squashing transient instructions restores architectural state, not microarchitectural state like cache lines fetched during speculation, allowing timing attacks to infer secrets."
+  },
+  {
+    "question": "How does the Reorder Buffer preserve precise exceptions when an older instruction triggers a page fault while younger instructions have already finished computing?",
+    "options": [
+      "It commits the younger results first so no work is wasted",
+      "It disables interrupts until the younger instructions finish writing to disk",
+      "It flushes all younger ROB entries after the faulting instruction before jumping to the OS fault handler",
+      "It converts the page fault into a speculative branch prediction"
+    ],
+    "answer": 2,
+    "explanation": "Because the ROB tracks in-flight instructions and completion status in program order (while physical registers hold speculative values), any younger work is discarded cleanly when an older instruction faults."
+  },
+  {
+    "question": "Why does splitting a tight summation loop across four independent accumulator variables often improve CPU throughput on modern cores?",
+    "options": [
+      "It halves the number of bits in each integer",
+      "It removes serial RAW chains between iterations so the reservation stations can dispatch additions in parallel",
+      "It bypasses the instruction register and microcode decoder",
+      "It turns DRAM accesses into zero-latency operations"
+    ],
+    "answer": 1,
+    "explanation": "With a single accumulator, every addition depends on the previous one; four independent accumulators let the out-of-order scheduler keep multiple ALUs busy."
+  },
+  {
+    "question": "Why can enabling Spectre/speculative-execution kernel mitigations reduce throughput on syscall-heavy microservices?",
+    "options": [
+      "Mitigations reduce physical clock frequency to 1 GHz permanently",
+      "Mitigations disable all L1 instruction and data caches",
+      "Mitigations rewrite floating-point numbers into decimal strings",
+      "Barriers, retpolines, and predictor flushes restrict speculation and add cycles across privilege and branch boundaries"
+    ],
+    "answer": 3,
+    "explanation": "Hardware barriers and indirect-branch mitigations serialize or flush speculative state at trust boundaries, trading peak IPC/syscall speed for isolation."
+  }
+]
