@@ -1,0 +1,20 @@
+{
+  "title": "The Three Cs: Compulsory, Capacity, and Conflict Misses",
+  "summary": "How to classify cache misses into compulsory, capacity, conflict, and multicore coherence misses so fixes match the underlying hardware bottleneck.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "Agner Fog: Software Optimization Resources",
+      "url": "https://www.agner.org/optimize/"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Multicore Cache Coherence: The MESI Protocol",
+  "summary": "How Modified, Exclusive, Shared, and Invalid line states maintain single-writer coherence across private caches, why Exclusive upgrades stay silent, and how Shared writes trigger bus invalidations.",
+  "level": "advanced",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "Arm Developer Documentation",
+      "url": "https://developer.arm.com/documentation/"
+    },
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    }
+  ]
+}

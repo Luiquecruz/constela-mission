@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What does temporal locality predict about memory access patterns?",
+    "options": [
+      "Addresses at high physical numbers are accessed faster than low ones",
+      "A memory location accessed recently is likely to be accessed again soon",
+      "Neighboring bytes in RAM share the same virtual page permissions",
+      "Every cache write must immediately flush to DRAM"
+    ],
+    "answer": 1,
+    "explanation": "Temporal locality captures reuse in time: recently touched instructions or variables tend to be touched again shortly afterward."
+  },
+  {
+    "question": "Why does a full-sweep loop over an array slightly larger than L3 cause a sharp performance cliff under LRU?",
+    "options": [
+      "LRU disables hardware branch prediction when arrays grow",
+      "DRAM disables row buffers above 8 MiB",
+      "The end of each pass evicts the beginning of the array right before the next pass reads it again",
+      "The CPU lowers clock frequency when L3 fills"
+    ],
+    "answer": 2,
+    "explanation": "Under LRU, scanning N bytes through an M-byte cache (where N > M) pushes out the earliest lines before the loop wraps around, causing continuous misses."
+  },
+  {
+    "question": "How does loop tiling (cache blocking) fix capacity misses in matrix or multi-pass algorithms?",
+    "options": [
+      "It shrinks data types from 64 bits to 8 bits automatically",
+      "It moves heap allocations onto the call stack",
+      "It forces all threads onto a single CPU core",
+      "It processes small sub-blocks whose working set fits inside L1 or L2 until all reuse on that block completes"
+    ],
+    "answer": 3,
+    "explanation": "Loop tiling keeps each sub-block resident inside L1/L2 while all reads and writes on that tile finish, maximizing temporal reuse."
+  },
+  {
+    "question": "Which runtime pattern weakens temporal locality inside high-throughput request handlers?",
+    "options": [
+      "Reusing a pre-allocated small scratch buffer per worker thread",
+      "Allocating fresh temporary buffers on every step, pushing older hot lines out of L1/L2",
+      "Packing frequently checked flags together in one hot struct",
+      "Fusing two sequential passes over the same slice into one loop"
+    ],
+    "answer": 1,
+    "explanation": "Continuously allocating new buffers touches fresh cache lines and evicts warm data, whereas reusing a small scratch buffer keeps those lines resident."
+  },
+  {
+    "question": "Why might a rule engine's P99 latency jump suddenly after months of organic data growth without any code deploy?",
+    "options": [
+      "The active rule table grew past private L2 or shared L3 capacity, crossing a working-set cliff",
+      "Two's complement arithmetic stopped wrapping at 64 bits",
+      "CPU registers shrank over time",
+      "Compiler optimizations expire after a fixed uptime"
+    ],
+    "answer": 0,
+    "explanation": "Once the hot rule set exceeds L2 or L3 capacity, repeated lookups fall through to much slower cache layers or DRAM."
+  }
+]

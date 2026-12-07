@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why do hardware prefetchers typically stop prefetching across a 4 KiB virtual page boundary?",
+    "options": [
+      "Cache lines become 128 bytes across page boundaries",
+      "L2 caches only store one page at a time",
+      "Virtually contiguous pages are not guaranteed to be physically contiguous in DRAM or even mapped without a page fault",
+      "Prefetchers turn off whenever a loop uses 64-bit pointers"
+    ],
+    "answer": 2,
+    "explanation": "Hardware prefetchers cannot safely speculate across an untranslated page boundary without risking invalid physical translations or page faults."
+  },
+  {
+    "question": "Which workload pattern defeats hardware stride prefetchers and often benefits from batched software prefetching?",
+    "options": [
+      "Summing a contiguous array of 32-bit floats",
+      "Probing a large hash table or graph with independent random keys known ahead of time",
+      "Zeroing a contiguous memory buffer",
+      "Copying rows sequentially in row-major order"
+    ],
+    "answer": 1,
+    "explanation": "Random hash or graph lookups lack a constant address stride, so hardware cannot predict them, whereas software can prefetch a batch of upcoming keys."
+  },
+  {
+    "question": "What happens if software prefetch instructions are added to a tight sequential array scan?",
+    "options": [
+      "DRAM latency drops to zero cycles",
+      "They prevent all compulsory misses on cold arrays",
+      "They double L1d capacity",
+      "They typically add redundant instruction overhead because hardware stream prefetchers already predict sequential strides"
+    ],
+    "answer": 3,
+    "explanation": "Hardware stream prefetchers handle sequential arrays automatically, so extra software prefetch instructions consume fetch/decode slots needlessly."
+  },
+  {
+    "question": "What risk arises when software prefetch distance is set far too large (for example hundreds of iterations ahead)?",
+    "options": [
+      "Early prefetched lines fill and evict active lines (cache pollution) or get evicted before they are even read",
+      "The CPU halts out-of-order execution permanently",
+      "Integers overflow into floating-point registers",
+      "Store buffers flush synchronously on every load"
+    ],
+    "answer": 0,
+    "explanation": "Overly distant prefetches crowd out warm lines currently in use and may themselves be evicted before the loop reaches them."
+  },
+  {
+    "question": "What happens if a software prefetch hint targets an unmapped virtual address?",
+    "options": [
+      "The process crashes immediately with SIGSEGV",
+      "The hardware treats it as a non-faulting hint and silently drops it",
+      "The OS allocates a zeroed page automatically",
+      "All sibling cores invalidate their L1i caches"
+    ],
+    "answer": 1,
+    "explanation": "Software prefetch instructions are speculative hints and are architecturally defined not to raise page faults on invalid addresses."
+  }
+]

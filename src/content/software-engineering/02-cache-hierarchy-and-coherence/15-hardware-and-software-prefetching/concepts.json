@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Hardware Stream Prefetcher",
+    "description": "A CPU unit that detects sequential or constant-stride miss patterns and asynchronously fetches upcoming cache lines ahead of demand loads."
+  },
+  {
+    "term": "Software Prefetch Hint",
+    "description": "A non-blocking machine instruction emitted by software to initiate an asynchronous cache-line load for an address known before its actual use."
+  },
+  {
+    "term": "Page-Boundary Cutoff",
+    "description": "The hardware prefetcher constraint of halting speculative streams at 4 KiB virtual page limits because physical contiguity across pages is not guaranteed."
+  },
+  {
+    "term": "Cache Pollution",
+    "description": "Degradation of hit rates caused when prefetched or one-pass lines displace hotter active working-set lines before reuse."
+  },
+  {
+    "term": "Prefetch Distance",
+    "description": "How many loop iterations ahead a software prefetch requests an address so the DRAM transfer finishes right before consumption."
+  }
+]

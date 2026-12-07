@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Spatial Locality",
+    "description": "The access pattern property that referencing a memory address makes neighboring addresses likely to be referenced soon."
+  },
+  {
+    "term": "Pointer Chasing",
+    "description": "Sequential memory traversal through heap pointers where each load address depends on the previous dereference and resists spatial caching."
+  },
+  {
+    "term": "Hot/Cold Splitting",
+    "description": "Separating frequently accessed struct fields from bulky rarely read fields so more hot items fit inside each cache line."
+  },
+  {
+    "term": "Cache Line Amortization",
+    "description": "Spreading the latency cost of a single multi-byte cache-line fetch across multiple consecutive elements read from that line."
+  },
+  {
+    "term": "Heap Fragmentation",
+    "description": "Scattering of dynamically allocated objects across non-adjacent memory pages after mixed allocations and frees."
+  }
+]
