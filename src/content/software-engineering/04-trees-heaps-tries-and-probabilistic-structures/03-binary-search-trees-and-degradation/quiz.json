@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What happens when keys `[10, 20, 30, 40, 50]` are inserted sequentially into an unbalanced Binary Search Tree?",
+    "options": [
+      "The tree maintains logarithmic height via automatic swaps",
+      "Every key appends to the right child chain, producing a degenerate height-5 chain equivalent to a linked list",
+      "Keys alternate evenly between left and right subtrees",
+      "The tree converts into a contiguous min-heap"
+    ],
+    "answer": 1,
+    "explanation": "Each strictly larger key goes down the right pointer path, giving height `N` and Theta(N) search complexity."
+  },
+  {
+    "question": "Why are monotonic timestamps and auto-increment IDs dangerous for unbalanced BSTs in production services?",
+    "options": [
+      "Sequential arrivals guarantee worst-case O(N) tree height instead of the O(log N) expected under random key order",
+      "64-bit timestamps overflow BST comparison operators",
+      "CPUs forbid caching sorted pointer nodes in L2",
+      "In-order traversal reverses ascending keys"
+    ],
+    "answer": 0,
+    "explanation": "Sorted arrival order continuously extends one branch only, turning lookups, inserts, and recursive stack depth linear in N."
+  },
+  {
+    "question": "Beyond slow O(N) latency, what secondary failure can a degenerate 100,000-node BST cause under recursive traversal?",
+    "options": [
+      "False positive hash collisions",
+      "Ring buffer head wrap-around corruption",
+      "Fixed-buffer SIMD overflow",
+      "Stack overflow from allocating 100,000 nested activation frames along one skewed spine"
+    ],
+    "answer": 3,
+    "explanation": "Standard process call stacks cap at a few thousand or tens of thousands of frames, crashing deep recursive walks on skewed trees."
+  },
+  {
+    "question": "Which operation can a balanced BST support natively in O(log N + K) time that a standard hash table cannot?",
+    "options": [
+      "Single-key exact lookup",
+      "Inserting duplicate keys without collisions",
+      "Sorted range queries (`keys between low and high`) and ordered successor scans",
+      "Constant-time O(1) memory indexing without hashing"
+    ],
+    "answer": 2,
+    "explanation": "Because BSTs preserve total key order via left/right invariants, range scans walk adjacent keys directly without scanning the whole table."
+  },
+  {
+    "question": "If an unbalanced BST holds 64 keys with perfect balance versus complete right-skew degeneration, how do their worst-case lookup steps compare?",
+    "options": [
+      "Roughly 7 comparisons balanced vs. 64 comparisons skewed",
+      "Both require 64 comparisons regardless of shape",
+      "6 comparisons balanced vs. 12 comparisons skewed",
+      "1 comparison balanced vs. 8 comparisons skewed"
+    ],
+    "answer": 0,
+    "explanation": "A balanced 64-node binary tree has depth `~7`, whereas a degenerate linear chain forces `64` node inspections at the leaf."
+  }
+]

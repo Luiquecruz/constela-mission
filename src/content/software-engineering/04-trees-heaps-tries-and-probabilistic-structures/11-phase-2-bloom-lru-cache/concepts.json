@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Bloom-Guarded LRU Cache",
+    "description": "A multi-layer caching architecture combining an O(1) bounded LRU map for hot keys with a compact Bloom bitset to absorb missing-key traffic."
+  },
+  {
+    "term": "Cache Penetration",
+    "description": "A production overload condition where floods of requests for nonexistent keys miss the LRU cache and hammer the backing store directly."
+  },
+  {
+    "term": "Bloom Rejection",
+    "description": "An immediate negative response triggered when at least one double-hashed bit probe reads zero, proving the key does not exist in storage."
+  },
+  {
+    "term": "False-Positive Miss",
+    "description": "A wasted backing-store read triggered when hash collisions set every Bloom probe bit for an absent key, incrementing storeReads and falsePositives."
+  },
+  {
+    "term": "Write-Path Synchronization",
+    "description": "The requirement that every put updates the backing store, sets Bloom filter bits, and promotes the key in LRU to prevent post-eviction false negatives."
+  }
+]

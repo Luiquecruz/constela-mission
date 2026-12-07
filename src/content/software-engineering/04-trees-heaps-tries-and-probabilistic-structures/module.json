@@ -1,0 +1,4 @@
+{
+  "title": "Heaps, Balanced Trees, Tries, and Probabilistic Structures",
+  "description": "How array-backed binary heaps, self-balancing AVL and Red-Black trees, prefix and radix tries, Bloom filters, and Structure-of-Arrays layouts power schedulers, routers, and caches."
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "If `mightContain(key)` probes `k = 7` bit positions and finds six bits equal to `1` and one bit equal to `0`, what must it conclude?",
+    "options": [
+      "Return `true` because a majority of probe bits matched",
+      "Return `false` — the key was definitely never inserted into the filter",
+      "Re-probe with a larger seed",
+      "Clear all 7 bits to recover capacity"
+    ],
+    "answer": 1,
+    "explanation": "Adding a key always sets all `k` of its bits to `1`; therefore even a single `0` bit guarantees the key was never inserted."
+  },
+  {
+    "question": "Why does standard Bloom filtering not support deleting individual keys by resetting their `k` bit positions back to `0`?",
+    "options": [
+      "Other unrelated inserted keys may share some of those bits, so clearing them would introduce silent false negatives",
+      "Bitsets become read-only once created",
+      "Hash functions cannot reproduce the same `k` indices twice",
+      "Clearing bits turns false positives negative only on odd capacities"
+    ],
+    "answer": 0,
+    "explanation": "Zeroing shared bits can break membership checks for other live elements that hashed onto the same indices."
+  },
+  {
+    "question": "Approximately how many bits per expected element does an optimal Bloom filter allocate for a 1% (`p = 0.01`) false-positive target?",
+    "options": [
+      "64 bits per item",
+      "2 bits per item",
+      "About 9.6 bits per item (`~1.2 bytes`)",
+      "128 bits per item"
+    ],
+    "answer": 2,
+    "explanation": "From `-ln(0.01) / (ln(2)^2)`, targeting 1% false positives takes roughly `9.59` bits per item regardless of key string length."
+  },
+  {
+    "question": "Why does Kirsch-Mitzenmacher double hashing enforce `(h2 | 1)` (odd step size)?",
+    "options": [
+      "To turn 32-bit outputs into negative indices",
+      "To disable avalanche mixing",
+      "So `h2` is never `0` and stays coprime with power-of-two `bitCount` values, avoiding repeated probes on identical slots",
+      "To round bit counts down to multiples of 8"
+    ],
+    "answer": 2,
+    "explanation": "If `h2` were zero or shared large powers of two with `bitCount`, sequential probes `(h1 + i * h2) % bitCount` would collide onto the same bit."
+  },
+  {
+    "question": "What happens to a Bloom filter's error rate as `fillRatio` approaches `1.0` after inserting far more elements than `expectedItems`?",
+    "options": [
+      "False negatives appear for older entries",
+      "Estimated and actual false-positive rates approach `100%`, causing queries for absent keys to bypass the filter and hit backing storage",
+      "The bitset doubles its byte array automatically",
+      "Hash probes decrease to 1 per key"
+    ],
+    "answer": 1,
+    "explanation": "When almost every bit is `1`, almost every absent key finds all `k` bits set, turning the filter ineffective."
+  }
+]
