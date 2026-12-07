@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does separating compilers around a shared Intermediate Representation (IR) reduce engineering cost for M languages and N CPU targets?",
+    "options": [
+      "Optimizers and backends can be shared, requiring roughly M + N components instead of M x N custom compilers",
+      "IR removes the need for lexical analysis and AST parsing",
+      "CPU hardware executes text IR files natively without machine encoding",
+      "IR guarantees zero heap allocations in every user program"
+    ],
+    "answer": 0,
+    "explanation": "With a canonical IR, each language front-end lowers once to IR and each hardware back-end compiles IR to machine code, yielding M + N modularity."
+  },
+  {
+    "question": "A stack VM executes `PUSH 20`, `PUSH 5`, `SUB`, `HALT`. What value stays on top of the stack?",
+    "options": [
+      "-15",
+      "15",
+      "25",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "The top popped value (`5`) is the right-hand operand (`b`), and the earlier value beneath it (`20`) is `a`, so `a - b = 20 - 5 = 15`."
+  },
+  {
+    "question": "What is the main advantage of a 3-address register VM over a stack VM for compute-heavy arithmetic loops?",
+    "options": [
+      "Every opcode takes exactly zero operand bytes",
+      "Register VMs require no instruction pointer or jump bounds checks",
+      "Arithmetic reads and writes named registers directly, avoiding repeated PUSH, LOAD, and STORE dispatch steps",
+      "Register VMs never encounter infinite loops"
+    ],
+    "answer": 2,
+    "explanation": "Because instructions address registers directly (`ADD dst, src1, src2`), loops skip stack shuffling instructions and execute fewer dispatch steps."
+  },
+  {
+    "question": "Why must a production bytecode VM enforce a `maxSteps` execution counter on every invocation?",
+    "options": [
+      "To convert 32-bit integers into floating-point registers",
+      "To prune comments from AST nodes at runtime",
+      "To prevent stack subtraction underflows",
+      "To terminate infinite `JMP` / `JZ` loops deterministically instead of hanging host worker threads"
+    ],
+    "answer": 3,
+    "explanation": "Turing-complete jump instructions can branch backward forever; counting dispatch steps guarantees timely deterministic termination."
+  },
+  {
+    "question": "When a bytecode `STORE` instruction runs on an empty operand stack, what must a safe VM do?",
+    "options": [
+      "Reject execution with a stack underflow error",
+      "Silently read local slot 0 as the value",
+      "Push zero onto the stack and continue",
+      "Jump automatically to instruction index 0"
+    ],
+    "answer": 0,
+    "explanation": "Popping from an empty stack indicates malformed bytecode and must raise an explicit stack underflow error rather than reading garbage memory."
+  }
+]

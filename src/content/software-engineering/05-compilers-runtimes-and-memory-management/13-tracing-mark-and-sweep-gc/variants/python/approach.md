@@ -1,0 +1,1 @@
+Store objects in `dict[str, tuple[int, set[str]]]` alongside `roots: set[str]`, run an iterative `collections.deque` mark traversal using a per-cycle `marked` set checked prior to enqueueing, and delete unmarked entries cleanly.

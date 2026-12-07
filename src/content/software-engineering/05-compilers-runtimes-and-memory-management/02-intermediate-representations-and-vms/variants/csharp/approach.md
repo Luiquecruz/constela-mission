@@ -1,0 +1,1 @@
+Implement static fetch-decode-execute loops in `VirtualMachines` with `Stack<int>` / `int[]` state arrays, enforcing register/slot/jump validation, `left - right` operand ordering, and deterministic step limits.

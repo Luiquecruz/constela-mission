@@ -1,0 +1,17 @@
+{
+  "title": "Generational Garbage Collectors: Gen 0, Gen 1, and Tenured",
+  "summary": "Implementing a multi-generation collector with Gen 0/Gen 1 minor collections, age-based promotion into Gen 2 Tenured space, write-barrier remembered sets, and full major sweeps.",
+  "level": "advanced",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": ".NET Docs: Memory Generations (Gen 0, Gen 1, Gen 2)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals#generations"
+    },
+    {
+      "label": "V8 Blog: Orinoco Young Generation & Remembered Sets",
+      "url": "https://v8.dev/blog/trash-talk"
+    }
+  ]
+}

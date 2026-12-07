@@ -1,0 +1,1 @@
+Store active `StackFrame` records inside a `List<StackFrame>` alongside current `SP`, `FP`, `UsedBytes`, `PeakUsedBytes`, and `PeakDepth` state, enforcing atomic overflow validation before downward pointer subtraction.
