@@ -1,0 +1,18 @@
+[
+  {
+    "term": "User Mode (Ring 3)",
+    "description": "The unprivileged CPU execution level running application processes without direct access to kernel memory, page tables, or raw I/O hardware."
+  },
+  {
+    "term": "Kernel Mode (Ring 0)",
+    "description": "The fully privileged CPU execution level hosting the OS kernel, hardware interrupt handlers, scheduler, and physical memory mappings."
+  },
+  {
+    "term": "Privilege Boundary Trap",
+    "description": "The hardware-enforced control transfer required for unprivileged Ring 3 code to request privileged Ring 0 kernel services safely."
+  },
+  {
+    "term": "vDSO",
+    "description": "A read-only kernel-mapped virtual dynamic shared object exposing safe queries such as monotonic clocks directly in Ring 3 without syscall traps."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What distinguishes a **Reactor** event loop (`epoll`/`kqueue`) from a **Proactor** engine (Windows `IOCP` / Linux `io_uring`)?",
+    "options": [
+      "Reactor uses one OS thread per connection while Proactor requires one thread per CPU instruction.",
+      "Reactor notifies user space that an FD is ready so user space calls read/write; Proactor performs the transfer asynchronously in the kernel into a submitted buffer and posts completion.",
+      "Reactor only supports UDP datagrams while Proactor only supports TCP streams.",
+      "Proactor rejects non-blocking socket descriptors."
+    ],
+    "answer": 1,
+    "explanation": "Reactor notifies readiness before user space invokes read/write; Proactor executes I/O in the kernel and raises completion events after transfer."
+  },
+  {
+    "question": "Why does `libuv` (`Node.js`) rely on a bounded background thread pool (`UV_THREADPOOL_SIZE`) on Linux for `fs.readFile` despite using `epoll` for HTTP sockets?",
+    "options": [
+      "Because Linux `epoll` rejects regular filesystem files (`EPERM`), blocking disk calls execute on worker threads to avoid stalling the shared socket event loop.",
+      "Because TCP sockets require helper threads for Ethernet frame parsing.",
+      "Because `epoll_create` permits only two file descriptors per process.",
+      "Because V8 forbids string decoding inside the event-loop thread."
+    ],
+    "answer": 0,
+    "explanation": "epoll does not support readiness notification on regular disk files, so Reactor frameworks emulate async file I/O using worker-pool pread/pwrite."
+  },
+  {
+    "question": "How does Linux `io_uring` reduce Ring 3 to Ring 0 transition overhead under high-IOPS workloads?",
+    "options": [
+      "By disabling virtual memory page translation globally.",
+      "By rewriting application binaries into BIOS firmware.",
+      "Through lockless Submission Queue (SQ) and Completion Queue (CQ) ring buffers shared in memory, enabling batched submissions and completions.",
+      "By keeping CPUs permanently locked inside Ring 0."
+    ],
+    "answer": 2,
+    "explanation": "Shared SQ and CQ ring buffers allow user space and the kernel to exchange batches of requests and completions cleanly with minimal syscalls."
+  },
+  {
+    "question": "What happens to unrelated active HTTP sockets in a single-threaded Reactor loop when one callback calls `JSON.parse` on a 40 MiB payload synchronously?",
+    "options": [
+      "The kernel silently copies 40 MiB across sockets in parallel.",
+      "Linux `epoll` automatically spawns another JavaScript main thread.",
+      "The Reactor automatically drops TCP keep-alive connections safely.",
+      "The shared event-loop thread blocks for the duration of `JSON.parse`, starving `epoll_wait` and inflating latency across every active socket."
+    ],
+    "answer": 3,
+    "explanation": "Reactor callbacks run sequentially on the event-loop thread; any heavy synchronous CPU computation blocks subsequent I/O polling across all clients."
+  },
+  {
+    "question": "What resource exhaustion risk arises if an application registers excessive pinned DMA buffers or unthrottled Proactor submissions in `io_uring`?",
+    "options": [
+      "Running out of `RLIMIT_MEMLOCK` locked page quota or exhausting host RAM with in-flight kernel DMA buffers",
+      "Corrupting `stdout` descriptor `1` inside `/dev/null`",
+      "Triggering automatic `RLIMIT_NOFILE` expansion to zero",
+      "Converting `io_uring` back into `select()` bitmasks"
+    ],
+    "answer": 0,
+    "explanation": "Fixed registered I/O buffers lock physical pages against `RLIMIT_MEMLOCK`; unbounded concurrent submissions without backpressure risk memory exhaustion."
+  }
+]

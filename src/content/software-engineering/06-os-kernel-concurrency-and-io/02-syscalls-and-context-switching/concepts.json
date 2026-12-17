@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Mode Switch",
+    "description": "The privilege transition into Ring 0 and back to Ring 3 executed within the same thread during a non-blocking system call."
+  },
+  {
+    "term": "Context Switch",
+    "description": "The OS scheduler suspending one thread to run another, saving registers/stack state and incurring downstream TLB and cache refill penalties."
+  },
+  {
+    "term": "Syscall Batching",
+    "description": "Coalescing multiple small non-blocking operations inside a Ring 3 buffer so one kernel trap transfers the combined payload."
+  },
+  {
+    "term": "Cache Refill Penalty",
+    "description": "Cold L1d/L2/TLB miss latency suffered by a resumed thread after an interleaved context switch evicted its working set."
+  }
+]

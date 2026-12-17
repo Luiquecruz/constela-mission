@@ -1,0 +1,1 @@
+Maintain `lockOwner`, `heldLocks`, FIFO `waiters`, and `waitingOn` maps; walk single-outgoing wait-for paths from blocked threads to identify canonical rotated multi-hop deadlock cycles and hand off locks cleanly on release.

@@ -1,0 +1,18 @@
+[
+  {
+    "term": "OS Process",
+    "description": "An isolated OS execution unit backed by its own virtual address space, file descriptor table, and kernel task_struct."
+  },
+  {
+    "term": "Copy-on-Write Fork",
+    "description": "A virtual-memory optimization sharing parent physical RAM pages read-only across forked children until a write fault triggers copying only the modified 4 KiB page."
+  },
+  {
+    "term": "Zombie Process",
+    "description": "A terminated child whose exit status remains buffered inside kernel PID tables until its parent reaps it via waitpid."
+  },
+  {
+    "term": "Async-Signal-Safe Exec",
+    "description": "Calling execve immediately after forking from a multi-threaded parent without touching heap allocators or non-cloned mutexes."
+  }
+]

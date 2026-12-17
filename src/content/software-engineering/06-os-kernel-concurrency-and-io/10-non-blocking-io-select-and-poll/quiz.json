@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does POSIX `select()` fail dangerously in high-concurrency servers whose `ulimit -n` exceeds `1024`?",
+    "options": [
+      "`select()` disables TCP keep-alive timers globally.",
+      "`fd_set` uses a fixed compile-time bitmask (`FD_SETSIZE = 1024`), causing out-of-bounds memory corruption or errors for FD numbers >= 1024.",
+      "`select()` automatically converts all sockets back into blocking mode.",
+      "`select()` forces every connection onto its own dedicated OS thread."
+    ],
+    "answer": 1,
+    "explanation": "Fixed 1024-bit fd_set masks cannot safely index descriptors at or above FD 1024, risking stack corruption or runtime errors when limits rise."
+  },
+  {
+    "question": "Even when 99.9% of 25,000 sockets are completely idle, why does `poll()` burn significant Ring 0 CPU at high tick rates?",
+    "options": [
+      "`poll()` copies the full 25,000-element `pollfd` array into kernel space and linearly scans all 25,000 descriptors on every invocation.",
+      "`poll()` runs a background spinlock across every CPU core.",
+      "`poll()` opens a temporary disk file per descriptor.",
+      "`poll()` encrypts socket headers inside user space."
+    ],
+    "answer": 0,
+    "explanation": "Because poll() is stateless, user space passes the entire pollfd array across Ring 3 to Ring 0 and the kernel walks every entry O(N)."
+  },
+  {
+    "question": "If `poll()` reports a socket readable, why should the application still keep that socket configured with `O_NONBLOCK`?",
+    "options": [
+      "Because `O_NONBLOCK` disables OS context switches completely.",
+      "Because `poll()` rejects blocking sockets with EINVAL.",
+      "To prevent spurious wakeups, competing readers, or multi-chunk reads past buffered bytes from freezing the shared event-loop thread inside blocking `read()`.",
+      "So TCP segments bypass the kernel page cache."
+    ],
+    "answer": 2,
+    "explanation": "A socket marked readable can encounter spurious wakeups or be drained to empty across reads; O_NONBLOCK ensures EAGAIN returns immediately without stalling the loop."
+  },
+  {
+    "question": "What does a return value of `4096` from a non-blocking `write(fd, buf, 65536)` indicate?",
+    "options": [
+      "The connection experienced a fatal EPIPE error and closed",
+      "The remaining 61,440 bytes were dropped permanently by TCP",
+      "A spurious wakeup corrupted the socket ring buffer",
+      "The kernel socket send buffer had space for 4,096 bytes now, so user space must retain the remaining 61,440 bytes until writable again"
+    ],
+    "answer": 3,
+    "explanation": "Non-blocking writes perform partial transfers up to available kernel send-buffer capacity; the application must buffer the unsent tail and await writability."
+  },
+  {
+    "question": "Why must user space clone or rebuild `fd_set` bitmasks before every `select()` iteration?",
+    "options": [
+      "Because the kernel mutates the passed bitmasks in place to return only currently ready descriptors, wiping quiet FDs from subsequent iterations",
+      "Because glibc zeroes out heap pages after every syscall",
+      "Because TCP port numbers shift after every packet",
+      "Because `select()` automatically closes descriptors left set to zero"
+    ],
+    "answer": 0,
+    "explanation": "Unlike poll() which separates input events from output revents, select() overwrites readfds/writefds/exceptfds in place with ready bits on each return."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "title": "Event Loop Phases, Microtask Starvation, and Backpressure",
+  "summary": "Implementing ordered timers/io/check/close event loop phases, per-turn microtask starvation budgets, and two-threshold stream backpressure hysteresis.",
+  "level": "advanced",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Node.js Documentation: The Node.js Event Loop",
+      "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+    },
+    {
+      "label": "Node.js Documentation: Backpressuring in Streams",
+      "url": "https://nodejs.org/en/learn/modules/backpressuring-in-streams"
+    }
+  ]
+}

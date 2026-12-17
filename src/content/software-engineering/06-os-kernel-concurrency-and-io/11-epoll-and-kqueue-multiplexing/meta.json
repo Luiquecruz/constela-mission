@@ -1,0 +1,21 @@
+{
+  "title": "High-Scale Multiplexing: epoll and kqueue Mechanics",
+  "summary": "Implementing stateful epoll/kqueue readiness tracking, comparing level-triggered and edge-triggered notification modes, and quantifying O(K) vs. O(N) scan cost.",
+  "level": "advanced",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Programmer's Manual: epoll(7)",
+      "url": "https://man7.org/linux/man-pages/man7/epoll.7.html"
+    },
+    {
+      "label": "Linux Programmer's Manual: epoll_wait(2)",
+      "url": "https://man7.org/linux/man-pages/man2/epoll_wait.2.html"
+    },
+    {
+      "label": "FreeBSD Kernel Source: kern_event.c (kqueue)",
+      "url": "https://github.com/freebsd/freebsd-src/blob/main/sys/kern/kern_event.c"
+    }
+  ]
+}

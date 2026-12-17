@@ -1,0 +1,4 @@
+{
+  "title": "OS Kernel, Threads, Synchronization, and Multiplexed I/O",
+  "description": "How privilege rings, syscalls, processes, kernel threads, locks, deadlock prevention, file descriptors, epoll/kqueue multiplexing, event loops, and coroutines govern concurrent server throughput."
+}

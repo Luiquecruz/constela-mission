@@ -1,0 +1,17 @@
+{
+  "title": "OS Processes, Copy-on-Write Fork, and Isolation",
+  "summary": "Understanding Linux task_struct process descriptors, isolated virtual address spaces, Copy-on-Write fork semantics, zombie reaping, and IPC trade-offs.",
+  "level": "beginner",
+  "tags": ["theory", "core", "architecture"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Programmer's Manual: fork(2) and Copy-on-Write",
+      "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+    },
+    {
+      "label": "Linux Kernel Documentation: Process Control Block & Namespaces",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+    }
+  ]
+}

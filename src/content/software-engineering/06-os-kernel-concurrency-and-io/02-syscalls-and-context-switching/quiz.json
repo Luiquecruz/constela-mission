@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does issuing 500 individual 32-byte `write()` syscalls hurt throughput compared to flushing one 16,000-byte batch?",
+    "options": [
+      "500 separate traps pay 500× fixed Ring 3 <-> Ring 0 mode-switch overhead even though total copied byte volume is unchanged",
+      "Kernel memory refuses writes smaller than 4 KiB",
+      "Batching turns off CPU memory alignment permanently",
+      "Single large writes bypass virtual memory translation"
+    ],
+    "answer": 0,
+    "explanation": "Coalescing amortizes fixed syscall entry/exit register saving and kernel validation overhead across 500 payloads in one trip."
+  },
+  {
+    "question": "Which cost is paid during a blocking **context switch** that a fast non-blocking **mode switch** avoids?",
+    "options": [
+      "Validating user buffer pointers",
+      "Scheduler thread swap overhead plus cold L1/L2/TLB cache refill misses when the original thread resumes later",
+      "Incrementing the syscall return value register",
+      "Mapping `.text` read-only permissions"
+    ],
+    "answer": 1,
+    "explanation": "When another thread runs in between, it overwrites CPU cache lines and TLB slots, forcing expensive cache misses when the blocked thread wakes up."
+  },
+  {
+    "question": "A user-space batching engine accumulates 3 small non-blocking writes (`300` bytes) and encounters EOF. What critical step must run next?",
+    "options": [
+      "Drop the 300 bytes because they never hit `batchBufferBytes`",
+      "Charge a context switch penalty for partial data",
+      "Flush the trailing partial batch (`300` bytes) via one final syscall so no buffered writes are lost",
+      "Split the 300 bytes back into 3 individual syscalls"
+    ],
+    "answer": 2,
+    "explanation": "Failing to flush trailing partial batches leaves tail data stuck inside Ring 3 memory permanently upon stream end."
+  },
+  {
+    "question": "Suppose `batchBufferBytes = 100`, `bufferedBytes = 70`, and a new non-blocking request of `50` bytes arrives. What should happen?",
+    "options": [
+      "Discard the `70` bytes to make room for `50` bytes",
+      "Compress the bytes into `50` total bytes",
+      "Fail with a buffer overflow exception",
+      "Flush the existing `70`-byte batch first, then buffer the `50`-byte request cleanly"
+    ],
+    "answer": 3,
+    "explanation": "Flushing before overflowing capacity guarantees no single syscall exceeds `batchBufferBytes` while keeping sequential write order intact."
+  },
+  {
+    "question": "When a blocking request (`forcesContextSwitch = true`) arrives while `bufferedBytes > 0`, why flush pending writes first?",
+    "options": [
+      "To preserve FIFO write ordering and ensure prior writes reach the kernel before blocking execution begins",
+      "To bypass `perByteCopyNs` on the blocking request",
+      "To reduce `maxPendingOps` to zero permanently",
+      "To prevent `.bss` pages from zeroing"
+    ],
+    "answer": 0,
+    "explanation": "Flushing prior buffered data before executing a synchronous blocking operation maintains strict causal ordering across the combined stream."
+  }
+]

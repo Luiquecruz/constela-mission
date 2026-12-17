@@ -1,0 +1,17 @@
+{
+  "title": "Kernel Threads, Shared Address Space, and CFS Scheduling",
+  "summary": "Understanding OS kernel threads, shared process memory vs. private registers and stacks, preemptive scheduling time slices, and virtual runtime fairness in Linux CFS.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Linux Kernel Documentation: Completely Fair Scheduler (CFS) Design",
+      "url": "https://docs.kernel.org/scheduler/sched-design-CFS.html"
+    },
+    {
+      "label": "Linux Programmer's Manual: pthreads(7) Thread Overview",
+      "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+    }
+  ]
+}
