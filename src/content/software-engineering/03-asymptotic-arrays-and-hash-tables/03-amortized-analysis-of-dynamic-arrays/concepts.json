@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Amortized Cost",
+    "description": "The average cost per operation guaranteed over any worst-case sequence of operations, even when isolated steps are expensive."
+  },
+  {
+    "term": "Geometric Growth",
+    "description": "Multiplying backing-buffer capacity by a factor greater than one on overflow so reallocations become exponentially rarer."
+  },
+  {
+    "term": "Accounting Method",
+    "description": "An amortized proof technique that prepays rare expensive operations using surplus credits accumulated during cheap steps."
+  },
+  {
+    "term": "Worst-Case Append Spike",
+    "description": "The maximum single-step write cost incurred when an insertion triggers allocation and copying of all existing elements."
+  }
+]

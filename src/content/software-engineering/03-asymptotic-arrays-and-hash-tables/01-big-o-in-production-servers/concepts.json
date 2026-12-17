@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Big O Notation",
+    "description": "An asymptotic upper bound describing how an algorithm's time or space requirements grow as input size approaches infinity."
+  },
+  {
+    "term": "Quadratic Latency Cliff",
+    "description": "A sudden service timeout breakdown caused when an algorithm with nested linear passes scales with the square of payload size."
+  },
+  {
+    "term": "Constant Factor",
+    "description": "Hardware and runtime per-operation overhead, such as cache misses or hashing cost, omitted from asymptotic Big O expressions."
+  },
+  {
+    "term": "Logarithmic Scaling",
+    "description": "An algorithmic growth pattern where each step eliminates a fixed fraction of the remaining search space."
+  }
+]

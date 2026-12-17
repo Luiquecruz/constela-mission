@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A bucket already holds two distinct keys (`k1`, `k2`). How many key comparisons does inserting a brand-new colliding key `k3` perform before appending?",
+    "options": [
+      "0 comparisons",
+      "1 comparison",
+      "2 comparisons (checking both existing entries to confirm `k3` is absent)",
+      "3 comparisons"
+    ],
+    "answer": 2,
+    "explanation": "Before appending a new key, `set` scans existing entries in that bucket to avoid inserting a duplicate, touching 2 entries."
+  },
+  {
+    "question": "What happens if `set(key, newValue)` appends to the bucket chain without scanning for an existing `key` first?",
+    "options": [
+      "Duplicate entries accumulate for the same key, inflating `size` and causing stale lookups or partial deletes",
+      "The bucket automatically converts into an AVL tree",
+      "FNV-1a hashes turn into zero",
+      "Load factor drops below zero"
+    ],
+    "answer": 0,
+    "explanation": "A map must hold at most one active entry per key; skipping duplicate detection corrupts `size` and leaves stale entries behind after `delete`."
+  },
+  {
+    "question": "With 2,000 uniformly hashed unique keys across 1,000 chained buckets, what is the expected load factor and average chain depth?",
+    "options": [
+      "0.5",
+      "1.0",
+      "4.0",
+      "2.0"
+    ],
+    "answer": 3,
+    "explanation": "Load factor equals `size / bucketCount = 2,000 / 1,000 = 2.0`, so chains average two entries each under uniform hashing."
+  },
+  {
+    "question": "Why does separate chaining still accept insertions above `loadFactor = 1.0` without throwing capacity errors?",
+    "options": [
+      "Because hash functions adjust outputs to never collide above 1.0",
+      "Because each bucket chain can hold multiple entries rather than limiting each table slot to a single occupant",
+      "Because CPU caches resize L1d sets dynamically",
+      "Because keys compress into 1-byte tags"
+    ],
+    "answer": 1,
+    "explanation": "Chained buckets grow beyond one entry per slot, degrading speed smoothly instead of filling a fixed-slot array completely."
+  },
+  {
+    "question": "Why is tracking `maxChainLength` valuable alongside average `loadFactor` in telemetry?",
+    "options": [
+      "Average `loadFactor` ignores localized skew, whereas `maxChainLength` exposes the worst individual bucket stall",
+      "`maxChainLength` measures total DRAM bytes",
+      "`loadFactor` only counts deleted tombstones",
+      "CPUs pause execution whenever `maxChainLength` is odd"
+    ],
+    "answer": 0,
+    "explanation": "A single skewed bucket holding 500 items barely changes global `loadFactor` across 10,000 buckets yet hurts lookups hitting that bucket."
+  }
+]

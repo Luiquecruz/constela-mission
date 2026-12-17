@@ -1,0 +1,57 @@
+[
+  {
+    "question": "An API handler contains a hidden O(N^2) nested scan that finishes in 1 ms for 1,000 items. Roughly how much CPU time will 10,000 items consume?",
+    "options": [
+      "10 ms, scaling proportionally with input size",
+      "20 ms, because of logarithm overhead",
+      "100 ms, because a 10x input growth multiplies quadratic work by 100x",
+      "1,000 ms, because every array triggers garbage collection"
+    ],
+    "answer": 2,
+    "explanation": "In O(N^2) scaling, multiplying input size N by 10 scales total operations by 10^2 = 100, lifting 1 ms work to roughly 100 ms."
+  },
+  {
+    "question": "Why does calling array search helpers inside an outer loop over another array create an O(N * M) bottleneck?",
+    "options": [
+      "Every search helper performs an unindexed linear scan from index 0 on each outer iteration",
+      "Array lookups flush L1d caches on every element read",
+      "Loops force single-byte memory reads across the system bus",
+      "Hash sets automatically downgrade to linear scans above 100 keys"
+    ],
+    "answer": 0,
+    "explanation": "Scanning M elements repeatedly for each of N outer records multiplies N by M instead of indexing the lookup keys once in O(M + N)."
+  },
+  {
+    "question": "When can an O(N) linear scan outperform an O(1) hash lookup in wall-clock nanoseconds?",
+    "options": [
+      "When N exceeds 1,000,000 records stored on disk",
+      "When comparing two distributed databases over TCP",
+      "When the system clock ticks slower than DRAM refresh cycles",
+      "When N is very small and fits in one or two contiguous L1d cache lines with zero hashing or pointer hops"
+    ],
+    "answer": 3,
+    "explanation": "On tiny contiguous arrays, hardware sequential reads hit inside one 64-byte line with smaller constant overhead than computing hashes and dereferencing buckets."
+  },
+  {
+    "question": "Why do staging tests rarely catch quadratic performance bugs before production deployment?",
+    "options": [
+      "Compilers strip nested loops during release builds",
+      "Test fixtures usually use small synthetic datasets where N^2 operations still stay well below request timeouts",
+      "Staging CPUs run at higher clock frequencies than production servers",
+      "Big O bounds only apply when multiple threads share memory"
+    ],
+    "answer": 1,
+    "explanation": "With small synthetic inputs like 20 items, 20^2 = 400 steps finishes instantaneously and hides the steep scaling curve triggered by large tenants."
+  },
+  {
+    "question": "What is the standard complexity fix for matching records between two unsorted arrays of lengths N and M?",
+    "options": [
+      "Index the smaller array into a hash set in one pass, reducing total matching work to O(N + M)",
+      "Switch from 64-bit to 32-bit loop counters inside both nested loops",
+      "Convert both contiguous arrays into doubly linked lists",
+      "Run the inner scan in reverse order from tail to head"
+    ],
+    "answer": 0,
+    "explanation": "Building a hash set over one collection allows O(1) expected membership checks during a single linear pass over the other collection."
+  }
+]

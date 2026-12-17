@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Open Addressing",
+    "description": "A hash table collision strategy storing all key-value entries directly inside a flat array using deterministic slot probe sequences."
+  },
+  {
+    "term": "Tombstone Marker",
+    "description": "A special deleted-slot marker telling lookups to keep probing past the slot while allowing future insertions to reuse it."
+  },
+  {
+    "term": "Probe Sequence Length",
+    "description": "The modular slot distance between a key's ideal home bucket and the physical slot it currently occupies."
+  },
+  {
+    "term": "Robin Hood Hashing",
+    "description": "An open-addressing variant that swaps a probing key with a luckier closer-to-home key to equalize probe distances."
+  }
+]

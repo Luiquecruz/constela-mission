@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What happens when a hash table maps signed 32-bit hashes directly with `% bucketCount`?",
+    "options": [
+      "Keys always map evenly across all buckets",
+      "Hashes with bit 31 set evaluate as negative integers, yielding negative bucket indices that crash or corrupt lookups",
+      "CPU caches automatically convert negative indices into zero",
+      "Bucket count doubles dynamically on every miss"
+    ],
+    "answer": 1,
+    "explanation": "Roughly half of uniform 32-bit hashes have the sign bit set; without unsigned normalization (`>>> 0` or `& 0xFFFFFFFF`), remainder yields negative indices."
+  },
+  {
+    "question": "Why does standard 64-bit floating-point multiplication corrupt 32-bit FNV-1a hashes in untyped numeric expressions?",
+    "options": [
+      "Multiplying two 32-bit numbers can reach 64 bits and exceed 53-bit significand precision, rounding off critical low hash bits",
+      "Floats forbid XOR operations",
+      "Prime constants exceed IEEE 754 exponent range",
+      "Floating-point units disable L1d caching"
+    ],
+    "answer": 0,
+    "explanation": "Two 32-bit operands produce up to 64-bit products; rounding beyond 2^53 drops exact low-order bits needed for modulo wrapping."
+  },
+  {
+    "question": "What does the Murmur3 `fmix32` avalanche finalizer accomplish after a byte loop?",
+    "options": [
+      "It encrypts keys with a hardware AES key",
+      "It guarantees cryptographic preimage resistance",
+      "It mixes high and low bits through alternating XOR-shifts and odd multipliers so related keys disperse uniformly",
+      "It shrinks 64-byte cache lines down to 32 bytes"
+    ],
+    "answer": 2,
+    "explanation": "Finalizing rounds spread single-bit differences across all 32 bits so small power-of-two bucket masks do not cluster sequential keys."
+  },
+  {
+    "question": "Why must cross-language services convert strings to UTF-8 bytes explicitly before computing FNV-1a?",
+    "options": [
+      "UTF-8 turns all letters into lowercase ASCII",
+      "UTF-8 ignores spaces and punctuation",
+      "Non-ASCII code points produce identical bit-for-bit byte sequences regardless of host UTF-16 or UCS-4 string internals",
+      "UTF-8 runs inside DRAM controllers directly"
+    ],
+    "answer": 2,
+    "explanation": "Runtimes differ in internal string encoding, whereas UTF-8 bytes yield identical inputs and identical hashes everywhere."
+  },
+  {
+    "question": "Why should fast non-cryptographic hashes like FNV-1a or xxHash NOT be used for password storage or untrusted external tokens?",
+    "options": [
+      "They only work on ASCII digits",
+      "They collide deterministically in constant time",
+      "They use more memory than SHA-256",
+      "Their speed and invertibility/algebraic simplicity make brute-force guessing and deliberate collision crafting trivial"
+    ],
+    "answer": 3,
+    "explanation": "Non-cryptographic hashes prioritize nanoseconds-per-byte throughput and make zero cryptographic hardness guarantees against attackers."
+  }
+]

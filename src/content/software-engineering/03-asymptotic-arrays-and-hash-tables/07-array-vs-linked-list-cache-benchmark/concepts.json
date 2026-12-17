@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Unit-Stride Access",
+    "description": "Sequential memory addressing where consecutive reads advance by one fixed element width without skipping cache lines."
+  },
+  {
+    "term": "Cache-Line Transfer",
+    "description": "A streaming memory fetch triggered whenever a read resolves to a different aligned cache line than the immediately preceding access."
+  },
+  {
+    "term": "Effective Memory Speedup",
+    "description": "The ratio of scattered linked-list total memory latency to contiguous array total memory latency over identical logical item counts."
+  },
+  {
+    "term": "Bandwidth Amortization",
+    "description": "Spreading a single high-latency DRAM line fetch across multiple useful sequential elements packed inside the same 64-byte block."
+  }
+]

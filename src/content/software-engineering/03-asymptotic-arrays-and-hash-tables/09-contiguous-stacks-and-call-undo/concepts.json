@@ -1,0 +1,18 @@
+[
+  {
+    "term": "LIFO Stack",
+    "description": "A contiguous last-in, first-out collection supporting O(1) push and pop strictly at one active end."
+  },
+  {
+    "term": "Dual-Stack History",
+    "description": "An undo/redo state model pairing an applied-command stack with a reverted-command stack cleared upon new mutations."
+  },
+  {
+    "term": "Redo Branch Invalidation",
+    "description": "Clearing accumulated redo frames whenever a fresh mutation creates a new timeline branch after an undo."
+  },
+  {
+    "term": "Max Nesting Depth",
+    "description": "The peak simultaneous height reached by a parser or undo stack, used to bound memory and prevent stack exhaustion."
+  }
+]
