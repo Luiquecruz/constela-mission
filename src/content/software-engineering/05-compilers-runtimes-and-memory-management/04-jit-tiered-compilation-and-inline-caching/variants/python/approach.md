@@ -1,0 +1,1 @@
+Iterate through `events`, updating the inline cache `set[str]` first (transitions `"uninitialized" -> "monomorphic" -> "polymorphic" -> "megamorphic"`) and then updating JIT tier, hotness, and deoptimization bailouts.

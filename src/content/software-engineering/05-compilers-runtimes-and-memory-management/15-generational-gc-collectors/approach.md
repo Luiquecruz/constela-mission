@@ -1,0 +1,1 @@
+Maintain per-object `gen` (`0 | 1 | 2`), `age`, `sizeBytes`, and `outgoing: Set<string>`, plus a remembered set of `from -> to` Gen 2-to-young edges maintained on `addReference`, `removeReference`, and promotions.

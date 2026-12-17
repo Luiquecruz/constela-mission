@@ -1,0 +1,17 @@
+{
+  "title": "Intermediate Representations and Stack vs. Register VMs",
+  "summary": "Comparing AST lowering into linear Intermediate Representations and benchmarking instruction count and operand traffic across stack-based and register-based virtual machines.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "CPython Disassembler and Stack Bytecode Reference",
+      "url": "https://docs.python.org/3/library/dis.html"
+    },
+    {
+      "label": "ACM Digital Library: Virtual Machine Showdown (Stack vs. Register)",
+      "url": "https://dl.acm.org/doi/10.1145/1328195.1328197"
+    }
+  ]
+}

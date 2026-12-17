@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Stack Pointer",
+    "description": "A CPU register tracking the lowest currently allocated address of the active thread's downward-growing call stack."
+  },
+  {
+    "term": "Frame Pointer",
+    "description": "A stable CPU register anchoring the entry of the current activation frame so parameters and local variables resolve at fixed offsets."
+  },
+  {
+    "term": "Stack Alignment",
+    "description": "Rounding each allocated stack frame upward to a multiple of alignmentBytes (typically 16 bytes) to satisfy ABI and SIMD instruction requirements."
+  },
+  {
+    "term": "Saved Frame Chain",
+    "description": "The linked sequence formed by storing each caller's previous Frame Pointer inside the callee's frame header for O(depth) stack unwinding."
+  }
+]

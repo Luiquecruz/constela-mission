@@ -1,0 +1,1 @@
+Manage a sorted `List` of `(int Offset, int Size)` free intervals plus a `Dictionary<int, ...>` of live blocks inside `HeapAllocator`, avoiding LINQ allocations and supporting first-fit, best-fit, and bidirectional coalescing.

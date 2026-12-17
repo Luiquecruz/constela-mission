@@ -1,0 +1,18 @@
+[
+  {
+    "term": "Intermediate Representation",
+    "description": "A language- and hardware-neutral linear or graph encoding of program semantics bridging front-end ASTs and back-end execution engines."
+  },
+  {
+    "term": "Stack Virtual Machine",
+    "description": "A bytecode execution engine where operators implicitly pop inputs from and push results onto a LIFO operand stack."
+  },
+  {
+    "term": "Register Virtual Machine",
+    "description": "A bytecode execution engine whose instructions encode explicit virtual source and destination register indexes to cut intermediate push/pop dispatch."
+  },
+  {
+    "term": "Execution Step Budget",
+    "description": "A strict upper bound on interpreted VM instruction steps preventing infinite jump loops from starving host threads."
+  }
+]

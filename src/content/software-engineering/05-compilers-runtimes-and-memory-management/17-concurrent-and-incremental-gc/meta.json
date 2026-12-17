@@ -1,0 +1,17 @@
+{
+  "title": "Concurrent and Incremental Garbage Collection",
+  "summary": "Understanding tri-color incremental and concurrent collectors, SATB vs. Dijkstra write barriers, read barriers, floating garbage, and low-pause collectors like ZGC and Go GC.",
+  "level": "advanced",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "V8 Blog: Concurrent Marking Without Pausing JavaScript",
+      "url": "https://v8.dev/blog/concurrent-marking"
+    },
+    {
+      "label": "Go Runtime Guide to the Garbage Collector",
+      "url": "https://github.com/golang/go"
+    }
+  ]
+}

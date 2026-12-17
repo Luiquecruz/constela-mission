@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Why does a concurrent mark collector require a tri-color write barrier when application threads mutate references mid-trace?",
+    "options": [
+      "Without a barrier, writing a White object under an already-Black parent while dropping its old Grey reference hides a live object from marking",
+      "Write barriers replace `.text` executable page tables completely",
+      "Write barriers convert reference cycles into stack integers",
+      "Write barriers keep CPU caches disabled during GC"
+    ],
+    "answer": 0,
+    "explanation": "A write barrier guarantees either the new child gets shaded Grey (insertion) or the deleted edge preserves the old child (SATB) so live White targets cannot vanish."
+  },
+  {
+    "question": "What does a Snapshot-at-the-Beginning (SATB) deletion barrier do right before `parent.child = newVal` overwrites an old reference `oldTarget`?",
+    "options": [
+      "Deletes `parent` unconditionally",
+      "Shades `oldTarget` Grey so everything reachable when the GC snapshot started remains preserved cleanly",
+      "Halts every thread for a 500 ms Stop-the-World compaction",
+      "Clears all global variables in `.bss`"
+    ],
+    "answer": 1,
+    "explanation": "Recording overwritten targets preserves the logical object graph existing at mark start, ensuring safe completeness at the cost of tiny floating garbage."
+  },
+  {
+    "question": "What triggers a **concurrent mode failure (allocation stall)** in a concurrent GC service?",
+    "options": [
+      "Zero allocations happening for 10 seconds",
+      "Stack pointers growing downward smoothly",
+      "Mutators allocating memory faster than background collector threads finish reclaiming space, exhausting free headroom mid-cycle",
+      "Having only monomorphic inline caches"
+    ],
+    "answer": 2,
+    "explanation": "Concurrent collection trades tight memory density for low pauses; starving headroom leaves no spare pages while background tracing is still mid-flight."
+  },
+  {
+    "question": "Why is **floating garbage** produced by concurrent SATB marking completely safe?",
+    "options": [
+      "Floating garbage resides exclusively inside read-only `.rodata`",
+      "The operating system overwrites it with `.bss` zeros instantly",
+      "Floating garbage executes faster than live objects",
+      "Dead objects missed solely because they died mid-cycle cannot corrupt live pointers and are reclaimed cleanly on the very next cycle"
+    ],
+    "answer": 3,
+    "explanation": "Temporarily keeping a dead object one extra cycle risks zero correctness bugs; missing a *live* object would corrupt memory."
+  },
+  {
+    "question": "How does **incremental marking** differ from fully **concurrent marking** on a single-threaded runtime loop?",
+    "options": [
+      "Incremental marking breaks tracing into many sub-millisecond STW slices interleaved with app turns on one thread, whereas concurrent marking runs on parallel cores simultaneously",
+      "Incremental marking forbids heap allocations above 64 bytes",
+      "Concurrent marking runs only at compile time",
+      "Incremental marking uses reference counting instead of reachability"
+    ],
+    "answer": 0,
+    "explanation": "Single-threaded hosts spread small trace slices across idle gaps incrementally, while multi-core hosts run dedicated GC worker threads concurrently."
+  }
+]

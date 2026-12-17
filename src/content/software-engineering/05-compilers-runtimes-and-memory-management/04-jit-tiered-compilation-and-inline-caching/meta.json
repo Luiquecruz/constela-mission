@@ -1,0 +1,17 @@
+{
+  "title": "JIT Tiered Compilation and Inline Caching",
+  "summary": "Modeling tiered JIT warm-up from interpreter to baseline and optimizing compilers alongside monomorphic, polymorphic, and megamorphic inline caching state transitions.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "V8 Blog: Sparkplug and Maglev Tiered Compilers",
+      "url": "https://v8.dev/blog/sparkplug"
+    },
+    {
+      "label": "V8 Docs: What is an Inline Cache (IC)?",
+      "url": "https://v8.dev/blog/fast-properties"
+    }
+  ]
+}

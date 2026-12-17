@@ -1,0 +1,17 @@
+{
+  "title": "Managed Memory Leaks: Accidental Live Retention",
+  "summary": "Diagnosing production memory leaks in garbage-collected languages caused by unbounded caches, forgotten event subscriptions, closures capturing outer scopes, and static collections.",
+  "level": "intermediate",
+  "tags": ["theory", "core", "sre"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Node.js Diagnostics: Memory Leak Patterns and Debugging",
+      "url": "https://nodejs.org/en/learn/diagnostics/memory"
+    },
+    {
+      "label": ".NET Memory Leak Diagnostics and Event Handler Unsubscription",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-memory-leak"
+    }
+  ]
+}

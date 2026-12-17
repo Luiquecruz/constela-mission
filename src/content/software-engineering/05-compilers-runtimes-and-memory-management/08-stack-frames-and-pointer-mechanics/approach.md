@@ -1,0 +1,1 @@
+Maintain an explicit array of `StackFrame` activation records alongside scalar `stackPointer`, `framePointer`, `usedBytes`, `peakUsedBytes`, and `peakDepth` counters, performing atomic bounds checks before downward pointer subtraction.

@@ -1,0 +1,17 @@
+{
+  "title": "Tracing Garbage Collection: Mark and Sweep",
+  "summary": "Implementing cycle-safe iterative tricolor Mark-and-Sweep garbage collection, separating live root subgraphs from circular islands and clearing mark bits between cycles.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "V8 Blog: Concurrent Marking and Mark-Sweep Collectors",
+      "url": "https://v8.dev/blog/concurrent-marking"
+    },
+    {
+      "label": "ACM Digital Library: Recursive Unboxed Mark-and-Sweep Tracing GC",
+      "url": "https://dl.acm.org/doi/10.1145/362280.362284"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Represent the managed graph in a `Dictionary<string, HeapNode>` using `StringComparer.Ordinal`, cascading zero-count decrements with a `Queue<string>` worklist and detecting unreachable cycles via BFS from `RootRefs > 0` roots.
