@@ -1,0 +1,20 @@
+{
+  "title": "Private L2 and Shared L3 Caches",
+  "summary": "How private unified L2 caches and shared sliced L3 caches bridge L1 and DRAM, how inclusive, exclusive, and NINE policies trade capacity for snoop simplicity, and why LLC noisy neighbors hit P99 latency.",
+  "level": "beginner",
+  "tags": ["theory", "core", "performance"],
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "AMD Developer Documentation",
+      "url": "https://www.amd.com/en/developer.html"
+    },
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    }
+  ]
+}

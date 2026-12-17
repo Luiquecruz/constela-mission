@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Which type of cache miss still occurs in an infinitely large, fully associative cache?",
+    "options": [
+      "Capacity miss",
+      "Conflict miss",
+      "Compulsory (cold) miss",
+      "Set-index collision miss"
+    ],
+    "answer": 2,
+    "explanation": "The very first access to any memory block must bring it into the cache from lower memory, so compulsory misses occur regardless of cache size."
+  },
+  {
+    "question": "A 64 KiB cache has plenty of unused ways in most sets, yet two hot arrays accessed with a 4,096-byte stride keep evicting each other. Which miss class is this?",
+    "options": [
+      "Compulsory miss",
+      "L1i fetch miss",
+      "Capacity miss",
+      "Conflict miss"
+    ],
+    "answer": 3,
+    "explanation": "Power-of-two strides map repeatedly to the exact same subset of cache sets, overflowing associativity in those sets while leaving others idle."
+  },
+  {
+    "question": "Which intervention directly targets capacity misses rather than conflict misses?",
+    "options": [
+      "Using loop tiling or shrinking hot struct size so the active working set fits inside L1/L2",
+      "Adding 64 bytes of skew padding between rows of identical size",
+      "Switching from write-through to write-no-allocate",
+      "Disabling branch prediction"
+    ],
+    "answer": 0,
+    "explanation": "Capacity misses stem from a working set exceeding total cache bytes, so shrinking or tiling the working set eliminates them."
+  },
+  {
+    "question": "What constitutes the 'Fourth C' added to the Three Cs on multicore CPUs?",
+    "options": [
+      "Compression misses",
+      "Coherence misses caused by cross-core invalidations",
+      "Clock-skew misses",
+      "Compiler misses"
+    ],
+    "answer": 1,
+    "explanation": "Multicore coherence protocols invalidate shared lines upon remote writes, forcing coherence misses even when local capacity is ample."
+  },
+  {
+    "question": "How do you reduce the latency impact of compulsory misses on streaming inputs?",
+    "options": [
+      "Increase associativity from 8-way to 16-way",
+      "Pack data densely for spatial amortization and prefetch upcoming lines ahead of use",
+      "Use linked lists instead of contiguous arrays",
+      "Turn off write-back dirty bits"
+    ],
+    "answer": 1,
+    "explanation": "Dense packing satisfies more reads per cold line transfer, and prefetching overlaps cold fetch latency with earlier computation."
+  }
+]

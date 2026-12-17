@@ -1,0 +1,22 @@
+[
+  {
+    "term": "LRU (Least Recently Used)",
+    "description": "A replacement policy that moves a line to most-recent priority on every hit and evicts the line unused for the longest time."
+  },
+  {
+    "term": "FIFO (First-In, First-Out)",
+    "description": "A replacement policy that evicts the earliest inserted line in the set without changing insertion order on cache hits."
+  },
+  {
+    "term": "Pseudo-LRU (PLRU)",
+    "description": "A low-overhead hardware approximation of LRU using a binary decision tree to avoid full recency sorting in wide-associativity caches."
+  },
+  {
+    "term": "Belady's Anomaly",
+    "description": "A counterintuitive phenomenon in non-stack policies like FIFO where adding more cache capacity can increase miss count for certain access sequences."
+  },
+  {
+    "term": "Scan Pollution",
+    "description": "Eviction of frequently reused hot entries caused by a long sequential pass of one-time-use keys flooding an LRU cache."
+  }
+]

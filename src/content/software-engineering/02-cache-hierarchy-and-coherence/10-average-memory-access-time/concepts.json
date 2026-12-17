@@ -1,0 +1,22 @@
+[
+  {
+    "term": "AMAT (Average Memory Access Time)",
+    "description": "The expected latency per memory reference across a multi-level cache hierarchy, combining hit time with probability-weighted miss penalties."
+  },
+  {
+    "term": "Local Miss Rate",
+    "description": "The ratio of misses at a specific cache level to the requests that actually reached that level after missing higher caches."
+  },
+  {
+    "term": "Global Miss Rate",
+    "description": "The ratio of misses at a cache level to all memory references issued by the CPU, equal to the product of upstream local miss rates."
+  },
+  {
+    "term": "Miss Penalty",
+    "description": "The additional latency incurred when a request misses a cache level and must consult lower cache levels or main memory."
+  },
+  {
+    "term": "Reach Probability",
+    "description": "The fraction of initial CPU memory accesses that miss all preceding cache levels and arrive at a given tier."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A single-level L1 cache has 1 ns hit time and 4% local miss rate, backed by a 100 ns RAM penalty. What is the AMAT?",
+    "options": [
+      "1.04 ns",
+      "5.0 ns",
+      "4.0 ns",
+      "25.0 ns"
+    ],
+    "answer": 1,
+    "explanation": "AMAT = 1 + 0.04 * 100 = 1 + 4 = 5.0 ns, showing how a small 4% miss rate dominates average access latency."
+  },
+  {
+    "question": "In a three-level hierarchy with local miss rates L1 = 10%, L2 = 20%, and L3 = 50%, what fraction of all CPU accesses reach DRAM?",
+    "options": [
+      "80%",
+      "10%",
+      "1%",
+      "0.5%"
+    ],
+    "answer": 2,
+    "explanation": "The global DRAM reach probability multiplies local miss rates across tiers: 0.10 * 0.20 * 0.50 = 0.01 (1%)."
+  },
+  {
+    "question": "Why is the global miss rate of L2 always equal to `MissRate_L1 * MissRate_L2`?",
+    "options": [
+      "Because L2 only receives memory requests that already missed L1",
+      "Because L1 and L2 run in reverse order on writes",
+      "Because L2 caches use FIFO replacement",
+      "Because DRAM subtracts L1 hit time automatically"
+    ],
+    "answer": 0,
+    "explanation": "L1 filters out `1 - MissRate_L1` of accesses, so L2's local miss rate applies strictly to the remaining `MissRate_L1` fraction."
+  },
+  {
+    "question": "Which change lowers AMAT the most when `L1 = 1 ns (10% miss)` and `RAM = 100 ns`?",
+    "options": [
+      "Cutting L1 hit time from 1 ns to 0.5 ns",
+      "Disabling L1 write-back",
+      "Renaming L1 sets",
+      "Cutting L1 miss rate from 10% to 2%"
+    ],
+    "answer": 3,
+    "explanation": "Cutting L1 miss rate from 10% to 2% saves 0.08 * 100 = 8 ns per access, sixteen times more than halving the 1 ns L1 hit time."
+  },
+  {
+    "question": "In a breakdown of AMAT by tier, how do individual tier contributions relate to total AMAT?",
+    "options": [
+      "Only the slowest tier counts toward AMAT",
+      "Each tier contributes `reachProbability * hitTimeNs`, RAM contributes `finalReachProbability * ramLatencyNs`, and their sum equals AMAT",
+      "RAM latency is subtracted from L1 hit time",
+      "Contributions must be divided by the number of cache levels"
+    ],
+    "answer": 1,
+    "explanation": "Expanding the nested AMAT formula distributively yields one additive term per cache level plus the weighted RAM penalty."
+  }
+]

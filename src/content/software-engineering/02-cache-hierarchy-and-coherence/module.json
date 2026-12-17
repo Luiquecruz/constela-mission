@@ -1,0 +1,4 @@
+{
+  "title": "Cache Hierarchy, Locality, and Multicore Coherence",
+  "description": "How L1, L2, and L3 caches, 64-byte lines, associativity, replacement policies, alignment, coherence protocols, and memory barriers govern production latency."
+}

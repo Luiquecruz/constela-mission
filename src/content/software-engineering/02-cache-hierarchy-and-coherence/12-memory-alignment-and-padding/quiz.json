@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What are the total size and wasted padding bytes for a struct with fields `[1B (align 1), 8B (align 8), 1B (align 1)]`?",
+    "options": [
+      "10 bytes total, 0 bytes padding",
+      "16 bytes total, 6 bytes padding",
+      "24 bytes total, 14 bytes padding",
+      "32 bytes total, 22 bytes padding"
+    ],
+    "answer": 2,
+    "explanation": "Field 1 sits at 0..0 (7B padding), field 2 at 8..15, field 3 at 16..16, and tail padding rounds 17 up to a multiple of 8 (24B total, 14B padding)."
+  },
+  {
+    "question": "If you reorder those same fields to `[8B (align 8), 1B (align 1), 1B (align 1)]`, what becomes the total size?",
+    "options": [
+      "10 bytes",
+      "16 bytes (6 bytes padding)",
+      "24 bytes (14 bytes padding)",
+      "12 bytes (2 bytes padding)"
+    ],
+    "answer": 1,
+    "explanation": "8B sits at 0..7, the two 1B fields sit at 8 and 9, and tail padding rounds 10 up to the next multiple of 8, giving 16 bytes."
+  },
+  {
+    "question": "Why does a struct always include tail padding rounding its total size to a multiple of `structAlign`?",
+    "options": [
+      "So every element in a contiguous array of those structs begins naturally aligned on `structAlign`",
+      "Because stack frames grow upward",
+      "To prevent floating-point rounding drift",
+      "Because L1i requires every struct to be 64 bytes"
+    ],
+    "answer": 0,
+    "explanation": "If element 0 ends unaligned relative to `structAlign`, element 1 inside an array would start misaligned for its strictest field."
+  },
+  {
+    "question": "When isolating two 8-byte hot worker counters with 64-byte cache-line alignment, at what byte offset does the second counter sit?",
+    "options": [
+      "Offset 8 (cache line 0)",
+      "Offset 16 (cache line 0)",
+      "Offset 64 (cache line 1)",
+      "Offset 128 (cache line 2)"
+    ],
+    "answer": 2,
+    "explanation": "With `effectiveAlign = 64`, counter 0 sits at `0..7` (line 0) and counter 1 advances to the next 64-byte boundary at offset `64` (line 1)."
+  },
+  {
+    "question": "Why should cache-line isolation padding be reserved only for concurrently written fields rather than every struct field?",
+    "options": [
+      "Padding every field bloats struct size, slashing how many records fit in L1/L2 and worsening capacity misses",
+      "Isolated fields cannot be read by single-threaded code",
+      "Padding disables compiler optimization flags",
+      "64-byte aligned fields bypass MESI coherence"
+    ],
+    "answer": 0,
+    "explanation": "Isolating a field expands its stride to a full cache line, so overusing it wastes cache capacity when fields are read-only or thread-private."
+  }
+]

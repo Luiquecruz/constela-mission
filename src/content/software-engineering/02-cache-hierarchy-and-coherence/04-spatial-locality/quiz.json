@@ -1,0 +1,57 @@
+[
+  {
+    "question": "A loop reads 32 consecutive 8-byte elements from a cold contiguous array using 64-byte cache lines. How many cache-line transfers are required?",
+    "options": [
+      "32 transfers, one per element",
+      "4 transfers, because each 64-byte line supplies 8 elements",
+      "8 transfers, one every 4 elements",
+      "1 transfer covering the whole array"
+    ],
+    "answer": 1,
+    "explanation": "Each 64-byte line holds 8 consecutive 8-byte elements (64 / 8 = 8), so 32 sequential elements span 4 cache lines."
+  },
+  {
+    "question": "Why does pointer chasing through scattered heap objects underutilize cache capacity?",
+    "options": [
+      "Heap pointers cannot be cached in L1d",
+      "Pointers disable VIPT tag comparison",
+      "Each pointer dereference pulls an entire 64-byte line even if only a few hot bytes on that line are read",
+      "Contiguous arrays bypass DRAM row buffers"
+    ],
+    "answer": 2,
+    "explanation": "Memory fetches move whole cache lines, so touching one small scattered object fills cache space with unrelated neighboring bytes."
+  },
+  {
+    "question": "How does hot/cold field splitting accelerate scanning an array of records?",
+    "options": [
+      "It removes all bounds checks from the runtime",
+      "It forces all records onto the stack",
+      "It encrypts cold fields before storing them in L3",
+      "It packs only frequently queried fields tightly together so more records fit in each 64-byte cache line"
+    ],
+    "answer": 3,
+    "explanation": "Moving bulky cold metadata out of the hot struct shrinks record stride, allowing each fetched cache line to satisfy more loop iterations."
+  },
+  {
+    "question": "Why can an in-memory object graph degrade slowly over hours in production without changing code?",
+    "options": [
+      "CPUs reduce spatial prefetching over uptime",
+      "Long-lived mixed allocations fragment the heap so newly linked nodes sit on non-adjacent pages",
+      "L2 cache associativity decreases dynamically",
+      "Contiguous arrays automatically turn into linked lists"
+    ],
+    "answer": 1,
+    "explanation": "Early startup allocations often sit sequentially, but sustained churn scatters later objects across distant pages and increases cache misses."
+  },
+  {
+    "question": "Which traversal order maximizes spatial locality on a row-major 2D matrix?",
+    "options": [
+      "Stepping across columns in the inner loop for a fixed row",
+      "Stepping across rows in the inner loop for a fixed column",
+      "Accessing diagonal indices first",
+      "Shuffling indices randomly before reading"
+    ],
+    "answer": 0,
+    "explanation": "Row-major storage lays out elements of the same row in adjacent addresses, so iterating columns in the inner loop reads sequentially."
+  }
+]

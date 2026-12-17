@@ -1,0 +1,22 @@
+[
+  {
+    "term": "L1i (Instruction Cache)",
+    "description": "A private, core-local SRAM cache dedicated exclusively to supplying instruction streams to the CPU fetch unit without competing with data loads."
+  },
+  {
+    "term": "L1d (Data Cache)",
+    "description": "A private, core-local SRAM cache dedicated to serving load and store memory operations near register-speed latency."
+  },
+  {
+    "term": "Modified Harvard Architecture",
+    "description": "A processor design that unifies instructions and data in main memory while splitting L1 into separate instruction and data caches."
+  },
+  {
+    "term": "VIPT (Virtually Indexed, Physically Tagged)",
+    "description": "A cache lookup scheme that uses virtual address bits to index sets in parallel with TLB translation before comparing physical tags."
+  },
+  {
+    "term": "Instruction Cache Thrashing",
+    "description": "Repeated eviction of active code lines from L1i when a hot execution path exceeds L1i capacity or conflicts with a sibling hardware thread."
+  }
+]

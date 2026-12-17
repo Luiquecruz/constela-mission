@@ -1,0 +1,20 @@
+{
+  "title": "L1 Instruction and Data Caches",
+  "summary": "Why processors split Level 1 into private L1i and L1d SRAM caches, how VIPT lookups hide TLB translation delay, and how instruction bloat degrades hot-path latency.",
+  "level": "beginner",
+  "tags": ["theory", "core", "performance"],
+  "resources": [
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "Arm Developer Documentation",
+      "url": "https://developer.arm.com/documentation/"
+    },
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    }
+  ]
+}

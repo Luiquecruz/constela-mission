@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Cache Line",
+    "description": "The fixed-size, aligned block of memory—typically 64 bytes—transferred as a single unit between cache levels and RAM."
+  },
+  {
+    "term": "Cache Line Index",
+    "description": "The integer quotient obtained by dividing a byte address by the cache line size to identify its aligned block."
+  },
+  {
+    "term": "Split-Line Access",
+    "description": "A single memory read or write whose byte range crosses a cache-line boundary and must touch two adjacent cache lines."
+  },
+  {
+    "term": "Coalesced Cache Hit",
+    "description": "A memory access that lands in the same cache line already fetched by the immediately preceding access without triggering another transfer."
+  },
+  {
+    "term": "Byte Offset",
+    "description": "The remainder of a byte address divided by the cache line size, giving the byte's position inside the line."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "term": "False Sharing",
+    "description": "Multicore cache contention caused when threads on different cores modify independent variables that happen to reside on the same cache line."
+  },
+  {
+    "term": "Cache-Line Ping-Ponging",
+    "description": "Repeated cross-core transfers and invalidations of a single cache line as multiple cores alternately write distinct fields within it."
+  },
+  {
+    "term": "Coherence Granularity",
+    "description": "The minimum byte block size—one cache line—at which hardware coherence protocols track ownership and issue invalidations."
+  },
+  {
+    "term": "Thread-Local Sharding",
+    "description": "Keeping hot counters or accumulators private to each worker thread and merging them periodically to avoid cross-core cache traffic."
+  },
+  {
+    "term": "Cache-Line Padding",
+    "description": "Inserting unused bytes or raising alignment to cache-line width between concurrently written fields so each occupies an independent coherence unit."
+  }
+]

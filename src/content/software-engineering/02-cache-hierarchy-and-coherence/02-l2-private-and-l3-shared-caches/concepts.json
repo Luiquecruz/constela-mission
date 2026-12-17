@@ -1,0 +1,22 @@
+[
+  {
+    "term": "L2 Cache",
+    "description": "A unified, core-private SRAM cache larger than L1 that absorbs L1 instruction and data spills without cross-core interconnect hops."
+  },
+  {
+    "term": "Last-Level Cache (LLC / L3)",
+    "description": "The largest on-die SRAM cache layer, usually sliced and shared across multiple CPU cores over a ring or mesh interconnect."
+  },
+  {
+    "term": "Inclusive Cache Policy",
+    "description": "A hierarchy design where every line cached in L1 or L2 is also guaranteed to be present in L3, simplifying snoop filtering via back-invalidation."
+  },
+  {
+    "term": "Exclusive Cache Policy",
+    "description": "A hierarchy design where a cache line exists in at most one cache level at a time, maximizing total unique bytes stored across L2 and L3."
+  },
+  {
+    "term": "LLC Noisy Neighbor",
+    "description": "Cross-core contention in which a streaming workload on one core evicts hot lines belonging to another core sharing the same L3 cache."
+  }
+]

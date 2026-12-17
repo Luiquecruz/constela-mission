@@ -1,0 +1,20 @@
+{
+  "title": "Memory Barriers and Weak Hardware Consistency",
+  "summary": "How store buffers and invalidation queues reorder loads and stores across cores, why x86-64 TSO hides missing barriers that fail on Arm64, and how acquire-release atomics enforce visibility.",
+  "level": "advanced",
+  "tags": ["theory", "core", "performance"],
+  "resources": [
+    {
+      "label": "Arm Developer Documentation",
+      "url": "https://developer.arm.com/documentation/"
+    },
+    {
+      "label": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "label": "Memory Barriers: a Hardware View for Software Hackers",
+      "url": "https://www.kernel.org/doc/html/latest/core-api/wrappers/memory-barriers.html"
+    }
+  ]
+}

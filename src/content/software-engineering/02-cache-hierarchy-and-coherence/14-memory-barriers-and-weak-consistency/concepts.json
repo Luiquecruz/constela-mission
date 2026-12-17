@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Memory Barrier (Fence)",
+    "description": "A CPU instruction or synchronization boundary that constrains how loads and stores may be reordered across it by hardware buffers."
+  },
+  {
+    "term": "Store Buffer",
+    "description": "A per-core FIFO queue holding pending writes so execution can continue without stalling on cache-coherence acknowledgments."
+  },
+  {
+    "term": "Total Store Order (TSO)",
+    "description": "A strong hardware memory model used by x86-64 that preserves most orderings across cores and allows only older stores to reorder after newer loads."
+  },
+  {
+    "term": "Weak Memory Ordering",
+    "description": "A hardware memory model used by Arm64 and RISC-V that permits broad load and store reordering unless explicit barriers or acquire/release ops are used."
+  },
+  {
+    "term": "Acquire-Release Semantics",
+    "description": "Atomic synchronization ordering ensuring all writes before a release store become visible to any thread performing a matching acquire load."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "term": "Write-Through",
+    "description": "A cache write policy that propagates every store immediately toward the next lower cache or memory level rather than deferring updates until eviction."
+  },
+  {
+    "term": "Write-Back",
+    "description": "A cache write policy that modifies only the cached line and marks it dirty, writing changes down only when the line is evicted or snooped."
+  },
+  {
+    "term": "Dirty Bit",
+    "description": "A per-line metadata flag indicating that cached bytes differ from lower memory and must be written back upon eviction."
+  },
+  {
+    "term": "Write-Allocate",
+    "description": "A write-miss policy that fetches the full cache line into cache before applying the store, commonly paired with write-back caches."
+  },
+  {
+    "term": "Non-Temporal Store",
+    "description": "A streaming store instruction that bypasses normal cache allocation via write-combining buffers to avoid evicting hot working sets."
+  }
+]
