@@ -1,0 +1,17 @@
+{
+  "title": "Array of Structures vs. Structure of Arrays",
+  "summary": "Comparing Array-of-Structures and Structure-of-Arrays layouts by counting cache-line transfers, bus bandwidth utilization, AMAT, and SIMD vector packing density.",
+  "level": "intermediate",
+  "tags": ["practice", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "What Every Programmer Should Know About Memory",
+      "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+    },
+    {
+      "label": "Intel Developer Guide: Memory Layout Optimization (AoS vs SoA)",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/memory-layout-transformations.html"
+    }
+  ]
+}

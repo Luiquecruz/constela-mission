@@ -1,0 +1,17 @@
+{
+  "title": "Binary Heaps in Flat Contiguous Arrays",
+  "summary": "Representing a complete binary heap inside a single flat array with zero child pointers, mapping parent/child offsets arithmetically, and building a heap in O(N) Floyd bottom-up time.",
+  "level": "beginner",
+  "tags": ["theory", "core", "performance"],
+  "preview": false,
+  "resources": [
+    {
+      "label": "Google Abseil / V8 Heap Implementation Notes",
+      "url": "https://v8.dev/blog"
+    },
+    {
+      "label": "Python Standard Library: heapq Algorithm Notes",
+      "url": "https://docs.python.org/3/library/heapq.html"
+    }
+  ]
+}

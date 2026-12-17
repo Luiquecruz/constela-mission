@@ -1,0 +1,57 @@
+[
+  {
+    "question": "In a 0-based flat array representation of a binary heap, where do the left and right children of node `i` reside?",
+    "options": [
+      "`2 * i` and `2 * i + 1`",
+      "`2 * i + 1` and `2 * i + 2`",
+      "`i + 1` and `i + 2`",
+      "`i / 2` and `(i / 2) + 1`"
+    ],
+    "answer": 1,
+    "explanation": "In zero-indexed arrays, root 0's children occupy indices 1 and 2, generalizing to `2 * i + 1` and `2 * i + 2` for every node `i`."
+  },
+  {
+    "question": "Why does representing a binary heap in a flat array beat pointer-linked tree nodes on modern CPUs?",
+    "options": [
+      "Eliminating left/right pointers saves memory and lets upper tree levels pack densely into L1d cache lines without allocator fragmentation",
+      "Flat arrays convert O(log N) operations into O(1) worst-case pops",
+      "CPU caches automatically sort flat array integers in hardware",
+      "Pointer-linked trees forbid duplicate priority keys"
+    ],
+    "answer": 0,
+    "explanation": "Contiguous storage packs multiple tree nodes into every 64-byte line and avoids allocating or dereferencing scattered heap objects."
+  },
+  {
+    "question": "What is the tight asymptotic time complexity of building a binary heap from an unordered N-element array using Floyd's bottom-up heapify?",
+    "options": [
+      "Theta(N log N)",
+      "Theta(N^2)",
+      "Theta(N)",
+      "Theta(log N)"
+    ],
+    "answer": 2,
+    "explanation": "Most nodes sit near the bottom leaves and move only 0 to 2 levels during bottom-up sifting, summing across all levels to O(N)."
+  },
+  {
+    "question": "In a min-heap backing array, where is the second-smallest element guaranteed to reside (when N >= 3)?",
+    "options": [
+      "Always at the very last array slot",
+      "Always at index 1 only",
+      "Anywhere in the bottom leaf half",
+      "At either index 1 or index 2 (one of the root's direct children)"
+    ],
+    "answer": 3,
+    "explanation": "Every node below indices 1 and 2 is greater than or equal to one of those two direct children of the root, so the second-smallest must sit at 1 or 2."
+  },
+  {
+    "question": "Which operation can a min-heap answer in O(1) time without modifying the array?",
+    "options": [
+      "Finding the global maximum priority key",
+      "Checking whether an arbitrary key exists inside the heap",
+      "Reading the minimum-priority element at index 0",
+      "Sorting all N elements sequentially"
+    ],
+    "answer": 2,
+    "explanation": "The min-heap invariant guarantees the smallest priority always sits at root index `0`, enabling constant-time peeking."
+  }
+]

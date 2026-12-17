@@ -1,0 +1,1 @@
+Pair `collections.OrderedDict` for $O(1)$ LRU promotion and tail eviction with a `bytearray` bitset indexed by 32-bit FNV-1a + Murmur3 `fmix32` double hashing (`(h1 + i * h2) % bit_count`). Clone `backing_store` and populate the Bloom filter in `__init__`, keep `get(key)` strictly ordered `LRU -> Bloom -> backing store`, and update all three layers on `put(key, value)`.
