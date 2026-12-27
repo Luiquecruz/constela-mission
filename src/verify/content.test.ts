@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { tracks as catalog } from '../content';
 import { allLessons, availableTracks, tracks } from '../content/allContent';
-import { isTrackEnabled } from '../content/featureFlags';
+import { isTrackEnabled, TRACK_FLAGS } from '../content/featureFlags';
 import { LANGUAGES } from '../content/languages';
 import { splitCatalog } from '../content/loader';
 
@@ -18,6 +18,11 @@ describe('content structure', () => {
   it('shows only enabled tracks and keeps disabled ones loaded', () => {
     expect(availableTracks).toEqual(tracks.filter((track) => isTrackEnabled(track.id)));
     expect(availableTracks.length).toBeGreaterThan(0);
+  });
+
+  it('declares an explicit feature flag for every track', () => {
+    const missing = tracks.map((track) => track.id).filter((id) => !(id in TRACK_FLAGS));
+    expect(missing).toEqual([]);
   });
 
   it('serves the app a catalog matching the lesson files', () => {

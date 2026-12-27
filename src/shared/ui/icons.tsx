@@ -109,6 +109,13 @@ export const CodeIcon = (props: IconProps) => (
     <polyline points="16 7 21 12 16 17" />
   </svg>
 );
+export const QuestionIcon = (props: IconProps) => (
+  <svg {...base} {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.1-2.5 3.6" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
 
 const longArrow = { width: 40, height: 24, viewBox: '0 0 40 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.25, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 

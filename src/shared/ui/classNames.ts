@@ -39,6 +39,7 @@ export function iconButtonClass(disabled = false, extra?: string): string {
 
 const TAG_TONES: Record<string, string> = {
   legacy: 'bg-warning/12 text-warning',
+  wip: 'bg-warning/12 text-warning',
   new: 'bg-success/12 text-success',
   'react-19': 'bg-success/12 text-success',
   theory: 'bg-theory/12 text-theory',

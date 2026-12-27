@@ -13,6 +13,7 @@ src/
 │   ├── lesson/          LessonPanel, Quiz, CodeEditor (Monaco), PreviewFrame, runner (grading bridge)
 │   ├── curriculum/      ModuleList, CurriculumDrawer, CurriculumPanel (frosted panel + glow border)
 │   ├── path-carousel/   3D path carousel, PathCard, tilt adapter
+│   ├── changelog/       What's New trigger button, native `<dialog>` changelog modal, rollout data
 │   └── ambient-scene/   AmbientScene host (lazy WebGL scene) and the ?debug=perf overlay
 ├── entities/            Domain state and domain widgets
 │   ├── progress/        progress store (localStorage), isLessonComplete, summarizeTrack
@@ -341,7 +342,7 @@ Brand and vocabulary: the product is **Constela Mission**, a space-mission theme
 
 The storage key is `constela:progress:v1`; `readStoredProgress` moves progress saved under the old `dev-dojo:progress:v1` to it once, on the same origin. Internal `dojo` identifiers are kept on purpose because they are API surface, pinned or compared by CI: `@dojo/ai`, `dojo_ai`, `dojo_harness.py`, `DojoHost`/`Dojo.Testing` and the C# `using Dojo;` namespace (hashed into `vendor/dotnet/manifest.json`), `virtual:dojo-content`, the `dojo-pyodide`/`dojo-dotnet` meta tags (the deploy smoke test reads them), the `DOJO_*` variables of `tests/python` and the `.dojo-preview-*` classes of `sandbox.html`. The repository is `constela-mission`; the Sentry project keeps its old slug (`advanced-dev-dojo-ultimate-master`) until it is renamed. New identifiers use `constela` (package `constela-mission`, Monaco theme `constela`, docs-sync state `constela-docs-sync`, storage keys `constela:*`).
 
-Visibility: `src/content/featureFlags.ts` (`TRACK_FLAGS`) hides a track from learners when its flag is `false` (code only, no UI or env toggle; currently `vue` and `software-engineering`; a track built in stacked pull requests stays hidden until the part that completes it). The UI reads `availableTracks` / `availableTrackById` from `@/content`, so a disabled track leaves the home carousel and stats and its routes answer "Page not found". `tracks` / `trackById` still hold every track, so content, curriculum and verification suites keep covering disabled tracks. Flip the flag to `true` (or remove it) to publish the track.
+Visibility: `src/content/featureFlags.ts` (`TRACK_FLAGS`) lists every track explicitly as `true` (published), `'wip'` (visible with a `WIP` badge while stages roll out gradually — currently `software-engineering`), or `false` (hidden from learners — currently `vue`). The UI reads `availableTracks` / `availableTrackById` from `@/content`, so a disabled track leaves the home carousel and stats and its routes answer "Page not found"; `isTrackWip` drives the `WIP` badge on `PathCard` and `TrackPage`. `tracks` / `trackById` still hold every track, so content, curriculum and verification suites keep covering disabled tracks. `src/verify/content.test.ts` checks that every track in `src/content/` declares an explicit key in `TRACK_FLAGS`. Flip the flag to `true` once a WIP track is complete.
 
 ### Track logos
 

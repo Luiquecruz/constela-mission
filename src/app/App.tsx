@@ -4,6 +4,7 @@ import { isActivityState } from '@/shared/motion/states';
 import { ActivityShell } from './layout/ActivityShell';
 import { useMotionState } from '@/shared/motion/useMotionState';
 import { AmbientScene } from '@/features/ambient-scene';
+import { WhatsNewButton } from '@/features/changelog';
 import { HomePage } from '@/pages/home/HomePage';
 import { LessonRoute } from '@/pages/lesson/LessonRoute';
 import { TrackPage } from '@/pages/track/TrackPage';
@@ -35,6 +36,7 @@ export function App() {
     <>
       <AmbientScene {...sceneTargetFor(motionState, route, homeTrail)} />
       <div ref={baseRef} className="h-full [view-transition-name:page]" inert={baseInactive}>
+        <WhatsNewButton className="fixed top-4 right-5 z-30 border-line-strong bg-panel/80 backdrop-blur-xs" />
         <BasePage base={layers.base} onExploreChange={setExploring} onTrailChange={setHomeTrail} />
       </div>
       {layers.activity && (

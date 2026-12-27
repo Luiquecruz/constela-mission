@@ -165,6 +165,15 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
 }
 
 @layer components {

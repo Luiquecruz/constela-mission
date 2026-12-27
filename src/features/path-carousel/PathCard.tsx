@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { memo, useMemo, type ReactNode } from 'react';
-import type { Track } from '@/content';
+import { isTrackWip, type Track } from '@/content';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { type ModuleProgress, modulesAroundStage, summarizeTrack, type TrackStatus, useProgress } from '@/entities/progress';
 import { Link } from 'react-router';
@@ -51,7 +51,14 @@ export const PathCard = memo(function PathCard({ track, active }: { track: Track
 
       <header className="relative flex flex-col gap-4" inert={!active}>
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">Mission</span>
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-semibold tracking-[0.12em] text-ink-faint uppercase">Mission</span>
+            {isTrackWip(track.id) && (
+              <span className={tagClass('wip')} title="Work in progress — new stages are released gradually">
+                WIP
+              </span>
+            )}
+          </div>
           <span className={clsx('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase [&_svg]:size-3', status.className)}>
             {status.icon}
             {status.label}
