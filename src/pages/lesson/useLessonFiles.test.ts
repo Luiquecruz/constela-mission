@@ -88,4 +88,46 @@ describe('useLessonFiles', () => {
     act(() => handle.api!.updateFile('extra.ts', 'x'));
     expect(handle.api!.files).toEqual({ 'main.ts': 'solution', 'extra.ts': 'x' });
   });
+
+  it('resyncs immediately on applyImported and cancels pending debounced writes', () => {
+    vi.useFakeTimers();
+    try {
+      const handle: { api?: ReturnType<typeof useLessonFiles> } = {};
+      function Editor() {
+        handle.api = useLessonFiles(CODE_KEY, () => progress.getState().code[CODE_KEY] ?? STARTER);
+        return null;
+      }
+      render(createElement(Editor));
+
+      act(() => handle.api!.updateFile('main.ts', 'stale-local-draft'));
+      act(() =>
+        progress.applyImported({
+          challenges: { [CODE_KEY]: true },
+          challengeLanguages: {},
+          language: {},
+          provider: {},
+          quizzes: {},
+          visited: {},
+          code: { [CODE_KEY]: { 'main.ts': 'imported-solution', 'util.ts': 'imported-util' } },
+          quizAnswers: {},
+          lastLesson: {},
+        }),
+      );
+
+      expect(handle.api!.files).toEqual({ 'main.ts': 'imported-solution', 'util.ts': 'imported-util' });
+      expect(JSON.parse(localStorage.getItem('constela:progress:v1')!).code[CODE_KEY]).toEqual({
+        'main.ts': 'imported-solution',
+        'util.ts': 'imported-util',
+      });
+
+      // Advancing past the 300ms debounce must not overwrite imported data with staleLocalDraft.
+      vi.advanceTimersByTime(500);
+      expect(JSON.parse(localStorage.getItem('constela:progress:v1')!).code[CODE_KEY]).toEqual({
+        'main.ts': 'imported-solution',
+        'util.ts': 'imported-util',
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

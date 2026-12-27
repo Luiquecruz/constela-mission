@@ -45,23 +45,39 @@ function load(): ProgressState {
 }
 
 let state = load();
+let externalRevision = 0;
 const listeners = new Set<() => void>();
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
 
+function writeStorage(): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    return;
+  }
+}
+
 function persist(): void {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      return;
-    }
-  }, 300);
+  saveTimer = setTimeout(writeStorage, 300);
+}
+
+function persistNow(): void {
+  clearTimeout(saveTimer);
+  saveTimer = undefined;
+  writeStorage();
 }
 
 function update(recipe: (current: ProgressState) => ProgressState): void {
   state = recipe(state);
   persist();
+  listeners.forEach((listener) => listener());
+}
+
+function replaceState(next: ProgressState): void {
+  state = next;
+  externalRevision += 1;
+  persistNow();
   listeners.forEach((listener) => listener());
 }
 
@@ -113,8 +129,11 @@ export const progress = {
       lastLesson: { ...current.lastLesson, [trackId]: lessonKey.split('/')[1] },
     }));
   },
+  applyImported(next: ProgressState) {
+    replaceState(next);
+  },
   resetAll() {
-    update(() => empty);
+    replaceState(empty);
   },
 };
 
@@ -135,6 +154,14 @@ function subscribe(listener: () => void) {
  */
 export function useProgress(): ProgressState {
   return useSyncExternalStore(subscribe, () => state);
+}
+
+/**
+ * Monotonic counter bumped on external full-state replacements (import or reset),
+ * allowing stateful editors to resync immediately without reloading.
+ */
+export function useProgressRevision(): number {
+  return useSyncExternalStore(subscribe, () => externalRevision);
 }
 
 /**
