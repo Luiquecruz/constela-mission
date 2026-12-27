@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { iconButtonClass, tagClass } from '@/shared/ui/classNames';
 import { CrossIcon } from '@/shared/ui/icons';
-import { CHANGELOG_RELEASES } from './changelogData';
+import { CHANGELOG_FEATURES, CHANGELOG_RELEASES } from './changelogData';
 
 interface WhatsNewDialogProps {
   open: boolean;
@@ -68,7 +68,7 @@ export function WhatsNewDialog({ open, onClose }: WhatsNewDialogProps) {
           <h1 id="whats-new-title" className="m-0 text-lg font-semibold tracking-[-0.01em]">
             What&apos;s new &amp; changelog
           </h1>
-          <p className="m-0 mt-0.5 text-xs text-ink-faint">Gradual track releases and upcoming stages</p>
+          <p className="m-0 mt-0.5 text-xs text-ink-faint">Platform updates, gradual track releases, and upcoming stages</p>
         </div>
         <button type="button" className={iconButtonClass()} onClick={() => dialogRef.current?.close()} aria-label="Close" title="Close">
           <CrossIcon />
@@ -76,6 +76,29 @@ export function WhatsNewDialog({ open, onClose }: WhatsNewDialogProps) {
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        {CHANGELOG_FEATURES.length > 0 && (
+          <section className="mb-5 flex flex-col gap-3 border-b border-line pb-5">
+            <h2 className="m-0 text-xs font-semibold tracking-[0.06em] text-ink-muted uppercase">Platform updates</h2>
+            {CHANGELOG_FEATURES.map((feature) => (
+              <article key={feature.id} className="rounded-xl border border-line bg-void/50 px-4 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className={tagClass(feature.tag)}>{feature.tag}</span>
+                    <h3 className="m-0 text-sm font-semibold text-ink">{feature.title}</h3>
+                  </div>
+                  <span className="font-mono text-[11px] text-ink-faint">{feature.label}</span>
+                </div>
+                <p className="m-0 mt-2 text-xs/relaxed text-ink-muted">{feature.summary}</p>
+                <ul className="m-0 mt-2.5 flex list-disc flex-col gap-1 pl-4 text-xs/relaxed text-ink-muted">
+                  {feature.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </section>
+        )}
+
         {CHANGELOG_RELEASES.map((release) => (
           <section key={release.id} className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">

@@ -1,3 +1,12 @@
+export interface ChangelogFeatureUpdate {
+  id: string;
+  tag: 'new';
+  title: string;
+  label: string;
+  summary: string;
+  highlights: readonly string[];
+}
+
 export interface ChangelogModuleEntry {
   moduleNumber: string;
   title: string;
@@ -18,6 +27,25 @@ export interface ChangelogRelease {
   };
   modules: ChangelogModuleEntry[];
 }
+
+/**
+ * Platform-level feature announcements shown at the top of the What's New dialog.
+ */
+export const CHANGELOG_FEATURES: readonly ChangelogFeatureUpdate[] = [
+  {
+    id: 'save-restore-progress',
+    tag: 'new',
+    title: 'Save & restore progress across devices',
+    label: 'Platform update',
+    summary:
+      'Use the floppy-disk icon in the top bar to export your completed challenges, quizzes, and saved solutions as a lightweight .constela backup and restore them on any device — 100% local in your browser with no account required.',
+    highlights: [
+      'Compressed .constela backups with SHA-256 integrity verification (also accepts plain .json).',
+      'Choose Merge (completed solutions beat incomplete drafts) or Replace with a per-mission preview.',
+      'Live workspace sync updates open editors and quizzes immediately without reloading.',
+    ],
+  },
+];
 
 /**
  * Curated product updates and gradual module rollout entries shown in the What's New dialog.

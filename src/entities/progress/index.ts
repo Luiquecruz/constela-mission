@@ -1,2 +1,25 @@
-export { codeKeyFor, isLessonComplete, progress, useProgress, type ProgressState } from './progressStore';
+export { codeKeyFor, isLessonComplete, progress, useProgress, useProgressRevision, type ProgressState } from './progressStore';
 export { modulesAroundStage, summarizeTrack, type ModuleProgress, type TrackStatus, type TrackSummary } from './trackSummary';
+export {
+  MAX_IMPORT_COMPRESSED_BYTES,
+  MAX_IMPORT_RAW_BYTES,
+  PROGRESS_FILE_FORMAT,
+  PROGRESS_SCHEMA_VERSION,
+  ProgressImportError,
+  canonicalStringify,
+  computeChecksum,
+  countProgressStats,
+  exportProgressFile,
+  formatByteSize,
+  mergeProgress,
+  parseProgressFile,
+  summarizeImport,
+  type ExportedProgressFile,
+  type ImportMode,
+  type ImportSummary,
+  type ParsedProgressBackup,
+  type ProgressBackupEnvelope,
+  type ProgressImportErrorCode,
+  type ProgressStats,
+  type TrackImportDelta,
+} from './progressTransfer';
