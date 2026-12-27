@@ -75,7 +75,7 @@ merge to main ─┬► every check runs again (reports only; nothing waits for 
 ### Dependencies: lockfiles, audits and install scripts
 
 - **Decision.**
-  - `npm ci` from `package-lock.json`. `npm audit` must stay clean, with scoped `overrides` when a parent package has no fixed release (`minimatch` 11 for the ESLint toolchain).
+  - `npm ci` from `package-lock.json`. `npm audit` must stay clean, with scoped `overrides` when a parent package has no fixed release (`dompurify` for `monaco-editor`, `glob` for `js-beautify`, and `minimatch` 11 for the ESLint toolchain and `editorconfig`/`js-beautify`).
   - OSV-Scanner on the npm and Python lockfiles, and the dependency review action on pull requests.
   - The Python test dependencies are installed with `--require-hashes`.
   - The Pyodide wheels are downloaded by `postinstall` and verified against the sha256 in `pyodide-lock.json` before use.
