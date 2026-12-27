@@ -25,7 +25,6 @@ jobs:
     timeout-minutes: 5
     outputs:
       dependencies: ${{ steps.affected.outputs.dependencies }}
-      codeql: ${{ steps.affected.outputs.codeql }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -107,8 +106,7 @@ jobs:
 
   codeql:
     name: CodeQL ${{ matrix.language }}
-    needs: changes
-    if: needs.changes.outputs.codeql != '[]'
+    # Always run all three languages present on main so Code Scanning does not block PRs with "configurations not found".
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -118,7 +116,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: ${{ fromJSON(needs.changes.outputs.codeql) }}
+        language: [javascript-typescript, python, actions]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

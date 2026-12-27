@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LANGUAGES } from '../../src/content/languages.ts';
-import { CODEQL_LANGUAGES, STRUCTURE_SUITE, affectedChecks, readTracks } from './affected-checks.mjs';
+import { STRUCTURE_SUITE, affectedChecks, readTracks } from './affected-checks.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const tracks = readTracks(ROOT);
@@ -36,7 +36,6 @@ describe('affectedChecks', () => {
       code: true,
       workflows: true,
       dependencies: true,
-      codeql: CODEQL_LANGUAGES,
     });
   });
 
@@ -47,20 +46,19 @@ describe('affectedChecks', () => {
       code: false,
       workflows: false,
       dependencies: false,
-      codeql: [],
     });
   });
 
   it('treats the Claude Code hooks as code', () => {
-    expect(checksFor('.claude/hooks/docs-sync.mjs')).toMatchObject({ code: true, codeql: ['javascript-typescript'], suites: [] });
+    expect(checksFor('.claude/hooks/docs-sync.mjs')).toMatchObject({ code: true, suites: [] });
   });
 
   it('verifies only the track whose lesson changed, plus the structure suite', () => {
-    expect(checksFor('src/content/react/02-hooks/01-use-state/theory.md')).toMatchObject({ suites: [STRUCTURE_SUITE, 'react'], python: false, codeql: [] });
+    expect(checksFor('src/content/react/02-hooks/01-use-state/theory.md')).toMatchObject({ suites: [STRUCTURE_SUITE, 'react'], python: false });
   });
 
-  it('runs pytest for a Python lesson but leaves lesson code out of CodeQL', () => {
-    expect(checksFor('src/content/python/01-basics/02-variables/solution.py')).toMatchObject({ suites: [STRUCTURE_SUITE, 'python'], python: true, codeql: [] });
+  it('runs pytest for a Python lesson', () => {
+    expect(checksFor('src/content/python/01-basics/02-variables/solution.py')).toMatchObject({ suites: [STRUCTURE_SUITE, 'python'], python: true });
   });
 
   it('verifies every track graded by a changed engine', () => {
@@ -85,13 +83,13 @@ describe('affectedChecks', () => {
     expect(checksFor('package-lock.json')).toMatchObject({ suites: allSuites, python: true, dependencies: true });
   });
 
-  it('lints workflows and runs CodeQL for actions when a workflow changes', () => {
-    expect(checksFor('.github/workflows/security.yml')).toMatchObject({ suites: [], workflows: true, codeql: ['actions'] });
+  it('lints workflows when a workflow changes', () => {
+    expect(checksFor('.github/workflows/security.yml')).toMatchObject({ suites: [], workflows: true });
     expect(checksFor('.github/workflows/ci.yml')).toMatchObject({ suites: allSuites, workflows: true });
   });
 
   it('runs the code checks but no verify suite for a UI change', () => {
-    expect(checksFor('src/features/lesson/LessonPanel.tsx')).toMatchObject({ suites: [], code: true, python: false, codeql: ['javascript-typescript'] });
+    expect(checksFor('src/features/lesson/LessonPanel.tsx')).toMatchObject({ suites: [], code: true, python: false });
   });
 
   it('runs the structure suite for the track accents and the curriculum', () => {
@@ -104,6 +102,6 @@ describe('affectedChecks', () => {
   });
 
   it('runs pytest for the Python harness tests', () => {
-    expect(checksFor('tests/python/test_harness.py')).toMatchObject({ suites: [], python: true, codeql: ['python'] });
+    expect(checksFor('tests/python/test_harness.py')).toMatchObject({ suites: [], python: true });
   });
 });

@@ -93,7 +93,7 @@ Workflows run on every pull request, on every push to `main` and by hand (`workf
 | `security.yml` | `dependency-review` | pull requests that change `package.json`, `package-lock.json`, `tests/python/requirements.txt` or `pyproject.toml`: fails when the pull request adds a dependency with a known vulnerability of moderate severity or more (`actions/dependency-review-action`) | yes |
 | `security.yml` | `secrets` | gitleaks over the whole git history, every ref and merge commit diffs included (`--log-opts="--full-history --all --diff-filter=tuxdb -m"`, gitleaks' default plus `-m`); the fake credentials lessons use on purpose (the hooks lesson redacts secrets, the JWT lesson uses the jwt.io sample token) are listed by fingerprint in `.gitleaksignore`, so a new key, even in a lesson, still fails. Add a fingerprint only after checking the value is fake | yes |
 | `security.yml` | `osv-scan` / `osv-scan-pr` | OSV-Scanner over `package-lock.json` and `tests/python/requirements.txt` (on pull requests, only vulnerabilities the pull request adds, and only when one of the dependency files above changes); results go to code scanning | yes |
-| `security.yml` | `codeql` (matrix) | CodeQL for `javascript-typescript`, `python` and `actions` on `main`, weekly and by hand; on a pull request only the languages it touches (scripts outside lesson folders, Python outside lesson folders, workflows) (lesson folders `src/content/*/**` excluded; `src/content/*.ts` is scanned); results go to code scanning | yes, on findings |
+| `security.yml` | `codeql` (matrix) | CodeQL for `javascript-typescript`, `python` and `actions` on every pull request as well as on `main`, weekly and by hand (lesson folders `src/content/*/**` excluded; `src/content/*.ts` is scanned); results go to code scanning | yes, on findings |
 | `docs-sync.yml` | `docs` | `docs-sync.mjs --check` against the PR base or the previous `main` commit | no, shows a warning |
 | `scorecard.yml` | `analysis` | OpenSSF Scorecard on `main`, weekly and when branch protection changes: scores the repository's security practices, uploads to code scanning and publishes the result behind the README badge | no (a score, not a gate) |
 
@@ -109,7 +109,7 @@ Workflows run on every pull request, on every push to `main` and by hand (`workf
 | any other `src/verify/` file, `src/engines/shared/`, top-level files of `src/engines/` and `src/content/`, `src/sandbox/`, `sandbox.html`, `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `.nvmrc`, `ci.yml`, `scripts/`, `plugins/`, `vendor/` | every suite and `python` |
 | `.claude/docs/CURRICULUM.md`, `src/shared/design/tokens.css`, `src/entities/track/**` | `structure` |
 | `*.py`, `tests/python/`, `pyproject.toml` | `python` |
-| `.github/workflows/**` | `workflows`, CodeQL `actions` |
+| `.github/workflows/**` | `workflows` |
 | anything but Markdown outside `src/`, `.claude/` (except `.claude/hooks/`), `.coderabbit.yaml`, `CODEOWNERS` and `.gitleaksignore` | `checks` |
 
 UI layers need no verify suite: lesson verification lives in the domain layer, which never imports the layers above (`src/architecture.test.ts`). A new shared path that lessons depend on goes into `FULL_RUN_PATTERNS` in the same change.
