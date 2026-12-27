@@ -8,7 +8,7 @@ Only the current `main` branch and the site deployed from it are supported. Ther
 
 Report it privately. Do not open a public issue.
 
-Use **Security → Report a vulnerability** on this repository (GitHub private vulnerability reporting). If that button is not available, open an issue titled "Security contact request" that says nothing about the problem: a maintainer replies there to agree on a private channel. Include in the private report:
+Use [**Security → Report a vulnerability**](https://github.com/Luiquecruz/constela-mission/security/advisories/new) on this repository (GitHub private vulnerability reporting). If that button is not available, open an issue titled "Security contact request" that says nothing about the problem: a maintainer replies there to agree on a private channel. Include in the private report:
 
 - what an attacker can do, and against whom: another learner, the site, the repository or its CI;
 - the steps or a proof of concept, and the browser or Node.js version you used.
