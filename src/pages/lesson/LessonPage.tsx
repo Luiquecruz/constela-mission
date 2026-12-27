@@ -4,6 +4,7 @@ import { Group, Panel, Separator } from 'react-resizable-panels';
 import { LANGUAGES, type LanguageId, type Lesson, type Track } from '@/content';
 import { canRunProgram, CodeEditor, configureLanguageService, type ConsoleEntry, gradeChallenge, LanguageSwitch, LessonPanel, type LessonTab, prepareEngine, PreviewFrame, type Report, ReportProblemDialog, runProgram, TestName, testNamesFor } from '@/features/lesson';
 import { CurriculumDrawer } from '@/features/curriculum';
+import { WhatsNewButton } from '@/features/changelog';
 import { Markdown } from '@/shared/ui/Markdown';
 import { codeKeyFor, isLessonComplete, progress, useProgress } from '@/entities/progress';
 import { Link } from 'react-router';
@@ -378,6 +379,7 @@ export function LessonPage({ track, lesson }: { track: Track; lesson: Lesson }) 
           <LessonStepLink trackId={track.id} lessonId={next?.id} title="Next waypoint">
             <ChevronRightIcon />
           </LessonStepLink>
+          <WhatsNewButton />
         </div>
       </header>
 

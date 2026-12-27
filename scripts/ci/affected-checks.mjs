@@ -13,8 +13,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 export const STRUCTURE_SUITE = 'structure';
 
-export const CODEQL_LANGUAGES = ['javascript-typescript', 'python', 'actions'];
-
 const FULL_RUN_PATTERNS = [
   /^package(-lock)?\.json$/,
   /^vite\.config\.ts$/,
@@ -47,10 +45,6 @@ const WORKFLOW_PATTERNS = [/^\.github\/workflows\//];
 
 const DEPENDENCY_PATTERNS = [/^package(-lock)?\.json$/, /^tests\/python\/requirements\.txt$/, /^pyproject\.toml$/];
 
-const LESSON_FOLDER = /^src\/content\/[^/]+\//;
-
-const SCRIPT_FILE = /\.(?:ts|tsx|js|jsx|mjs|cjs)$/;
-
 /**
  * Tracks with the engines that grade them: `engine` for a single-language track, the language ids of `languages` (each
  * language is graded by the engine of the same id) for a multi-language track.
@@ -73,7 +67,7 @@ export function readTracks(root) {
  * CI jobs needed by a set of changed files.
  *
  * @param {{ changedFiles: string[], tracks: { id: string, engines: string[] }[], fullRun: boolean }} input
- * @returns {{ suites: string[], python: boolean, code: boolean, workflows: boolean, dependencies: boolean, codeql: string[] }}
+ * @returns {{ suites: string[], python: boolean, code: boolean, workflows: boolean, dependencies: boolean }}
  */
 export function affectedChecks({ changedFiles, tracks, fullRun }) {
   const matches = (patterns) => changedFiles.some((file) => patterns.some((pattern) => pattern.test(file)));
@@ -96,8 +90,6 @@ export function affectedChecks({ changedFiles, tracks, fullRun }) {
   const structure = runEverything || matches(STRUCTURE_PATTERNS);
 
   const workflows = fullRun || matches(WORKFLOW_PATTERNS);
-  const pythonSources = changedFiles.some((file) => file.endsWith('.py') && !LESSON_FOLDER.test(file));
-  const scriptSources = changedFiles.some((file) => SCRIPT_FILE.test(file) && !LESSON_FOLDER.test(file));
 
   return {
     suites: [...(structure ? [STRUCTURE_SUITE] : []), ...touchedTracks],
@@ -105,12 +97,6 @@ export function affectedChecks({ changedFiles, tracks, fullRun }) {
     code: fullRun || changedFiles.some((file) => !DOCUMENTATION_PATTERNS.some((pattern) => pattern.test(file))),
     workflows,
     dependencies: fullRun || matches(DEPENDENCY_PATTERNS),
-    codeql: fullRun
-      ? CODEQL_LANGUAGES
-      : CODEQL_LANGUAGES.filter(
-          (language) =>
-            (language === 'javascript-typescript' && scriptSources) || (language === 'python' && pythonSources) || (language === 'actions' && workflows),
-        ),
   };
 }
 

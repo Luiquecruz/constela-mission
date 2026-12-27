@@ -100,13 +100,13 @@ merge to main ─┬► every check runs again (reports only; nothing waits for 
 
 ### Pull requests run only what their changes need
 
-- **Decision.** `scripts/ci/affected-checks.mjs` maps a pull request's changed files to the jobs it needs: the verify suites of the touched tracks and engines, pytest, the code checks, the workflow linters, the dependency scans and the CodeQL languages. Pushes to `main`, the weekly schedules and manual runs still run everything. Branch protection requires the aggregate `Verify result` instead of each `Verify <suite>`.
+- **Decision.** `scripts/ci/affected-checks.mjs` maps a pull request's changed files to the jobs it needs: the verify suites of the touched tracks and engines, pytest, the code checks, the workflow linters and the dependency scans. CodeQL always runs all three languages (`javascript-typescript`, `python`, `actions`) on every pull request so GitHub Code Scanning does not block merges with missing configuration warnings. Pushes to `main`, the weekly schedules and manual runs still run everything. Branch protection requires the aggregate `Verify result` instead of each `Verify <suite>`.
 - **Why.** Every pull request ran all twelve track suites, CodeQL for three languages and both dependency scans, about 35 jobs per push, most of them for files the change never touched.
 - **Risk and mitigation.** A file mapped to too few jobs would merge untested: unknown shared paths (the loader, shared engine code, verify helpers, the toolchain, `ci.yml` itself) run everything, the domain layer cannot import the UI layers, so UI changes cannot break a lesson, and the full run on `main` catches a gap right after merge. Secret scanning runs on every pull request regardless.
 
 ### Static analysis of the application
 
-- **Decision.** CodeQL for TypeScript, Python and the workflows (`actions`), with results in code scanning. Lesson folders are excluded: starters are wrong on purpose. `src/content/*.ts`, the loader, is scanned.
+- **Decision.** CodeQL for TypeScript, Python and the workflows (`actions`) runs on every pull request as well as on `main`, weekly and manual runs, with results in code scanning. Lesson folders are excluded: starters are wrong on purpose. `src/content/*.ts`, the loader, is scanned. Running all three categories on every pull request keeps GitHub Code Scanning from flagging missing configurations against `main`.
 - **Why.** The app runs learner code. The sandbox, the worker lock-down and the loader are security boundaries, and CodeQL's data-flow queries find classes of bugs (injection, unsafe URL handling) that unit tests do not look for.
 
 ### The deploy is checked, not assumed

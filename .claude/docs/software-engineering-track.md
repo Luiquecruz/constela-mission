@@ -1,6 +1,6 @@
 # Software Engineering track
 
-Spec and content standards of the Software Engineering track (`src/content/software-engineering`), designed from `.claude/specs/especificacao-trilha-fundamentos-engenharia-software.md`. `src/verify/software-engineering.test.ts` enforces every rule marked *(checked)*; the rest is reviewed by hand.
+Spec and content standards of the Software Engineering track (`src/content/software-engineering`), designed from `.claude/specs/software-engineering-fundamentals-track.md`. `src/verify/software-engineering.test.ts` enforces every rule marked *(checked)*; the rest is reviewed by hand.
 
 ## Decisions
 
@@ -11,7 +11,7 @@ Spec and content standards of the Software Engineering track (`src/content/softw
 | Order | `0` | Places the foundational track first once enabled. |
 | Languages | `"languages": ["node", "python", "csharp"]` | Learners pick TypeScript on the Node.js engine, Python on the Python engine (Pyodide), or C# on the C# engine (.NET WebAssembly and Roslyn) in the editor toolbar. Every challenge models the same hardware, runtime, OS, network, distributed-systems, SRE, security, or FinOps mechanism with identical behavior and tests across all three languages. Quiz-only lessons never start an engine. |
 | Version label | `Hardware · data structures · runtimes · distributed systems · SRE · FinOps` | Timeless topic label, never a date or release number (see "No dates"). |
-| Visibility | `TRACK_FLAGS['software-engineering'] = false` | Hidden while built across stacked pull requests; enabled only after all 14 modules (160 lessons) are written, verified, and reviewed. |
+| Visibility | `TRACK_FLAGS['software-engineering'] = 'wip'` | Visible to learners with a `WIP` badge while modules 07–14 are released gradually; flipped to `true` after all 14 modules (160 lessons) are complete. |
 | Accent | `#ede4d2` (`237 228 210`, neutral) | Neutral warm silicon tone (saturation below 15%), AA contrast on `void`, `panel`, and `elevated` and under `#0a0f18`, exempt from hue collisions when enabled. |
 | Blueprint glyph | Silicon die with radiating bus traces | 48 × 48 canvas inside `[6, 42]`, 6 stars, key star `[24, 24]`, defined in `src/entities/track/trackGlyphs.ts`. |
 

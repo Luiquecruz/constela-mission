@@ -5,7 +5,7 @@ import { isTrackEnabled } from './featureFlags';
 import { restoreLesson } from './loader';
 import type { Lesson, LessonEntry, Track } from './types';
 
-export { isTrackEnabled, TRACK_FLAGS } from './featureFlags';
+export { isTrackEnabled, isTrackWip, TRACK_FLAGS, type TrackFlag } from './featureFlags';
 export { LANGUAGES } from './languages';
 export { PROVIDERS } from './providers';
 export type { Challenge, Concept, EngineId, LanguageId, LanguageInfo, LanguageRegistry, Lesson, LessonContent, LessonEntry, Level, Module, ProjectFiles, ProviderId, ProviderInfo, ProviderRegistry, QuizQuestion, Track, TrackId } from './types';

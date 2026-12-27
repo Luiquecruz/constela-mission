@@ -1,11 +1,11 @@
-import type { Track } from '@/content';
+import { isTrackWip, type Track } from '@/content';
 import { CurriculumPanel, ModuleList } from '@/features/curriculum';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { summarizeTrack, useProgress } from '@/entities/progress';
 import { Link } from 'react-router';
 import { hrefTo } from '@/shared/routing/route';
 import { TrackLogo } from '@/entities/track';
-import { buttonClass } from '@/shared/ui/classNames';
+import { buttonClass, tagClass } from '@/shared/ui/classNames';
 import { useMotionState } from '@/shared/motion/useMotionState';
 
 const PANEL_ENTRANCE_MS = 450;
@@ -30,8 +30,18 @@ export function TrackPage({ track }: { track: Track }) {
             <div className="flex items-center gap-4.5">
               <TrackLogo track={track} size={56} animate delayMs={PANEL_ENTRANCE_MS} />
               <div>
-                <h1 className="m-0 text-[40px]/[1.1] font-bold tracking-[-0.03em] max-wide:text-[32px]">{track.title}</h1>
-                <span className="text-xs font-medium text-ink-faint">{track.version}</span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h1 className="m-0 text-[40px]/[1.1] font-bold tracking-[-0.03em] max-wide:text-[32px]">{track.title}</h1>
+                  {isTrackWip(track.id) && (
+                    <span className={tagClass('wip')} title="Work in progress — new stages are released gradually">
+                      WIP
+                    </span>
+                  )}
+                </div>
+                <span className="text-xs font-medium text-ink-faint">
+                  {track.version}
+                  {isTrackWip(track.id) && ' · In progress · new stages released gradually'}
+                </span>
               </div>
             </div>
             <p className="my-4 text-base text-ink-muted">{track.description}</p>
